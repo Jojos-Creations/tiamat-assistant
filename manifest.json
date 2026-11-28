@@ -1,0 +1,10 @@
+{
+  "id": "assistant",
+  "version": "0.1.0",
+  "minBrowserVersion": "0.2.0",
+  "hosts": ["allowance.trytiamat.com"],
+  "legal": {
+    "privacy": { "url": "https://trytiamat.com/assistant/privacy", "date": "2026-11-26" },
+    "terms": { "url": "https://trytiamat.com/assistant/terms", "date": "2026-11-26" }
+  }
+}
