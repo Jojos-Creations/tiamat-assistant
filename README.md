@@ -1,6 +1,7 @@
 # tiamat-assistant
 
-The Assistant add-on for [Tiamat Browser](https://github.com/Jojos-Creations/tiamat-browser), MPL-2.0 like the Browser's client.
+The Assistant add-on for Tiamat Browser, under MPL-2.0 like the Browser's client. It is optional: without it the Browser
+has no AI of any kind.
 
 This repository builds the signed package `assistant-<version>.tiaddon`, which the Browser installs from Settings, Add-ons. It holds the add-on's main-process code (the acting loop, allowance session, key store), its window code, and the allowance server the add-on talks to (`server/allowance`, a Cloudflare Worker). Its own privacy notice and terms are at trytiamat.com/assistant. What the add-on may rely on from the Browser is in [HOST_API.md](HOST_API.md); nothing else of the Browser's is a contract.
 
