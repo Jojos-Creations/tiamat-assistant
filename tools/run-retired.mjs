@@ -23,7 +23,9 @@ const flagValue = (name) => {
   const i = argv.indexOf(name);
   return i === -1 ? undefined : argv[i + 1];
 };
-const browser = flagValue('--browser') ?? process.env.TIAMAT_BROWSER_DIR;
+// Absolute, because the compile below runs in the stage, where a relative path would name nothing.
+const browserArg = flagValue('--browser') ?? process.env.TIAMAT_BROWSER_DIR;
+const browser = browserArg ? path.resolve(browserArg) : undefined;
 const valueIndexes = new Set(['--browser'].map((f) => argv.indexOf(f) + 1).filter((i) => i > 0));
 const only = argv.filter((a, i) => !a.startsWith('--') && !valueIndexes.has(i));
 const fail = (message) => {

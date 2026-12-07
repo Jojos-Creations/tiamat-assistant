@@ -31,14 +31,15 @@ Browser's tracked files, this repository's under `addons/assistant/`, `tools/act
 `tools/`, and one `node_modules` linking this repository's packages first and the Browser's after. The Browser's
 `tsconfig.electron.json` gets the add-on's files added to its `include`, and the Browser's `electron-probe.ts` builds
 that into a folder per file and runs each probe under Electron. `test/support/lent-library.mjs` here is the Browser's
-file at `210764e7`, which the stage lays over its current one: the Browser has since dropped its `lendBuilt`, which the probes call
-to lend the add-on what the Browser lends it. The injection bench is started by a test that names no Browser build, so the
-runner builds the Browser alone into the stage and passes it as `TIAMAT_HOST_BUILD`, and passes `ACT_BENCH_ADDON_DIR` so
+file at `210764e7`, which the stage lays over its current one: the probes call its `lendBuilt` to lend the add-on what
+the Browser lends it, and the current file has no such function. The injection bench is started by a test that names no
+Browser build, so the runner builds the Browser alone into the stage and passes it as `TIAMAT_HOST_BUILD`, and passes `ACT_BENCH_ADDON_DIR` so
 the bench finds the add-on below `addons/assistant/` in the test's build.
 
 The run compares what the count reporter says it saw with `tools/retired-baseline.json` and fails on zero tests, on any
 other count, on a missing display and on a Browser checkout that is not at the pin. Change the baseline with
-`--update-baseline` in the commit that adds or removes a group A test.
+`--update-baseline` in the commit that adds or removes a group A test. Naming test files on the command line runs only
+those and skips the baseline check, so only a full run is protected against a lost or emptied test.
 
 The pin is a commit of the Browser whose `electron/` and `src/` build with this repository's add-on and whose
 `test/support/electron-probe.ts` and `tsconfig.electron.json` the tests can use. Move it in a commit of its own, and run
