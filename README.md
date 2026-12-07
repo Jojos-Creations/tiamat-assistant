@@ -18,7 +18,7 @@ Everything builds, typechecks and tests here with no Browser checkout beside it.
 | `host/` | vendored from the Browser: the packer and declarations of what the Browser lends. Generated, never edited |
 | `host-types.ts`, `host-lib.ts` | the add-on's list of Browser types it uses, and the lent helpers kept at register time |
 | `test/` | the tests; `test/hostFixture.ts` stands in for what the Browser lends. The tests that need the Browser are listed in [docs/test-coverage.md](docs/test-coverage.md) |
-| `tools/` | the test runner and its guards, the vendoring script, `act-bench/` (benches that need a built Browser) |
+| `tools/` | the test runner and its guards, the vendoring script, the page-script build, `act-bench/` (benches that need a built Browser, and the results `results/` keeps) |
 
 ## Commands
 
@@ -31,6 +31,26 @@ npm run build:renderer   # the window bundle alone
 ```
 
 `npm test` fails when the run reports a different number of tests or files than `tools/test-baseline.json`. When a change adds or removes tests, run `node tools/run-tests.mjs --update-baseline` and commit the new numbers with it.
+
+## Page scripts the Browser's phone tests load
+
+The Browser's phone app (`mobile/page-viewer`) is tested against five of this repository's page scripts: `DIGEST_SCRIPT`
+(`main/electron/digest-script.ts`), `FIND_BY_REF_FN` (`find-by-ref.ts`) and `SCRIPT_CLICK_BODY`, `SCRIPT_FILL_BODY` and
+`SCRIPT_ENTER` (`script-input.ts`). The Browser commits them as JSON, written by its own tool from a checkout of this
+repository, and its release step runs that tool's `--check` against the commit it is about to ship:
+
+```sh
+# in the Browser's checkout, with this repository beside it (or named by --addon-dir / TIAMAT_ADDON_SOURCE_DIR)
+node mobile/page-viewer/scripts/export-page-scripts.mjs --check --addon-dir ../tiamat-assistant
+```
+
+It fails when the JSON is stale; rerun it without `--check` and commit the JSON in the Browser. A change here to one of the
+five scripts, or to a file they import, makes that check fail until the Browser has done so.
+
+`node tools/page-scripts.mjs` builds the same scripts here and prints the sha256 of the JSON text: it is the `scripts`
+hash in the Browser's `page-scripts.source.json`, and CI prints it on every run. `test/page-scripts.test.ts` holds the
+names and paths the Browser's tool reads, and that the scripts build with nothing of the Browser beside them. Moving or
+renaming one of the five is a change to the Browser's tool too.
 
 ## Signing
 
