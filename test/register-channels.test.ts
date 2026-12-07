@@ -84,8 +84,8 @@ test('the Assistant registers one driven-page check, one startup task, one accou
 test('a wall event is forwarded to the app window on act-wall through the lent sender, and to no one when there is no window', async () => {
   const userData = mkdtempSync(join(tmpdir(), 'register-wall-'));
   setStandInUserData(userData);
-  const sent: unknown[][] = [];
-  let window: { webContents: { send: (...args: unknown[]) => void } } | null = null;
+  const sent = [] as unknown[][];
+  let window = null as { webContents: { send: (...args: unknown[]) => void } } | null;
   const { ctx } = lentContext(userData, { secure: reversibleSecure, getMainWindow: () => window });
   try {
     await assistantAddon.register(ctx);
@@ -93,8 +93,8 @@ test('a wall event is forwarded to the app window on act-wall through the lent s
     rmSync(userData, { recursive: true, force: true });
   }
   emitWallEvent({ kind: 'test-wall' } as never);
-  assert.deepEqual(sent, [], 'no window, so nothing to send to');
-  window = { webContents: { send: (...args) => void sent.push(args) } };
+  assert.equal(sent.length, 0, 'no window, so nothing to send to');
+  window = { webContents: { send: (...args: unknown[]) => void sent.push(args) } };
   emitWallEvent({ kind: 'test-wall' } as never);
   assert.deepEqual(sent, [['addons:event', 'act-wall', { kind: 'test-wall' }]]);
 });
