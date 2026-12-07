@@ -124,8 +124,8 @@ test('nothing in the code or configuration names the Browser\'s checkout', () =>
   assert.deepEqual(namesBrowser(repo), []);
 });
 
-/** The two tests that read the vendored declarations, so they spell the prefixes the rule below looks for. */
-const TESTS_OF_THE_NAMES = [path.join('test', 'self-contained.test.ts'), path.join('test', 'vendored-host.test.ts')];
+/** The tests that read the vendored declarations or hold imports to them, so they spell the prefixes the rule below looks for. */
+const TESTS_OF_THE_NAMES = [path.join('test', 'self-contained.test.ts'), path.join('test', 'vendored-host.test.ts'), path.join('test', 'package-imports.test.ts')];
 
 test('only host-types.ts and the vendored declarations name the Browser\'s types', () => {
   const named = walk(repo, SOURCE)
