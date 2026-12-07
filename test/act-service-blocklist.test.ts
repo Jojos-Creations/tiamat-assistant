@@ -8,35 +8,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { startRun } from '../main/electron/act-service.js';
 import type { RunDeps, RunProgress } from '../main/electron/act-run-types.js';
-import type { BlockHit } from '../host-types.js';
+import { matchHost, type HostListSource } from './support/blocklist-lookup.js';
 import { clampDigest } from '../act/digest.js';
 import type { ActionDigest, AgentAction } from '../act/types.js';
 import type { WallEvent } from '../main/electron/actuate-walls.js';
-
-interface HostListSource {
-  list: 'malware' | 'phishing' | 'adult';
-  source: string;
-  hosts: ReadonlySet<string>;
-}
-
-/** The lookup as `BlocklistLookup` documents it: the first list holding the page's host or a parent domain, malware and phishing before adult, the hit naming the page's own host. */
-function matchHost(sources: readonly HostListSource[], url: string, opts: { allowAdult?: boolean } = {}): BlockHit | null {
-  let host: string;
-  try {
-    host = new URL(url).hostname.toLowerCase();
-  } catch {
-    return null;
-  }
-  const labels = host.split('.');
-  const candidates = labels.map((_, i) => labels.slice(i).join('.'));
-  for (const kind of ['malware', 'phishing', 'adult'] as const) {
-    if (kind === 'adult' && opts.allowAdult) continue;
-    for (const src of sources) {
-      if (src.list === kind && candidates.some((c) => src.hosts.has(c))) return { list: kind, source: src.source, host } as BlockHit;
-    }
-  }
-  return null;
-}
 
 const FAKE_WEBCONTENTS = {} as unknown as import('electron').WebContents;
 
@@ -69,6 +44,7 @@ function harness(opts: {
   propose: (turn: number) => AgentAction;
   digest?: (turn: number) => ActionDigest;
   adultAvailable?: boolean;
+  sources?: readonly HostListSource[];
 }): Harness {
   let landed = opts.start ?? 'https://fine.example/';
   let turn = 0;
@@ -99,7 +75,7 @@ function harness(opts: {
     emitWall: (e) => h.walls.push(e),
     checkUrl: async (url, o) => {
       h.lookups.push({ url, allowAdult: o.allowAdult });
-      return matchHost(SOURCES, url, { allowAdult: o.allowAdult });
+      return matchHost(opts.sources ?? SOURCES, url, { allowAdult: o.allowAdult });
     },
     adultFilterAvailable: () => opts.adultAvailable ?? true,
     // These runs move between made-up sites to reach a list, so a card for another site is answered yes: the lists are what is under test.
@@ -107,6 +83,33 @@ function harness(opts: {
   };
   return h;
 }
+
+/** The lookup the Browser lends, as test/support/blocklist-lookup.ts copies it: what a fake that drifted from it would get wrong. */
+test('the lookup the runs are given takes only http and https pages, and a list entry that is a bare top-level domain matches nothing under it', () => {
+  const list = (...hosts: string[]): HostListSource[] => [{ list: 'malware', source: 'URLhaus', hosts: new Set(hosts) }];
+  assert.equal(matchHost(list('malware.example'), 'https://www.malware.example/x')?.host, 'www.malware.example', 'positive control: a parent domain on the list matches');
+  for (const url of ['ftp://malware.example/x', 'file://malware.example/x', 'mailto:a@malware.example', 'javascript:void(0)', 'malware.example', '']) {
+    assert.equal(matchHost(list('malware.example'), url), null, `${url} is not a web page`);
+  }
+  assert.equal(matchHost(list('example'), 'https://shop.example/'), null, 'a bare top-level domain entry blocks no host under it');
+  assert.equal(matchHost(list('example'), 'http://example/')?.host, 'example', 'a host that is only that label is the entry itself');
+  assert.equal(matchHost(list('shop.example'), 'https://example/'), null, 'an entry for a subdomain does not block its parent');
+  assert.equal(matchHost(list('malware.example'), 'https://MALWARE.example./x')?.host, 'malware.example', 'the host is lowercased and loses a trailing dot');
+  assert.equal(matchHost(list('203.0.113.9'), 'http://203.0.113.9/')?.host, '203.0.113.9');
+  assert.equal(matchHost(list('113.9'), 'http://203.0.113.9/'), null, 'an address has no parent domains');
+  assert.equal(matchHost(list('2001:db8::1'), 'http://[2001:db8::1]/')?.host, '2001:db8::1', 'an IPv6 host is matched without its brackets');
+});
+
+test('a list that holds only a top-level domain does not end a run on a site under it', async () => {
+  const sources: HostListSource[] = [{ list: 'malware', source: 'URLhaus', hosts: new Set(['example']) }];
+  const h = harness({ propose: () => ({ type: 'done' }), sources });
+  const result = await startRun('goal', 'https://shop.example/', collect().onProgress, h.deps);
+  assert.equal(result, 'done');
+  assert.deepEqual(h.walls, []);
+  const named = harness({ propose: () => ({ type: 'done' }), sources: [{ list: 'malware', source: 'URLhaus', hosts: new Set(['shop.example']) }] });
+  assert.equal(await startRun('goal', 'https://shop.example/', collect().onProgress, named.deps), 'stuck', 'positive control: the same site named in full is blocked');
+  assert.equal(named.walls.length, 1);
+});
 
 const collect = () => {
   const events: RunProgress[] = [];

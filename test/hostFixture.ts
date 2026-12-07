@@ -65,8 +65,15 @@ export function memorySettings(initial: Record<string, unknown> = {}): SettingsF
 
 /** A reader document with nothing in it, as `lib.reader.parseHtml` returns for a page with no content; a test pushes the blocks it needs. */
 export function emptyDocument(url: string): SimpleDocument {
+  let source = url;
+  try {
+    source = new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    // Not an address: the document names the text it was given, as the Browser's does.
+  }
   return {
-    meta: { title: '', source: new URL(url).hostname, canonicalUrl: url, retrieved: new Date(0).toISOString(), kind: 'unknown' },
+    // The time is fixed so that a test's expected output does not change from run to run.
+    meta: { title: '', source, canonicalUrl: url, retrieved: new Date(0).toISOString(), kind: 'unknown' },
     navigation: { groups: [], trimmed: 0 },
     account: { items: [], signedIn: false },
     outline: [],

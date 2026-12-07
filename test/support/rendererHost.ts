@@ -92,8 +92,9 @@ export const useAccountStatus = (): { status: Record<string, any> | null; refres
   useEffect(() => void refresh(), [refresh]);
   return { status, refresh, setBusy: noop };
 };
-export const useMoneyWarned = (): [boolean, () => void] => [false, noop];
-export const markMoneyWarned = noop;
+/** Nobody has read the money warning, and writing that it was read stores nothing, which the contract reports as `false`. */
+export const useMoneyWarned = (): boolean => false;
+export const markMoneyWarned = async (): Promise<boolean> => false;
 export const showNotice = noop;
 export const hideNotice = noop;
 export const beginFirstPageLoad = noop;
