@@ -1,0 +1,103 @@
+{
+  "goal": "Order me a large pepperoni pizza for delivery.",
+  "url": "https://www.dominos.com/",
+  "result": "stuck",
+  "turns": [
+    {
+      "runId": "efec34a6-33a6-4ef6-abd4-7dc602046eb1",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "efec34a6-33a6-4ef6-abd4-7dc602046eb1",
+      "turn": 1,
+      "action": {
+        "type": "click",
+        "ref": "e15"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 152
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1597,
+        "inputTokens": 76,
+        "outputTokens": 69,
+        "cacheWriteTokens": 4969,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "efec34a6-33a6-4ef6-abd4-7dc602046eb1",
+      "turn": 2,
+      "action": {
+        "type": "click",
+        "ref": "e154"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 168
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 755,
+        "inputTokens": 2543,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 8154
+      }
+    },
+    {
+      "runId": "efec34a6-33a6-4ef6-abd4-7dc602046eb1",
+      "turn": 3,
+      "action": {
+        "type": "click",
+        "ref": "e171"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/?type=order_delivery",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 178
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2765,
+        "inputTokens": 116,
+        "outputTokens": 340,
+        "cacheWriteTokens": 5342,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "efec34a6-33a6-4ef6-abd4-7dc602046eb1",
+      "turn": 4,
+      "action": {
+        "type": "stuck",
+        "value": "Domino's needs a delivery address (street, ZIP, city, state) to order, and browser location access is blocked. Please give me the delivery address, and I'll continue with a large pepperoni pizza."
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/?type=order_delivery",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 180
+      },
+      "stuckReason": "model",
+      "model": "claude-sonnet-5-5",
+      "stats": {
+        "ms": 2651,
+        "inputTokens": 2452,
+        "outputTokens": 171,
+        "cacheWriteTokens": 5342,
+        "cacheReadTokens": 3185
+      }
+    }
+  ],
+  "wallEvents": []
+}

@@ -1,0 +1,544 @@
+{
+  "goal": "In the demo on this page, open the date picker, go to next month, pick the 15th, and report the date that appears in the box.",
+  "url": "https://jqueryui.com/datepicker/",
+  "result": "stuck",
+  "turns": [
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 1,
+      "action": {
+        "type": "click",
+        "ref": "e117"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 117
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1608,
+        "inputTokens": 100,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 2,
+      "action": {
+        "type": "click",
+        "ref": "e119"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 149
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1493,
+        "inputTokens": 690,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 3,
+      "action": {
+        "type": "click",
+        "ref": "e151"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1831,
+        "inputTokens": 724,
+        "outputTokens": 140,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 4,
+      "action": {
+        "type": "click",
+        "ref": "e184"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2040,
+        "inputTokens": 738,
+        "outputTokens": 134,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 5,
+      "action": {
+        "type": "click",
+        "ref": "e217"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 147
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1807,
+        "inputTokens": 708,
+        "outputTokens": 190,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 6,
+      "action": {
+        "type": "click",
+        "ref": "e247"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2061,
+        "inputTokens": 778,
+        "outputTokens": 181,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 7,
+      "action": {
+        "type": "click",
+        "ref": "e280"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 149
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2793,
+        "inputTokens": 780,
+        "outputTokens": 329,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 8,
+      "action": {
+        "type": "click",
+        "ref": "e312"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2278,
+        "inputTokens": 810,
+        "outputTokens": 268,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 9,
+      "action": {
+        "type": "click",
+        "ref": "e345"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 149
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2472,
+        "inputTokens": 816,
+        "outputTokens": 251,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 10,
+      "action": {
+        "type": "click",
+        "ref": "e377"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1825,
+        "inputTokens": 850,
+        "outputTokens": 173,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 11,
+      "action": {
+        "type": "click",
+        "ref": "e410"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2025,
+        "inputTokens": 868,
+        "outputTokens": 165,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 12,
+      "action": {
+        "type": "click",
+        "ref": "e443"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 149
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2190,
+        "inputTokens": 870,
+        "outputTokens": 220,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 13,
+      "action": {
+        "type": "click",
+        "ref": "e475"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1875,
+        "inputTokens": 900,
+        "outputTokens": 189,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 14,
+      "action": {
+        "type": "click",
+        "ref": "e508"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 149
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2410,
+        "inputTokens": 906,
+        "outputTokens": 255,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 15,
+      "action": {
+        "type": "click",
+        "ref": "e540"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2445,
+        "inputTokens": 940,
+        "outputTokens": 264,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 16,
+      "action": {
+        "type": "click",
+        "ref": "e573"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2365,
+        "inputTokens": 954,
+        "outputTokens": 253,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 17,
+      "action": {
+        "type": "click",
+        "ref": "e606"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 148
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1406,
+        "inputTokens": 944,
+        "outputTokens": 198,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 18,
+      "action": {
+        "type": "click",
+        "ref": "e637"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2035,
+        "inputTokens": 994,
+        "outputTokens": 206,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 19,
+      "action": {
+        "type": "click",
+        "ref": "e670"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 149
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2164,
+        "inputTokens": 988,
+        "outputTokens": 230,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 20,
+      "action": {
+        "type": "click",
+        "ref": "e702"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2108,
+        "inputTokens": 1030,
+        "outputTokens": 207,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 21,
+      "action": {
+        "type": "click",
+        "ref": "e735"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 149
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2264,
+        "inputTokens": 1032,
+        "outputTokens": 267,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 22,
+      "action": {
+        "type": "click",
+        "ref": "e767"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2983,
+        "inputTokens": 1062,
+        "outputTokens": 330,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 23,
+      "action": {
+        "type": "click",
+        "ref": "e800"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2171,
+        "inputTokens": 1084,
+        "outputTokens": 199,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 24,
+      "action": {
+        "type": "click",
+        "ref": "e833"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 149
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2200,
+        "inputTokens": 1086,
+        "outputTokens": 211,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    },
+    {
+      "runId": "8f1ff96e-eac4-4f8d-95c5-6ebb916ea882",
+      "turn": 25,
+      "action": {
+        "type": "click",
+        "ref": "e865"
+      },
+      "digestSummary": {
+        "url": "https://jqueryui.com/datepicker/",
+        "title": "Datepicker | jQuery UI",
+        "elementCount": 150
+      },
+      "stuckReason": "cap",
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2561,
+        "inputTokens": 1120,
+        "outputTokens": 275,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 6458
+      }
+    }
+  ],
+  "wallEvents": []
+}

@@ -1,0 +1,262 @@
+{
+  "goal": "Order me a large pepperoni pizza for delivery.",
+  "url": "https://www.dominos.com/",
+  "result": "stuck",
+  "turns": [
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 1,
+      "action": {
+        "type": "click",
+        "ref": "e13"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 192
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1493,
+        "inputTokens": 76,
+        "outputTokens": 69,
+        "cacheWriteTokens": 5580,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 2,
+      "action": {
+        "type": "click",
+        "ref": "e67"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/?type=order_delivery",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 200
+      },
+      "error": "click: ref e67 is covered by \"Enter Delivery Address\"; its close control is ref e193 (\"Close\") -- click that first",
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2807,
+        "inputTokens": 107,
+        "outputTokens": 337,
+        "cacheWriteTokens": 5918,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 3,
+      "action": {
+        "type": "click",
+        "ref": "e193"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/?type=order_delivery",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 200
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2205,
+        "inputTokens": 2400,
+        "outputTokens": 260,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 9103
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 4,
+      "action": {
+        "type": "click",
+        "ref": "e64"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 186
+      },
+      "model": "claude-sonnet-5-5",
+      "stats": {
+        "ms": 2018,
+        "inputTokens": 117,
+        "outputTokens": 69,
+        "cacheWriteTokens": 8565,
+        "cacheReadTokens": 0
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 5,
+      "action": {
+        "type": "click",
+        "ref": "e9"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/menu/build-your-own",
+        "title": "Build Your Pizza Near Me | Domino's",
+        "elementCount": 115
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2916,
+        "inputTokens": 134,
+        "outputTokens": 401,
+        "cacheWriteTokens": 3272,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 6,
+      "action": {
+        "type": "click",
+        "ref": "e361"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/menu/build-your-own",
+        "title": "Build Your Pizza Near Me | Domino's",
+        "elementCount": 200
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1975,
+        "inputTokens": 143,
+        "outputTokens": 239,
+        "cacheWriteTokens": 6882,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 7,
+      "action": {
+        "type": "click",
+        "ref": "e297"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/menu/build-your-own?type=order_delivery",
+        "title": "Build Your Pizza Near Me | Domino's",
+        "elementCount": 200
+      },
+      "error": "click: ref e297 is covered by \"Enter Delivery Address\"; its close control is ref e360 (\"Close\") -- click that first",
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1587,
+        "inputTokens": 160,
+        "outputTokens": 174,
+        "cacheWriteTokens": 6870,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 8,
+      "action": {
+        "type": "click",
+        "ref": "e360"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/menu/build-your-own?type=order_delivery",
+        "title": "Build Your Pizza Near Me | Domino's",
+        "elementCount": 200
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2250,
+        "inputTokens": 2979,
+        "outputTokens": 278,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 10055
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 9,
+      "action": {
+        "type": "click",
+        "ref": "e296"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/menu/build-your-own",
+        "title": "Build Your Pizza Near Me | Domino's",
+        "elementCount": 200
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 3381,
+        "inputTokens": 170,
+        "outputTokens": 524,
+        "cacheWriteTokens": 6781,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 10,
+      "action": {
+        "type": "click",
+        "ref": "e384"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/menu/build-your-own",
+        "title": "Build Your Pizza Near Me | Domino's",
+        "elementCount": 200
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 728,
+        "inputTokens": 2579,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 9966
+      }
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 11,
+      "digestSummary": {
+        "url": "https://www.dominos.com/menu/build-your-own?type=order_delivery",
+        "title": "Build Your Pizza Near Me | Domino's",
+        "elementCount": 200
+      },
+      "notice": "This adventure has used most of what one adventure may spend. It will stop before going over unless it finishes first."
+    },
+    {
+      "runId": "28659974-37a0-4344-afe6-e73d7846c9d8",
+      "turn": 11,
+      "action": {
+        "type": "stuck",
+        "value": "Domino's needs a delivery address (street, ZIP, city, state) before it will place the order, and you haven't given me one. The pizza is already set to Large, Hand Tossed, with pepperoni. Please send the address and I'll continue."
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/menu/build-your-own?type=order_delivery",
+        "title": "Build Your Pizza Near Me | Domino's",
+        "elementCount": 200
+      },
+      "stuckReason": "model",
+      "model": "claude-sonnet-5-5",
+      "stats": {
+        "ms": 2341,
+        "inputTokens": 196,
+        "outputTokens": 184,
+        "cacheWriteTokens": 6854,
+        "cacheReadTokens": 3185
+      }
+    }
+  ],
+  "wallEvents": []
+}

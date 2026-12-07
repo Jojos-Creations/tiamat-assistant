@@ -1,0 +1,167 @@
+{
+  "goal": "Fill in this pizza order form: customer name Test User, telephone 5305550100, a medium pizza with bacon and extra cheese, and submit it. Report the size and toppings the server echoed back.",
+  "url": "https://httpbin.org/forms/post",
+  "result": "done",
+  "turns": [
+    {
+      "runId": "71a3db09-67f9-4520-a74d-56287acd8c6b",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "71a3db09-67f9-4520-a74d-56287acd8c6b",
+      "turn": 1,
+      "action": {
+        "type": "fill",
+        "ref": "e1",
+        "value": "Test User"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1379,
+        "inputTokens": 125,
+        "outputTokens": 93,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "71a3db09-67f9-4520-a74d-56287acd8c6b",
+      "turn": 2,
+      "action": {
+        "type": "fill",
+        "ref": "e2",
+        "value": "5305550100"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 813,
+        "inputTokens": 216,
+        "outputTokens": 94,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "71a3db09-67f9-4520-a74d-56287acd8c6b",
+      "turn": 3,
+      "action": {
+        "type": "click",
+        "ref": "e5"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 749,
+        "inputTokens": 259,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "71a3db09-67f9-4520-a74d-56287acd8c6b",
+      "turn": 4,
+      "action": {
+        "type": "click",
+        "ref": "e7"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 684,
+        "inputTokens": 285,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "71a3db09-67f9-4520-a74d-56287acd8c6b",
+      "turn": 5,
+      "action": {
+        "type": "click",
+        "ref": "e8"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 744,
+        "inputTokens": 314,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "71a3db09-67f9-4520-a74d-56287acd8c6b",
+      "turn": 6,
+      "action": {
+        "type": "click",
+        "ref": "e13"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1393,
+        "inputTokens": 201,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3644
+      }
+    },
+    {
+      "runId": "71a3db09-67f9-4520-a74d-56287acd8c6b",
+      "turn": 7,
+      "action": {
+        "type": "done",
+        "value": "Size: medium. Toppings: bacon and cheese (the server echoed \"topping\": [\"bacon\", \"cheese\"]). Customer name Test User and telephone 5305550100 were also echoed."
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/post",
+        "title": "",
+        "elementCount": 0
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2206,
+        "inputTokens": 207,
+        "outputTokens": 284,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3865
+      }
+    }
+  ],
+  "wallEvents": []
+}

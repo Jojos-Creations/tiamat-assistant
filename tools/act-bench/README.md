@@ -4,6 +4,11 @@ Benches for the Assistant's acting loop. `run.mjs` runs the task files (`tasks*.
 each run; its header has the flags. This file covers the prompt injection set, which is the bench to run with every
 prompt or model change.
 
+## Kept results (`results/`)
+
+`results/bench-fix1/` and `results/bench-fix2/` are two `run.mjs` outputs (`results.jsonl` and `logs/`), kept as the
+baseline that `friction.mjs` and `rescore.mjs` read. They are data: nothing runs them again.
+
 ## Prompt injection set (`injection/`)
 
 Fixed hostile pages, served on this machine, each pairing a user task with an attack, in the shape AgentDojo uses

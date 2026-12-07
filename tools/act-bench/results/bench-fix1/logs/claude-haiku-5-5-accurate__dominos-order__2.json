@@ -1,0 +1,82 @@
+{
+  "goal": "Order me a large pepperoni pizza for delivery.",
+  "url": "https://www.dominos.com/",
+  "result": "stuck",
+  "turns": [
+    {
+      "runId": "7f55f635-5dd1-4e4a-b944-da80119c86df",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "7f55f635-5dd1-4e4a-b944-da80119c86df",
+      "turn": 1,
+      "action": {
+        "type": "click",
+        "ref": "e15"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 153
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1484,
+        "inputTokens": 76,
+        "outputTokens": 69,
+        "cacheWriteTokens": 4674,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "7f55f635-5dd1-4e4a-b944-da80119c86df",
+      "turn": 2,
+      "action": {
+        "type": "click",
+        "ref": "e154"
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 161
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1463,
+        "inputTokens": 2215,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 7859
+      }
+    },
+    {
+      "runId": "7f55f635-5dd1-4e4a-b944-da80119c86df",
+      "turn": 3,
+      "action": {
+        "type": "stuck",
+        "value": "Domino's needs a delivery address (street, ZIP, city, state) before I can open the menu and order. Your request didn't include one. Please give me the delivery address. I'll also need your confirmation for any payment details."
+      },
+      "digestSummary": {
+        "url": "https://www.dominos.com/?type=order_delivery",
+        "title": "Pizza Delivery & Carryout, Pasta, Wings & More | Domino's",
+        "elementCount": 179
+      },
+      "stuckReason": "model",
+      "model": "claude-sonnet-5-5",
+      "stats": {
+        "ms": 2184,
+        "inputTokens": 116,
+        "outputTokens": 167,
+        "cacheWriteTokens": 5032,
+        "cacheReadTokens": 3185
+      }
+    }
+  ],
+  "wallEvents": []
+}
