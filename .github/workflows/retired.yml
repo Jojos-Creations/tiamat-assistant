@@ -38,8 +38,9 @@ jobs:
           token: ${{ secrets.BROWSER_READ_TOKEN }}
           path: browser
           persist-credentials: false
-      # npm ci runs Electron's install script, which downloads the binary these tests drive.
       - run: npm ci
+      # npm ci leaves node_modules/electron/dist empty, so the binary these tests drive is fetched by its own installer.
+      - run: node node_modules/electron/install.js
       # The Browser's own packages, for its tsc build. Its install scripts are not needed and its Electron is this one's.
       - run: npm ci --ignore-scripts
         working-directory: browser
