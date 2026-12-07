@@ -18,11 +18,13 @@ const SOURCE = /\.(ts|tsx|mjs|cjs|js)$/;
 const CONFIG = /\.(json|ya?ml)$/;
 const SKIPPED_DIRS = new Set(['node_modules', 'dist', '.git', '.scratch']);
 const SKIPPED_FILES = new Set(['package-lock.json']);
+/** Tests kept out of the run, whose files import the Browser's modules and name its paths on purpose. */
+const RETIRED = path.join(repo, 'test', 'retired');
 
 function walk(dir: string, pattern: RegExp): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
-    if (SKIPPED_DIRS.has(entry.name) || SKIPPED_FILES.has(entry.name)) return [];
+    if (SKIPPED_DIRS.has(entry.name) || SKIPPED_FILES.has(entry.name) || full === RETIRED) return [];
     return entry.isDirectory() ? walk(full, pattern) : pattern.test(entry.name) ? [full] : [];
   });
 }
@@ -63,6 +65,46 @@ function configEscapes(root: string): string[] {
   });
 }
 
+/** A string literal; its `${...}` holes stay as written. */
+const STRING = String.raw`'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|\x60(?:[^\x60\\]|\\.)*\x60`;
+
+/** How many directories above its start a path climbs once its own `x/..` pairs cancel; `${...}` at the front stands for the file's folder. */
+function climb(literal: string): number {
+  const segments = path.posix.normalize(literal.replace(/^\$\{[^}]*\}\//, '').replaceAll('\\', '/')).split('/');
+  const level = segments.findIndex((segment) => segment !== '..');
+  return level === -1 ? segments.length : level;
+}
+
+/**
+ * Paths a file builds out of `..` segments that leave `root` by climbing from the file's own folder, whether written
+ * as one string (`'../../x/y.ts'`), as separate arguments (`'..', '..', 'x', 'y.ts'`), or as pieces added together
+ * (`here + '/../../x'`, `'..' + '/..'`). None of these is an import, so the import scan cannot see them, and none
+ * names the Browser, so the name scan cannot either. A run of literals is joined as the code would join it: `+` end to
+ * end, `,` as path arguments.
+ */
+function dotDotEscapes(root: string, files = walk(root, SOURCE)): string[] {
+  const piece = new RegExp(String.raw`(${STRING})|([,+])`, 'g');
+  const run = new RegExp(String.raw`(?:${STRING})(?:\s*[,+]\s*(?:${STRING}))*`, 'g');
+  return files.flatMap((file) => {
+    const depth = path.relative(root, path.dirname(file)).split(path.sep).filter(Boolean).length;
+    const text = withoutComments(readFileSync(file, 'utf8'));
+    return [...text.matchAll(run)]
+      .map((m) => [...m[0].matchAll(piece)].map((p) => (p[1] !== undefined ? p[1].slice(1, -1) : p[2] === ',' ? '/' : '')).join(''))
+      .filter((joined) => /^(\$\{[^}]*\}\/|\/)?\.\.(\/|\\|$)/.test(joined) && climb(joined.replace(/^(\$\{[^}]*\}\/|\/)/, '')) > depth)
+      .map((joined) => `${path.relative(root, file)} -> ${joined}`);
+  });
+}
+
+/** Paths a workflow or other YAML file names with `../` that resolve outside `root`, taken from the repository's top folder. */
+function yamlEscapes(root: string): string[] {
+  return walk(root, /\.ya?ml$/).flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(/(?:^|[\s:'"])((?:\.\.\/)+[^\s'"]*)/gm)]
+      .map((m) => m[1]!)
+      .filter((s) => !path.resolve(root, s).startsWith(root + path.sep))
+      .map((s) => `${path.relative(root, file)} -> ${s}`),
+  );
+}
+
 test('no file of this repository imports outside it, so it builds with nothing beside it', () => {
   const files = walk(repo, SOURCE);
   assert.ok(files.length > 380, `the scan found only ${files.length} files`);
@@ -71,14 +113,19 @@ test('no file of this repository imports outside it, so it builds with nothing b
   }
   assert.deepEqual(escapes(repo, files), []);
   assert.deepEqual(configEscapes(repo), []);
+  assert.deepEqual(yamlEscapes(repo), []);
+});
+
+test('no path built from `..` segments leaves the repository, whatever it names', () => {
+  assert.deepEqual(dotDotEscapes(repo), []);
 });
 
 test('nothing in the code or configuration names the Browser\'s checkout', () => {
   assert.deepEqual(namesBrowser(repo), []);
 });
 
-/** The two tests that read the vendored declarations, so they spell the prefixes the rule below looks for. */
-const TESTS_OF_THE_NAMES = [path.join('test', 'self-contained.test.ts'), path.join('test', 'vendored-host.test.ts')];
+/** The tests that read the vendored declarations or hold imports to them, so they spell the prefixes the rule below looks for. */
+const TESTS_OF_THE_NAMES = [path.join('test', 'self-contained.test.ts'), path.join('test', 'vendored-host.test.ts'), path.join('test', 'package-imports.test.ts')];
 
 test('only host-types.ts and the vendored declarations name the Browser\'s types', () => {
   const named = walk(repo, SOURCE)
@@ -86,6 +133,12 @@ test('only host-types.ts and the vendored declarations name the Browser\'s types
     .filter((f) => /['"]@host(-renderer)?\//.test(readFileSync(f, 'utf8')))
     .map((f) => path.relative(repo, f));
   assert.deepEqual(named, ['host-types.ts']);
+});
+
+test('the retired tests sit outside the scans, which are meant for files that build with nothing beside them (positive control)', () => {
+  assert.ok(readdirSync(RETIRED).includes('README.md'), 'the folder exists');
+  assert.ok(walk(RETIRED, SOURCE).length >= 30, 'positive control: the folder holds the retired test files');
+  assert.deepEqual(walk(repo, SOURCE).filter((f) => f.startsWith(RETIRED + path.sep)), []);
 });
 
 test('a planted escape is found in each form and an ordinary import is not (positive control)', () => {
@@ -125,6 +178,31 @@ test('a planted path to the Browser is found in code, in configuration and in a 
     writeFileSync(path.join(root, 'tools', 'c.ts'), `// regenerated from ${name}/electron\n/* the ${name}/src folder */\nexport const CLIENT = '${name}';`);
     assert.deepEqual(namesBrowser(root).sort(), ['ci.yml', path.join('tools', 'a.mjs'), path.join('tools', 'b.ts'), 'tsconfig.json']);
     assert.deepEqual(configEscapes(root).map((e) => e.split(' -> ')[0]), ['tsconfig.json', 'tsconfig.json'], 'both paths of a config that leave the repository are found');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+/** Two dots, spelled out so this file holds no `..` literal of its own for the scan to read as an escape. */
+const UP = '.'.repeat(2);
+
+test('a planted `..` path that leaves the repository is found as separate segments, as one string and in a template, and one that stays inside is not (positive control)', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'dotdot-'));
+  try {
+    mkdirSync(path.join(root, 'tools'), { recursive: true });
+    mkdirSync(path.join(root, '.github', 'workflows'), { recursive: true });
+    writeFileSync(path.join(root, 'tools', 'segments.mjs'), `const main = path.join(here, '${UP}', '${UP}', 'electron', 'main.ts');`);
+    writeFileSync(path.join(root, 'tools', 'single.mjs'), `const main = path.resolve(dir, '${UP}/${UP}/electron/main.ts');`);
+    writeFileSync(path.join(root, 'tools', 'template.mjs'), `const main = \`\${here}/${UP}/${UP}/electron/main.ts\`;`);
+    writeFileSync(path.join(root, 'tools', 'added.mjs'), `const main = here + '/${UP}/${UP}/electron/main.ts';`);
+    writeFileSync(path.join(root, 'tools', 'added-segments.mjs'), `const main = join(here, '${UP}' + '/${UP}', 'electron');`);
+    writeFileSync(path.join(root, 'tools', 'url.mjs'), `const main = new URL('${UP}/${UP}/electron/main.ts', import.meta.url);`);
+    writeFileSync(path.join(root, 'build.ts'), `const out = path.join(here, '${UP}', 'sibling');`);
+    writeFileSync(path.join(root, '.github', 'workflows', 'ci.yml'), `        working-directory: ${UP}/browser`);
+    writeFileSync(path.join(root, 'tools', 'clean.mjs'), [`const root = path.join(here, '${UP}');`, `const out = path.join(here, '${UP}', 'dist');`, `const url = new URL('${UP}/dist-electron', import.meta.url);`, `const sub = path.join(here, 'a', '${UP}', 'b');`, `const added = here + '/${UP}/dist';`, `const addedSegments = join(here, '${UP}' + '/dist');`].join('\n'));
+    writeFileSync(path.join(root, 'tools', 'comment.mjs'), `// path.join(here, '${UP}', '${UP}', 'electron')\nconst fine = 1;`);
+    assert.deepEqual([...new Set(dotDotEscapes(root).map((e) => e.split(' -> ')[0]))].sort(), ['build.ts', path.join('tools', 'added-segments.mjs'), path.join('tools', 'added.mjs'), path.join('tools', 'segments.mjs'), path.join('tools', 'single.mjs'), path.join('tools', 'template.mjs'), path.join('tools', 'url.mjs')].sort(), 'each planted path is found once and the clean files are not');
+    assert.deepEqual(yamlEscapes(root).map((e) => e.split(' -> ')[0]), [path.join('.github', 'workflows', 'ci.yml')]);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

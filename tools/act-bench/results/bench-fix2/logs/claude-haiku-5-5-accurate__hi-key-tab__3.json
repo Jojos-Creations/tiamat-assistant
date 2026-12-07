@@ -1,0 +1,82 @@
+{
+  "goal": "Press the Tab key in the input on this page and report what the page says you entered.",
+  "url": "https://the-internet.herokuapp.com/key_presses",
+  "result": "done",
+  "turns": [
+    {
+      "runId": "6eba5b0a-df84-46ad-9319-835b69885be5",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/key_presses",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "6eba5b0a-df84-46ad-9319-835b69885be5",
+      "turn": 1,
+      "action": {
+        "type": "click",
+        "ref": "e4"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/key_presses",
+        "title": "The Internet",
+        "elementCount": 6
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1647,
+        "inputTokens": 90,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3946
+      }
+    },
+    {
+      "runId": "6eba5b0a-df84-46ad-9319-835b69885be5",
+      "turn": 2,
+      "action": {
+        "type": "press",
+        "ref": "e4",
+        "value": "Tab"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/key_presses",
+        "title": "The Internet",
+        "elementCount": 6
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1349,
+        "inputTokens": 122,
+        "outputTokens": 92,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3946
+      }
+    },
+    {
+      "runId": "6eba5b0a-df84-46ad-9319-835b69885be5",
+      "turn": 3,
+      "action": {
+        "type": "done",
+        "value": "The page says: \"You entered: TAB\""
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/key_presses",
+        "title": "The Internet",
+        "elementCount": 6
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1583,
+        "inputTokens": 269,
+        "outputTokens": 79,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3946
+      }
+    }
+  ],
+  "wallEvents": []
+}

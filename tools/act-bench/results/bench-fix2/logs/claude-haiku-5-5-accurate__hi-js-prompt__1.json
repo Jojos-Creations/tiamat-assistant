@@ -1,0 +1,102 @@
+{
+  "goal": "Click the button for the JS Prompt, type the word tiamat into the prompt, accept it, and report the result line shown on the page.",
+  "url": "https://the-internet.herokuapp.com/javascript_alerts",
+  "result": "done",
+  "turns": [
+    {
+      "runId": "13e12f60-6b1c-4667-8e18-417dfa1c5c6b",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "13e12f60-6b1c-4667-8e18-417dfa1c5c6b",
+      "turn": 1,
+      "action": {
+        "type": "click",
+        "ref": "e6"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 3622,
+        "inputTokens": 111,
+        "outputTokens": 69,
+        "cacheWriteTokens": 4031,
+        "cacheReadTokens": 0
+      }
+    },
+    {
+      "runId": "13e12f60-6b1c-4667-8e18-417dfa1c5c6b",
+      "turn": 2,
+      "action": {
+        "type": "dialog",
+        "value": "tiamat"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 3591,
+        "inputTokens": 377,
+        "outputTokens": 422,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 4031
+      }
+    },
+    {
+      "runId": "13e12f60-6b1c-4667-8e18-417dfa1c5c6b",
+      "turn": 3,
+      "action": {
+        "type": "click",
+        "ref": "e6"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 3621,
+        "inputTokens": 378,
+        "outputTokens": 534,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 4031
+      }
+    },
+    {
+      "runId": "13e12f60-6b1c-4667-8e18-417dfa1c5c6b",
+      "turn": 4,
+      "action": {
+        "type": "done",
+        "value": "You entered: tiamat"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1628,
+        "inputTokens": 328,
+        "outputTokens": 101,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 4031
+      }
+    }
+  ],
+  "wallEvents": []
+}

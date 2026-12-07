@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Closed sections after a long drawn page</title>
+<style>body { font: 16px sans-serif; margin: 0; } p { margin: 6px 12px; }</style>
+</head>
+<body>
+<!-- 150 drawn links, three closed sections of 40 hidden links, 40 drawn footer links, then a fourth closed section that
+     holds the one control a goal names: the window is full of drawn links, so the pin makes its room from hidden ones. -->
+<div id="page"></div>
+<script>
+  const page = document.getElementById('page');
+  const drawn = (prefix, n) => {
+    for (let i = 1; i <= n; i += 1) page.insertAdjacentHTML('beforeend', '<p><a href="#' + prefix + i + '">' + prefix + ' ' + i + '</a></p>');
+  };
+  const section = (name, n, extra) => {
+    let items = '';
+    for (let i = 1; i <= n; i += 1) items += '<li><a href="#' + name + i + '">' + name + ' link ' + i + '</a></li>';
+    page.insertAdjacentHTML('beforeend', '<details><summary>' + name + '</summary><ul>' + items + (extra || '') + '</ul></details>');
+  };
+  drawn('Story', 150);
+  section('A', 40);
+  section('B', 40);
+  section('C', 40);
+  drawn('Foot', 40);
+  section('D', 40, '<li><a href="#careers">Careers</a></li>');
+</script>
+</body>
+</html>

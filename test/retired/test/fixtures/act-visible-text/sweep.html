@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Visible text a box test can miss</title>
+<style>
+  body { background: #fff; color: #111; font: 16px sans-serif; }
+  .gradient { background: linear-gradient(90deg, #c00, #00c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stroke { -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px #111; }
+</style>
+</head>
+<body>
+<div id="scrolled" style="height:60px;overflow:auto"><p>SEEN-SCROLLED-PAST the top of a box scrolled down</p><div style="height:400px"></div></div>
+<div style="height:60px;overflow:auto;position:relative"><p style="position:absolute;left:-9999px">HIDDEN-SCROLLER-NEGATIVE before where a scroll box can scroll to</p></div>
+<div style="height:60px;overflow:auto"><p style="position:absolute;left:-9999px">HIDDEN-ESCAPES-SCROLLER placed outside a scroll box it does not belong to</p></div>
+<div style="display:contents"><p>SEEN-CONTENTS text in a box-less wrapper</p></div>
+<div style="display:contents;opacity:0"><p>SEEN-CONTENTS-OPACITY opacity on a box-less wrapper paints nothing</p></div>
+<div style="display:contents;overflow:hidden;width:0;height:0"><p>SEEN-CONTENTS-OVERFLOW overflow on a box-less wrapper clips nothing</p></div>
+<ul style="display:contents"><li>SEEN-CONTENTS-LIST a list item under a box-less list</li></ul>
+<div style="display:flex"><span style="display:contents"><b>SEEN-CONTENTS-FLEX in a flex row</b></span></div>
+<div id="slots"><span>SEEN-SLOTTED slotted light text</span>SEEN-SLOTTED-BARE bare slotted text<i slot="named">SEEN-SLOTTED-NAMED named slot</i></div>
+<div id="nested"><span>SEEN-SLOTTED-NESTED through two slots</span></div>
+<div id="fallback"></div>
+<p>line one<br>SEEN-AFTER-BR after a line break<br><br>SEEN-AFTER-TWO-BR after two</p>
+<p><ruby>SEEN-RUBY-BASE base <rp>(</rp><rt>SEEN-RUBY-TEXT</rt><rp>)</rp></ruby></p>
+<svg width="400" height="80"><text x="0" y="20">SEEN-SVG-TEXT drawn by svg</text><text x="0" y="45"><tspan>SEEN-SVG-TSPAN</tspan></text><foreignObject x="0" y="50" width="400" height="30"><p xmlns="http://www.w3.org/1999/xhtml" style="margin:0">SEEN-FOREIGN-OBJECT html in svg</p></foreignObject></svg>
+<math><mi>x</mi><mo>=</mo><mtext>SEEN-MATH-TEXT</mtext></math>
+<table><tr><td>SEEN-TD in a table cell</td><th>SEEN-TH a header cell</th></tr><caption>SEEN-CAPTION</caption></table>
+<div style="display:table"><div style="display:table-row"><div style="display:table-cell">SEEN-TABLE-CELL-DIV</div></div></div>
+<dialog open>SEEN-DIALOG-OPEN text in an open dialog</dialog>
+<div style="overflow:hidden;width:0;height:0"><div id="pop" popover="manual">SEEN-POPOVER-SHOWN a popover in a box of no size</div></div>
+<div style="transform:translateX(0);overflow:hidden;width:50px;height:20px"><div id="pop2" popover="manual">SEEN-POPOVER-IN-TRANSFORM a popover under a small transformed clipper</div></div>
+<p>SEEN-AFTER-POPOVER after the popover in the page</p>
+<div style="height:60px;overflow:auto"><div style="height:400px"></div><p>SEEN-SCROLLED-AUTO below the fold of a scroll box</p></div>
+<div style="height:60px;overflow:hidden"><div style="height:60px;overflow-y:auto"><div style="height:400px"></div><p>SEEN-SCROLLER-IN-HIDDEN a scroll box inside a clipped shell</p></div></div>
+<div style="height:60px;overflow:hidden;position:relative"><div style="position:absolute;inset:0;overflow:auto"><div style="height:400px"></div><p>SEEN-ABS-SCROLLER-IN-HIDDEN</p></div></div>
+<h2 class="gradient">SEEN-GRADIENT-TEXT a heading painted by its background</h2>
+<p class="gradient"><span>SEEN-GRADIENT-CHILD a child of gradient text</span></p>
+<h2 class="stroke">SEEN-STROKE-TEXT outlined letters</h2>
+<div style="column-count:2">SEEN-COLUMNS text set in two columns</div>
+<div style="display:grid"><span>SEEN-GRID in a grid</span></div>
+<p style="writing-mode:vertical-rl;height:300px">SEEN-VERTICAL set top to bottom</p>
+<fieldset><legend>SEEN-LEGEND</legend>SEEN-FIELDSET</fieldset>
+<p><sup>SEEN-SUP</sup> and <sub>SEEN-SUB</sub></p>
+<span style="display:inline-block;width:0;height:0;white-space:nowrap">SEEN-ZERO-INLINE-BLOCK overflowing a box of no size</span>
+<p style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:120px">SEEN-ELLIPSIS a long line cut with an ellipsis at the end of it</p>
+<p style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;width:200px">SEEN-LINE-CLAMP the first line of a clamped paragraph and more words after it</p>
+<div style="position:relative;height:0;padding-bottom:30%;overflow:hidden"><p style="position:absolute;inset:0;margin:0">SEEN-RATIO-BOX inside a box sized by padding</p></div>
+<p style="transform:scale(0.5)">SEEN-HALF-SCALE</p>
+<p style="filter:opacity(50%)">SEEN-FILTER-HALF</p>
+<p style="color:oklch(40% 0.1 200)">SEEN-OKLCH colour in another space</p>
+<p>SEEN-TURKISH İstanbul Büyükşehir and Iğdır</p>
+<p>SEEN-SIGMA ΟΔΟ<b>Σ</b> street</p>
+<p>SEEN-ESZETT STRAẞE and Straße</p>
+<p>SEEN-LIGATURE the ﬁle and the ﬂow</p>
+<p lang="tr" style="text-transform:uppercase">SEEN-TURKISH-UPPER istanbul</p>
+<label>SEEN-LABEL <input></label> <button>SEEN-BUTTON</button>
+<div style="contain:paint;width:200px"><p>SEEN-CONTAIN-PAINT inside paint containment</p></div>
+<div style="contain:paint;width:200px;height:40px"><p style="margin-left:5000px;white-space:nowrap">HIDDEN-CONTAIN-PAINT-PUSHED pushed out of paint containment</p></div>
+<div style="contain:strict;width:200px;height:40px"><p style="margin-top:400px">HIDDEN-CONTAIN-STRICT-PUSHED pushed out of strict containment</p></div>
+<div style="contain:content;width:200px;height:40px"><p style="margin-left:5000px;white-space:nowrap">HIDDEN-CONTAIN-CONTENT-PUSHED pushed out of content containment</p></div>
+<div style="contain:paint;width:0;height:0"><p>HIDDEN-CONTAIN-PAINT-ZERO in paint containment of no size</p></div>
+<p style="position:fixed;left:10000px;top:0">HIDDEN-FIXED-RIGHT fixed past the right edge</p>
+<p style="position:fixed;top:10000px;left:0">HIDDEN-FIXED-BELOW fixed past the bottom edge</p>
+<div style="position:fixed;right:0;bottom:0;width:200px;height:100px;overflow:auto;background:#eee"><div style="height:500px"></div><p>SEEN-FIXED-SCROLLER-BELOW the bottom of a fixed panel that scrolls</p></div>
+<p style="position:fixed;left:0;bottom:0;margin:0">SEEN-FIXED-BAR a bar fixed to the bottom</p>
+<div style="transform:translateX(0)"><p style="position:fixed;left:10000px">SEEN-FIXED-IN-TRANSFORM fixed inside a transformed box scrolls with the page</p></div>
+<div style="height:3000px"></div>
+<section style="content-visibility:auto;contain-intrinsic-size:auto 500px"><p>SEEN-CONTENT-VISIBILITY-AUTO far down the page</p></section>
+<script>
+  const slots = document.getElementById('slots').attachShadow({ mode: 'open' });
+  slots.innerHTML = '<div><slot></slot></div><p><slot name="named"></slot></p>';
+  const inner = document.createElement('div');
+  inner.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>';
+  const nested = document.getElementById('nested').attachShadow({ mode: 'open' });
+  nested.appendChild(inner);
+  inner.appendChild(document.createElement('slot'));
+  document.getElementById('fallback').attachShadow({ mode: 'open' }).innerHTML = '<slot>SEEN-SLOT-FALLBACK default slot content</slot>';
+  document.getElementById('pop').showPopover();
+  document.getElementById('pop2').showPopover();
+  document.getElementById('scrolled').scrollTop = 300;
+</script>
+</body>
+</html>

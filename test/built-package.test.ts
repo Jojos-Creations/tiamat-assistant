@@ -86,10 +86,12 @@ test('the built main.mjs loads outside the Browser and registers its channels an
 
     assert.deepEqual(hooks, ['saved runs and recordings', 'AI keys', 'sign-in', 'guarded sites'], 'removal hooks come first, in order');
     assert.ok(channels.length > 20, `the add-on opened its channels (${channels.length})`);
-    for (const channel of ['act:pause-answer']) assert.ok(channels.includes(channel), `${channel} is opened`);
+    for (const channel of ['act:start', 'act:cancel', 'act:pause-answer', 'allowance:status', 'allowance:buy', 'keys:list', 'local-ai:find', 'byok:status', 'model:get', 'consent:set']) assert.ok(channels.includes(channel), `${channel} is opened`);
     assert.ok(channels.some((c) => c.startsWith('allowance:')), 'the allowance channels are opened');
     assert.ok(calls.includes('devEntry:--act'), 'the --act entry is offered');
     for (const seam of ['drivenPageCheck', 'startupTask', 'accountLink', 'webviewPartition']) assert.ok(calls.some((c) => c.startsWith(`${seam}:`)), `${seam} is registered`);
+    assert.equal(calls.filter((c) => c.startsWith('drivenPageCheck:')).length, 1, 'one driven-page check, registered through the context and not through a copy of the Browser\'s registry');
+    assert.ok(calls.includes('webviewPartition:assistant-run'), 'the run partition is registered');
     assert.equal(new Set(channels).size, channels.length, 'no channel is opened twice');
   } finally {
     delete (globalThis as { __tiamatHostRequire?: unknown }).__tiamatHostRequire;

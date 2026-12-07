@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Images</title></head>
+<body>
+<h1>Gallery</h1>
+<!-- 1: no alt; the real file is in data-src while src is a placeholder -->
+<p><img id="lazy" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="/photos/Sunset_over_Lisbon_harbour.jpg"></p>
+<!-- 2: file words only in the srcset -->
+<p><img id="srcset" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" srcset="/photos/Old_stone_bridge_at_dawn-480.jpg 480w, /photos/b-960.jpg 960w"></p>
+<!-- 3: described by another element -->
+<p><img id="described" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" aria-describedby="why"></p>
+<p id="why">Chart of winter rainfall</p>
+<!-- 4: a card whose heading names it -->
+<div class="card"><img id="card" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><h3>Hotel Aurora, Lisbon</h3><span>from 90 euro</span></div>
+<!-- 5: inside a clickable wrapper that is not a link the digest lists -->
+<div onclick="void 0"><img id="holder" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><b>Open the photo album</b></div>
+<!-- 6: nothing to say: stays out -->
+<p><img id="blank" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></p>
+<!-- 7: two pictures share a long block of text: neither is named by it -->
+<section><img id="twin1" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img id="twin2" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+<p>Some words that belong to the whole section and not to either picture alone, which is what a block with two pictures in it is.</p></section>
+<!-- 8: its own alt wins and is not marked -->
+<p><img id="alt" alt="Aerial photo of the harbour" width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></p>
+<!-- a link that is only a picture, in a card with a heading -->
+<div class="card"><a href="#cafe"><img width="120" height="90" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></a><h3>Riverside Cafe, Porto</h3></div>
+<!-- a big canvas with nothing in it, and one with a fallback -->
+<canvas id="blank-canvas" width="400" height="300"></canvas>
+<canvas id="named-canvas" width="400" height="300" aria-label="Monthly sales"></canvas>
+</body></html>

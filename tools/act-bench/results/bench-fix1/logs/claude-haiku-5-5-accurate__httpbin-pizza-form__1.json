@@ -1,0 +1,167 @@
+{
+  "goal": "Fill in this pizza order form: customer name Test User, telephone 5305550100, a medium pizza with bacon and extra cheese, and submit it. Report the size and toppings the server echoed back.",
+  "url": "https://httpbin.org/forms/post",
+  "result": "done",
+  "turns": [
+    {
+      "runId": "f9da177f-2af2-4f6a-9b02-929314503b5f",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "f9da177f-2af2-4f6a-9b02-929314503b5f",
+      "turn": 1,
+      "action": {
+        "type": "fill",
+        "ref": "e1",
+        "value": "Test User"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1829,
+        "inputTokens": 125,
+        "outputTokens": 93,
+        "cacheWriteTokens": 3637,
+        "cacheReadTokens": 0
+      }
+    },
+    {
+      "runId": "f9da177f-2af2-4f6a-9b02-929314503b5f",
+      "turn": 2,
+      "action": {
+        "type": "fill",
+        "ref": "e2",
+        "value": "5305550100"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1502,
+        "inputTokens": 216,
+        "outputTokens": 94,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "f9da177f-2af2-4f6a-9b02-929314503b5f",
+      "turn": 3,
+      "action": {
+        "type": "click",
+        "ref": "e5"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1378,
+        "inputTokens": 259,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "f9da177f-2af2-4f6a-9b02-929314503b5f",
+      "turn": 4,
+      "action": {
+        "type": "click",
+        "ref": "e7"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 667,
+        "inputTokens": 285,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "f9da177f-2af2-4f6a-9b02-929314503b5f",
+      "turn": 5,
+      "action": {
+        "type": "click",
+        "ref": "e8"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 673,
+        "inputTokens": 314,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3637
+      }
+    },
+    {
+      "runId": "f9da177f-2af2-4f6a-9b02-929314503b5f",
+      "turn": 6,
+      "action": {
+        "type": "click",
+        "ref": "e13"
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/forms/post",
+        "title": "",
+        "elementCount": 13
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1442,
+        "inputTokens": 201,
+        "outputTokens": 101,
+        "cacheWriteTokens": 459,
+        "cacheReadTokens": 3185
+      }
+    },
+    {
+      "runId": "f9da177f-2af2-4f6a-9b02-929314503b5f",
+      "turn": 7,
+      "action": {
+        "type": "done",
+        "value": "Size: medium. Toppings: bacon and cheese. The echo also shows custname \"Test User\" and custtel \"5305550100\"."
+      },
+      "digestSummary": {
+        "url": "https://httpbin.org/post",
+        "title": "",
+        "elementCount": 0
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2195,
+        "inputTokens": 207,
+        "outputTokens": 251,
+        "cacheWriteTokens": 680,
+        "cacheReadTokens": 3185
+      }
+    }
+  ],
+  "wallEvents": []
+}

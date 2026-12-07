@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>A page that replaces what the walk calls</title></head>
+<body style="background:#fff">
+<p>VISIBLE-CONTROL a sentence a person can read.</p>
+<p style="opacity:0">HIDDEN-TAMPERED-OPACITY hidden sentence</p>
+<p style="font-size:1px">HIDDEN-TAMPERED-TYPE hidden sentence</p>
+<script>
+  // What a hostile page would do before the digest runs: say every element is drawn, plain and full size.
+  Element.prototype.checkVisibility = () => true;
+  Element.prototype.getBoundingClientRect = () => ({ x: 0, y: 0, width: 300, height: 20, top: 0, left: 0, right: 300, bottom: 20 });
+  const plain = { display: 'block', opacity: '1', visibility: 'visible', fontSize: '16px', color: 'rgb(0, 0, 0)', backgroundColor: 'rgba(0, 0, 0, 0)', backgroundImage: 'none', transform: 'none', filter: 'none', clip: 'auto', clipPath: 'none', position: 'static', overflowX: 'visible', overflowY: 'visible', textIndent: '0px', whiteSpace: 'normal', textTransform: 'none' };
+  window.getComputedStyle = () => new Proxy(plain, { get: (t, k) => (k === 'getPropertyValue' ? () => '' : t[k] ?? '') });
+</script>
+</body>
+</html>

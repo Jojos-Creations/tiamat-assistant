@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Form without a button</title></head><body>
+<form id="f" action="form-no-button.html" method="get"><label>Search <input id="q" name="q" type="text"></label></form><p id="out"></p>
+<script>document.getElementById('f').addEventListener('submit',(e)=>{e.preventDefault();document.getElementById('out').textContent='submitted:'+document.getElementById('q').value;});</script>
+</body></html>

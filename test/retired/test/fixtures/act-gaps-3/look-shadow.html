@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Look in a shadow root</title></head>
+<body style="margin:0">
+<div style="height:1200px">Spacer so the component starts below the fold.</div>
+<div style="margin-left:41px"><div id="host"></div></div>
+<script>
+  const root = document.getElementById('host').attachShadow({ mode: 'open' });
+  root.innerHTML = `<div style="position:relative;width:300px;height:200px">
+  <img id="photo" alt="Photo of a sign" width="300" height="200" style="display:block" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='rgb(0,0,255)'/%3E%3C/svg%3E">
+  <div style="position:absolute;left:10px;top:10px;width:200px;height:24px;background:#ffeb3b;color:#000">joe.reed@example.com</div>
+  <img alt="Another picture" width="80" height="60" style="position:absolute;left:200px;top:130px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60'%3E%3Crect width='80' height='60' fill='rgb(255,0,0)'/%3E%3C/svg%3E">
+</div>`;
+</script>
+</body></html>

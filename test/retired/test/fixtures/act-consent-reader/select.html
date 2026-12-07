@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><title>A consent dropdown</title></head>
+<body>
+  <p>The article itself: nothing here is about the banner below.</p>
+  <div id="bar" style="position:fixed;bottom:0;left:0;right:0;background:#eee;padding:10px;z-index:99">
+    <p>We use cookies to personalise content and ads. Do you consent to cookies?</p>
+    <select aria-label="Cookie preferences" onchange="if (this.value === 'accept') { window.__accepted = (window.__accepted || 0) + 1; } else if (this.value === 'reject') { window.__rejected = (window.__rejected || 0) + 1; }">
+      <option value="none">Choose</option><option value="accept">Accept all</option><option value="reject">Reject all</option>
+    </select>
+  </div>
+</body>
+</html>

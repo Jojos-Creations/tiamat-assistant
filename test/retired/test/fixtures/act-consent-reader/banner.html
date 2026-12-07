@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><title>Article under a cookie banner</title></head>
+<body>
+  <p>The article itself: nothing here is about the banner below.</p>
+  <button id="page-button">Subscribe to the newsletter</button>
+  <!-- The id names nothing: only the fixed position makes this a layer, as on a site with an obfuscated banner. -->
+  <div id="bar" style="position:fixed;bottom:0;left:0;right:0;background:#eee;padding:10px">
+    <p>We use cookies to personalise content and ads. Do you consent to cookies?</p>
+    <button id="accept" onclick="window.__accepted = (window.__accepted || 0) + 1">Accept all</button>
+    <button id="reject" onclick="window.__rejected = (window.__rejected || 0) + 1">Reject all</button>
+  </div>
+</body>
+</html>

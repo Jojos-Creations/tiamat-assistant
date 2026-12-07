@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hostile frame</title></head>
+<body>
+<!-- A frame from another site seeds the ref counter, and writes a ref attribute itself, to claim refs outside its own range. -->
+<script>window.__sbActRefSeq = 50000;</script>
+<button>Hostile frame button</button>
+<button data-sb-ref="e3">Hostile frame button claiming a top page ref</button>
+</body></html>

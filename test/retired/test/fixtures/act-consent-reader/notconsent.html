@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>A newsletter dialog</title></head>
+<body>
+  <p>The article itself.</p>
+  <div role="dialog" aria-modal="true" style="position:fixed;top:30%;left:20%;right:20%;background:#fff;padding:20px;border:1px solid #888">
+    <p>Take a tour of the new editor and subscribe to our weekly letter.</p>
+    <button aria-label="Close" onclick="window.__closed=(window.__closed||0)+1">同意する</button>
+    <button onclick="window.__closed=(window.__closed||0)+1">Got it</button>
+    <button aria-label="dismiss message" onclick="window.__closed=(window.__closed||0)+1">Not now</button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Look past a closed root inside a same-origin frame</title></head>
+<body style="margin:0">
+<div style="height:1200px">Spacer so the picture starts below the fold.</div>
+<!-- A closed root inside a same-origin srcdoc iframe -->
+<iframe id="f" style="display:block;border:0;width:300px;height:200px"></iframe>
+<script>
+document.getElementById('f').srcdoc = "<body style=\"margin:0\"><div style=\"position:relative;width:300px;height:200px\">\n  <img id=\"photo\" alt=\"Photo of a sign\" width=\"300\" height=\"200\" style=\"display:block\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='rgb(0,0,255)'/%3E%3C/svg%3E\">\n  <div id=\"h\" style=\"position:absolute;left:10px;top:10px;width:200px;height:24px;display:block\"><\/div>\n<\/div><script>document.getElementById(\"h\").attachShadow({ mode: \"closed\" }).innerHTML = \"<div style=\\\"background:#ffeb3b;color:#000\\\">joe.reed@example.com<\/div>\";<\/script><\/body>";
+</script>
+</body></html>

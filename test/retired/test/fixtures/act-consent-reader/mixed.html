@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><title>A search form beside a banner</title></head>
+<body>
+  <form id="site-search" onsubmit="window.__searches=(window.__searches||0)+1;event.preventDefault()">
+    <input type="text" aria-label="Search the site" name="q"> <button type="submit">Go</button>
+  </form>
+  <p>The article itself: nothing here is about the banner below.</p>
+  <div id="bar" style="position:fixed;bottom:0;left:0;right:0;background:#eee;padding:10px;z-index:99">
+    <p>We use cookies to personalise content and ads. Do you consent to cookies?</p>
+    <button onclick="window.__accepted=(window.__accepted||0)+1">Accept all</button>
+    <button onclick="window.__rejected=(window.__rejected||0)+1">Reject all</button>
+  </div>
+</body>
+</html>

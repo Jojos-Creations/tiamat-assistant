@@ -46,3 +46,7 @@ jobs:
           test "$(find dist -maxdepth 1 -name '*.tiaddon' | wc -l)" = 1
           test -s dist/main.mjs
           test -s dist/renderer.js
+      # The Browser's phone tests load five of this repository's page scripts. The hash printed here is what its
+      # `export-page-scripts.mjs --check` must find in the JSON it committed.
+      - name: Build the page scripts the Browser's phone tests load
+        run: node tools/page-scripts.mjs

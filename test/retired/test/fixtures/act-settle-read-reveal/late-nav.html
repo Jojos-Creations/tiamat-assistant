@@ -1,0 +1,2 @@
+<!doctype html><title>Start</title><body><p id="status">Ready</p>
+<button onclick="var due = Date.now() + 420; document.getElementById('status').textContent='Working'; setTimeout(function(){ location.href='/after.html?lag=' + Math.max(0, Date.now() - due); }, 420)">Continue</button></body>

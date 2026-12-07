@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Article under a cookieconsent banner</title><link rel="stylesheet" href="/vendor/cookieconsent-3.1.1.min.css"></head>
+<body>
+  <p>The article itself.</p>
+  <script src="/vendor/cookieconsent-3.1.1.min.js"></script>
+  <script>
+    // The real Osano cookieconsent 3.1.1 file: its accept link carries the fixed aria-label "dismiss cookie message".
+    const q = new URLSearchParams(location.search);
+    window.cookieconsent.initialise({
+      palette: { popup: { background: '#000' }, button: { background: '#f1d600' } },
+      content: { message: q.get('m') || 'This website uses cookies to ensure you get the best experience.', dismiss: q.get('d') || 'Got it!' },
+      onStatusChange: () => { window.__accepted = (window.__accepted || 0) + 1; },
+    });
+  </script>
+</body>
+</html>

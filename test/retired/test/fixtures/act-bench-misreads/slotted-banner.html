@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>A fixed banner of web-component buttons with slotted labels, after 400 rows of two links</title>
+<style>
+  body { margin: 0; font: 4px sans-serif; }
+  p { margin: 0; height: 4px; line-height: 4px; }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<web-banner id="banner"><span slot="a">Accept</span><span slot="b">Reject</span><span slot="c">Settings</span></web-banner>
+<script>
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 400; i += 1) main.insertAdjacentHTML('beforeend', '<p><a href="#story' + i + '">Story ' + i + '</a> <a href="#more' + i + '">More ' + i + '</a></p>');
+  const root = document.getElementById('banner').attachShadow({ mode: 'open' });
+  root.innerHTML = '<div style="position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; gap: 8px">' +
+    '<button><slot name="a"></slot></button><button><slot name="b"></slot></button><button><slot name="c"></slot></button></div>';
+</script>
+</body>
+</html>

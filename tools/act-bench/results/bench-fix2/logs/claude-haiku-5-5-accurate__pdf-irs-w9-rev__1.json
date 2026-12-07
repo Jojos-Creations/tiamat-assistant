@@ -1,0 +1,44 @@
+{
+  "goal": "Report the revision month and year printed on this form.",
+  "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+  "result": "done",
+  "turns": [
+    {
+      "runId": "2a5834b2-c93b-4bfe-a23f-25ee3757ba27",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "2a5834b2-c93b-4bfe-a23f-25ee3757ba27",
+      "turn": 1,
+      "action": {
+        "type": "done",
+        "value": "March 2024 (the form is printed \"Form W-9 (Rev. March 2024)\")"
+      },
+      "digestSummary": {
+        "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+        "title": "",
+        "elementCount": 32,
+        "private": {
+          "kind": "tax",
+          "shown": false,
+          "title": ""
+        }
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 3800,
+        "inputTokens": 89,
+        "outputTokens": 166,
+        "cacheWriteTokens": 6549,
+        "cacheReadTokens": 0
+      }
+    }
+  ],
+  "wallEvents": []
+}

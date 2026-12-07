@@ -5,7 +5,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { getDomain } from 'tldts';
-import type { AddonLib, SealedSecrets, SearchEngine, SettingsFiles, WebLib } from '../host-types.js';
+import type { AddonLib, GestureTracker, SealedSecrets, SearchEngine, SettingsFiles, SimpleDocument, WebLib } from '../host-types.js';
 import { lendHost } from '../host-lib.js';
 
 const SEARCH_ENGINES = [
@@ -41,6 +41,9 @@ export const fakeWebLib: WebLib = {
   mistypedEndings: new Set(['com', 'net', 'org', 'edu', 'gov', 'io']),
 };
 
+/** The search address for `query` on `engine` (DuckDuckGo by default), as the lent address helpers build it. */
+export const searchUrl = (query: string, engine: SearchEngine = 'duckduckgo'): string => fakeWebLib.searchUrl(query, engine);
+
 /** Secure storage that is never available, so no test reaches the system's keychain. */
 const NO_SECURE_STORAGE: SealedSecrets = {
   available: () => false,
@@ -58,6 +61,36 @@ export function memorySettings(initial: Record<string, unknown> = {}): SettingsF
     read: <T>(filename: string, fallback: T, isValid: (parsed: unknown) => parsed is T): T => (files.has(filename) && isValid(files.get(filename)) ? (files.get(filename) as T) : fallback),
     write: (filename, value) => void files.set(filename, value),
   };
+}
+
+/** A reader document with nothing in it, as `lib.reader.parseHtml` returns for a page with no content; a test pushes the blocks it needs. */
+export function emptyDocument(url: string): SimpleDocument {
+  let source = url;
+  try {
+    source = new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    // Not an address: the document names the text it was given, as the Browser's does.
+  }
+  return {
+    // The time is fixed so that a test's expected output does not change from run to run.
+    meta: { title: '', source, canonicalUrl: url, retrieved: new Date(0).toISOString(), kind: 'unknown' },
+    navigation: { groups: [], trimmed: 0 },
+    account: { items: [], signedIn: false },
+    outline: [],
+    blocks: [],
+    references: [],
+    omissions: [],
+  };
+}
+
+/** A gesture tracker that remembers a gesture per page and counts it for five seconds: what the add-on may rely on of the Browser's. */
+export function fakeGestureTracker(): GestureTracker {
+  const last = new Map<number, number>();
+  return {
+    recordGesture: (pageId: number, now: number) => void last.set(pageId, now),
+    hasRecentGesture: (pageId: number, now: number) => last.has(pageId) && now - last.get(pageId)! < 5_000,
+    forget: (pageId: number) => void last.delete(pageId),
+  } as unknown as GestureTracker;
 }
 
 /** Page identity needs Electron's Chromium, so a test that reaches it fails here instead of reading a wrong one. */

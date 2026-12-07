@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Controls under ancestors that do not clip them</title>
+<style>body { margin: 0; font: 16px sans-serif; } p { margin: 6px 12px; } #pos { position: relative; } .zero { height: 0; overflow: hidden; } .fix { position: fixed; left: 0; background: #eee; } .abs { position: absolute; left: 0; background: #eee; }</style>
+</head>
+<body>
+<!-- 250 links, then three controls on screen under zero-height wrappers that clip nothing of them: a fixed banner, an absolute control whose containing block is above the wrapper, and a fixed control under a display:contents wrapper that has overflow set. -->
+<div id="pos"><main id="main"></main>
+<div class="zero"><a class="fix" style="top:20px" href="#a">Banner A</a></div>
+<div class="zero"><a class="abs" style="top:50px" href="#b">Banner B</a></div>
+<div style="display:contents;overflow:hidden"><a class="fix" style="top:80px" href="#c">Banner C</a></div></div>
+<script>const m=document.getElementById('main');for(let i=1;i<=250;i+=1)m.insertAdjacentHTML('beforeend','<p><a href="#story'+i+'">Story '+i+'</a></p>');</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>A fixed menu of ten links around blocks, after 400 stories</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  p { margin: 0; height: 20px; line-height: 20px; }
+  #menu { position: fixed; top: 0; right: 0; width: 150px; background: #fff; }
+  #menu div { height: 30px; display: flex; }
+  #menu img { display: block; }
+</style>
+</head>
+<body>
+<!-- Links built as a link around a block have an empty first box. -->
+<main id="main"></main>
+<nav id="menu"></nav>
+<script>
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 400; i += 1) main.insertAdjacentHTML('beforeend', '<p><a href="#story' + i + '">Story ' + i + '</a></p>');
+  const menu = document.getElementById('menu');
+  for (let i = 1; i <= 10; i += 1) menu.insertAdjacentHTML('beforeend', '<a href="#card' + i + '"><div>Card ' + i + '</div></a>');
+</script>
+</body>
+</html>

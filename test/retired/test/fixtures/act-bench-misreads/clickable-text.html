@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Clickable text</title>
+<style>
+  body { font: 16px sans-serif; margin: 0; padding: 12px; }
+  .col-head { cursor: pointer; font-weight: bold; padding: 6px 0; }
+  .col-head + ul[hidden] { display: none; }
+  a.card { cursor: pointer; display: block; }
+  a.card span { cursor: pointer; }
+  a.wrap .inner { cursor: auto; }
+  a.wrap b { cursor: pointer; }
+  .tip { cursor: pointer; }
+</style>
+</head>
+<body>
+<!-- Like nike's and eset's footers: a column heading with no role, no tabindex and no onclick attribute; a script
+     listener opens its list, and the pointing hand is the only sign it can be clicked. -->
+<footer>
+  <div class="col-head" id="support-head">Support</div>
+  <ul id="support-list" hidden>
+    <li><a href="#existing">Existing customers</a></li>
+    <li><a href="#account">My Account</a></li>
+    <li><a href="#renew">Renew a product</a></li>
+  </ul>
+</footer>
+<!-- Text inside links that shows the hand too: one control each, listed once, as the link. -->
+<p><a class="card" href="#shop"><span>Shop the sale</span></a></p>
+<p><a class="wrap" href="#deals"><span class="inner"><b>Today's deals</b></span></a></p>
+<!-- A clickable box (a script listener) with text inside it that inherits the hand: one control, not two. -->
+<div class="tip" id="order-box">Order status <span>track it</span></div>
+<!-- A plain paragraph: no hand, not clickable. -->
+<p>Free returns on every order.</p>
+<script>
+  document.getElementById('support-head').addEventListener('click', () => {
+    const list = document.getElementById('support-list');
+    list.hidden = !list.hidden;
+  });
+</script>
+</body>
+</html>

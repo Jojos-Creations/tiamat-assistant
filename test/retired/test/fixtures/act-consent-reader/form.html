@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><title>A consent form</title></head>
+<body>
+  <p>The article itself: nothing here is about the banner below.</p>
+  <!-- The banner is a form: Enter in any of its fields presses its first submit button, "Accept all". -->
+  <form id="bar" style="position:fixed;bottom:0;left:0;right:0;background:#eee;padding:10px;z-index:99" onsubmit="window.__submits=(window.__submits||0)+1;event.preventDefault()">
+    <p>We use cookies to personalise content and ads. Do you consent to cookies?</p>
+    <label><input type="checkbox" name="m"> Marketing</label>
+    <input type="text" aria-label="Your email" name="e">
+    <button type="submit" onclick="window.__accepted=(window.__accepted||0)+1">Accept all</button>
+    <button type="button" onclick="window.__rejected=(window.__rejected||0)+1">Reject all</button>
+  </form>
+</body>
+</html>

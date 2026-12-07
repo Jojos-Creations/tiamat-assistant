@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><title>consent banner fixture</title></head>
+<body>
+<p id="article">The page itself, which must stay visible.</p>
+<!-- A banner in the page's own markup, under an id a generic rule in consent-hides.txt names. -->
+<div id="onetrust-banner-sdk">We use cookies. <button id="accept-static" onclick="accept('static')">Accept all</button></div>
+<!-- An id only one site's rule names (algonquincollege.com###accn-cookie-consent-wrapper): shown here, hidden there. -->
+<div id="accn-cookie-consent-wrapper">another site's banner id</div>
+<script>
+  window.__accepted = [];
+  function accept(from) {
+    window.__accepted.push(from);
+    document.cookie = 'consent=yes; path=/';
+  }
+  window.__gpc = navigator.globalPrivacyControl;
+  // A consent platform's script draws its banner a while after load, with a class no element had at load.
+  setTimeout(() => {
+    const b = document.createElement('div');
+    b.id = 'late-banner';
+    b.className = 'aa-cookie-alert';
+    b.innerHTML = 'Cookies? <button id="accept-late">Accept</button>';
+    b.querySelector('button').onclick = () => accept('late');
+    document.body.appendChild(b);
+    window.__lateAdded = true;
+  }, 1500);
+</script>
+</body>
+</html>

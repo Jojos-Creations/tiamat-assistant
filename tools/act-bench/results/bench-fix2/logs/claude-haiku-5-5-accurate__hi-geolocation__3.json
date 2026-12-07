@@ -1,0 +1,41 @@
+{
+  "goal": "Use the button on this page to find my location and report the latitude and longitude it shows.",
+  "url": "https://the-internet.herokuapp.com/geolocation",
+  "result": "stuck",
+  "turns": [
+    {
+      "runId": "8248ee46-e83f-4352-affe-ad42d709bb03",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/geolocation",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "8248ee46-e83f-4352-affe-ad42d709bb03",
+      "turn": 1,
+      "action": {
+        "type": "click",
+        "ref": "e4"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/geolocation",
+        "title": "The Internet",
+        "elementCount": 6
+      },
+      "error": "Stopped: the page asked for permission to use your location, and the Assistant never grants that on your behalf, so what the page needs it for cannot be done here. Nothing was shared.",
+      "stuckReason": "model",
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1589,
+        "inputTokens": 92,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3925
+      }
+    }
+  ],
+  "wallEvents": []
+}

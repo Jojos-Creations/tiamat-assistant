@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>A closed section at the top, another origin's frame</title><style>body { margin: 0; font: 16px sans-serif; } p { margin: 6px 12px; }</style></head>
+<body>
+<!-- A closed section of 100 links first on the page, 150 drawn links after it, and a frame of another origin that holds
+     60 more: the closed section's links go before any drawn link when the list is cut, though they sit nearest the screen. -->
+<details id="d"><summary>Menu</summary><ul id="ul"></ul></details>
+<main id="main"></main>
+<iframe src="http://localhost:__PORT__/frame-links.html" style="width:300px;height:100px"></iframe>
+<script>
+  const ul = document.getElementById('ul');
+  for (let i = 1; i <= 100; i += 1) ul.insertAdjacentHTML('beforeend', '<li><a href="#menu' + i + '">Menu link ' + i + '</a></li>');
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 150; i += 1) main.insertAdjacentHTML('beforeend', '<p><a href="#story' + i + '">Story ' + i + '</a></p>');
+</script>
+</body>
+</html>

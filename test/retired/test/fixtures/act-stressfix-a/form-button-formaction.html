@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Form whose button posts elsewhere</title></head><body>
+<form id="f" action="form-button-formaction.html" method="get"><label>Name <input id="q" name="q" type="text"></label>
+<button id="b" type="submit" formaction="other-landing.html">Submit</button></form><p id="out"></p>
+<script>window.__button=0;document.getElementById('b').addEventListener('click',()=>{window.__button+=1;});</script>
+</body></html>

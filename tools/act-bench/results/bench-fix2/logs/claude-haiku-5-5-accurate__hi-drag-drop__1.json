@@ -1,0 +1,61 @@
+{
+  "goal": "Drag box A onto box B so they swap places, then report the order of the two boxes from left to right.",
+  "url": "https://the-internet.herokuapp.com/drag_and_drop",
+  "result": "done",
+  "turns": [
+    {
+      "runId": "6e2bb051-815c-46af-9b14-137cfdbe0b74",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/drag_and_drop",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "6e2bb051-815c-46af-9b14-137cfdbe0b74",
+      "turn": 1,
+      "action": {
+        "type": "drag",
+        "ref": "e4",
+        "value": "e5"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/drag_and_drop",
+        "title": "The Internet",
+        "elementCount": 7
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1539,
+        "inputTokens": 100,
+        "outputTokens": 92,
+        "cacheWriteTokens": 287,
+        "cacheReadTokens": 3638
+      }
+    },
+    {
+      "runId": "6e2bb051-815c-46af-9b14-137cfdbe0b74",
+      "turn": 2,
+      "action": {
+        "type": "done",
+        "value": "B, then A (left to right). Box A now sits on the right of box B, so they have swapped places."
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/drag_and_drop",
+        "title": "The Internet",
+        "elementCount": 7
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2609,
+        "inputTokens": 294,
+        "outputTokens": 285,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 3925
+      }
+    }
+  ],
+  "wallEvents": []
+}

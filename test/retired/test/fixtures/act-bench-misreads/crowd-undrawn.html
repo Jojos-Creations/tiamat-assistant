@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Undrawn fixed layers after the page</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  p { margin: 0; font-size: 4px; line-height: 5px; height: 5px; }
+  #faded { position: fixed; top: 0; left: 0; opacity: 0; }
+  #clipped { position: fixed; top: 0; left: 0; height: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+<!-- 130 small links on screen, then two fixed layers of 150 links that nothing shows: one at opacity 0, one clipped to no height.
+     The links of the page are the ones a person sees, and all of them are listed. -->
+<main id="main"></main>
+<div id="faded"></div>
+<div id="clipped"></div>
+<script>
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 130; i += 1) main.insertAdjacentHTML('beforeend', '<p><a href="#story' + i + '">Story ' + i + '</a></p>');
+  for (const id of ['faded', 'clipped']) {
+    const box = document.getElementById(id);
+    for (let i = 1; i <= 150; i += 1) box.insertAdjacentHTML('beforeend', '<a href="#' + id + i + '">Ghost ' + id + ' ' + i + '</a> ');
+  }
+</script>
+</body>
+</html>

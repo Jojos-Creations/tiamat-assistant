@@ -1,0 +1,12 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Look through a link</title></head>
+<body style="margin:0">
+<div style="height:1600px">Spacer so the picture starts below the fold.</div>
+<div style="position:relative;width:300px;height:200px">
+  <!-- A thumbnail wrapped in a link to its file page: listed as a link, looked at through it -->
+  <a id="thumb" href="#file"><img alt="Photo of a sign" width="300" height="200" style="display:block" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='rgb(0,0,255)'/%3E%3C/svg%3E"></a>
+  <!-- A second picture over the first one's box: it must be blacked out, not shown with it -->
+  <img id="other" alt="Another picture" width="80" height="60" style="position:absolute;left:200px;top:130px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60'%3E%3Crect width='80' height='60' fill='rgb(255,0,0)'/%3E%3C/svg%3E">
+</div>
+<p><a href="#text">A text link</a> <a href="#icon"><img alt="Tiny icon" width="16" height="16" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'/%3E"></a></p>
+</body></html>

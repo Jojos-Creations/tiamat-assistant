@@ -1,0 +1,125 @@
+{
+  "goal": "Click the button for the JS Prompt, type the word tiamat into the prompt, accept it, and report the result line shown on the page.",
+  "url": "https://the-internet.herokuapp.com/javascript_alerts",
+  "result": "done",
+  "turns": [
+    {
+      "runId": "8ca9e9a8-fe53-40e9-84e6-183c771def5c",
+      "turn": 0,
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "",
+        "elementCount": 0
+      },
+      "notice": "Adult-site filtering is unavailable: no adult list has loaded on this device yet."
+    },
+    {
+      "runId": "8ca9e9a8-fe53-40e9-84e6-183c771def5c",
+      "turn": 1,
+      "action": {
+        "type": "click",
+        "ref": "e6"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1502,
+        "inputTokens": 111,
+        "outputTokens": 69,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 4031
+      }
+    },
+    {
+      "runId": "8ca9e9a8-fe53-40e9-84e6-183c771def5c",
+      "turn": 2,
+      "action": {
+        "type": "click",
+        "ref": "e6"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "rejected": true,
+      "reason": "repeated identical action — loop guard",
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1676,
+        "inputTokens": 377,
+        "outputTokens": 244,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 4031
+      }
+    },
+    {
+      "runId": "8ca9e9a8-fe53-40e9-84e6-183c771def5c",
+      "turn": 3,
+      "action": {
+        "type": "dialog",
+        "value": "tiamat"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1512,
+        "inputTokens": 433,
+        "outputTokens": 258,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 4031
+      }
+    },
+    {
+      "runId": "8ca9e9a8-fe53-40e9-84e6-183c771def5c",
+      "turn": 4,
+      "action": {
+        "type": "click",
+        "ref": "e6"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 2119,
+        "inputTokens": 396,
+        "outputTokens": 381,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 4031
+      }
+    },
+    {
+      "runId": "8ca9e9a8-fe53-40e9-84e6-183c771def5c",
+      "turn": 5,
+      "action": {
+        "type": "done",
+        "value": "Result: You entered: tiamat"
+      },
+      "digestSummary": {
+        "url": "https://the-internet.herokuapp.com/javascript_alerts",
+        "title": "The Internet",
+        "elementCount": 8
+      },
+      "model": "claude-haiku-5-5",
+      "stats": {
+        "ms": 1023,
+        "inputTokens": 346,
+        "outputTokens": 131,
+        "cacheWriteTokens": 0,
+        "cacheReadTokens": 4031
+      }
+    }
+  ],
+  "wallEvents": []
+}

@@ -1,0 +1,37 @@
+{
+ "accepts": [
+  "cc3-it",
+  "cc3-nl",
+  "cc3-sv",
+  "cc3-cs",
+  "cc3-da",
+  "cc3-pt",
+  "cc3-ja",
+  "cc3-zh",
+  "cc3-ar",
+  "cc3-ko",
+  "cc3-close-over-yes",
+  "accept-all-reject-me",
+  "accept-all-refuse-nothing",
+  "cc3-icon",
+  "cc3-times"
+ ],
+ "closers": [
+  "cl-close",
+  "cl-times",
+  "cl-reject",
+  "cl-nothanks",
+  "cl-es",
+  "cl-de",
+  "cl-fr",
+  "cl-pl",
+  "cl-ru",
+  "cl-tr",
+  "cl-cerrar",
+  "cl-schliessen",
+  "cl-fermer",
+  "cl-zamknij",
+  "cl-kapat",
+  "cl-icon"
+ ]
+}
