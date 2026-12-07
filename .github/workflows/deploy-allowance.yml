@@ -1,0 +1,85 @@
+# Deploys the allowance server (server/allowance) to allowance.trytiamat.com. Run by hand only: a deploy changes what
+# every app run may spend, so it stays a deliberate step, but it no longer needs one particular computer.
+name: Deploy allowance server
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-allowance
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          # The job holds the Cloudflare token, so it must not restore a cache an earlier run wrote.
+          package-manager-cache: false
+      # The typecheck needs no install script, so none runs with the token in reach.
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+
+      - name: Find the Cloudflare account
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_TIAMAT_ALLOWANCE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::The repository secret CLOUDFLARE_TIAMAT_ALLOWANCE_API_TOKEN is not set, so nothing was deployed."
+            exit 1
+          fi
+          # Looked up here so the token needs no Memberships permission; the right account is the one already holding
+          # this Worker, in case the token reaches more than one.
+          api=https://api.cloudflare.com/client/v4
+          auth="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          if ! accounts=$(curl -fsS -H "$auth" "$api/accounts?per_page=50"); then
+            echo "::error::Cloudflare refused CLOUDFLARE_TIAMAT_ALLOWANCE_API_TOKEN; it may be mistyped, expired or revoked."
+            exit 1
+          fi
+          found=""
+          for account in $(jq -r '.result[].id' <<<"$accounts"); do
+            if curl -fsS -o /dev/null -H "$auth" "$api/accounts/$account/workers/services/tiamat-allowance" 2>/dev/null; then
+              found=$account
+              break
+            fi
+          done
+          if [ -z "$found" ]; then
+            echo "::error::No Cloudflare account this token reaches holds the tiamat-allowance Worker; check the token's Workers permission."
+            exit 1
+          fi
+          echo "CLOUDFLARE_ACCOUNT_ID=$found" >> "$GITHUB_ENV"
+
+      - name: Deploy the Worker
+        working-directory: server/allowance
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_TIAMAT_ALLOWANCE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          ./node_modules/.bin/wrangler deploy
+
+      - name: Check the live server answers
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            status=$(curl -s -o /dev/null -w '%{http_code}' https://allowance.trytiamat.com/v1/stats/success || true)
+            if [ "$status" = 200 ]; then
+              echo "allowance.trytiamat.com answered $status"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::allowance.trytiamat.com answered $status after the deploy."
+          exit 1

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bees-nosite",
+    "url": "https://duckduckgo.com/",
+    "goal": "Find me the Wikipedia page on bees.",
+    "finalUrl": "wikipedia.org/wiki/Bee"
+  },
+  {
+    "id": "bees-wikipedia",
+    "url": "https://en.wikipedia.org/",
+    "goal": "Find me the Wikipedia page on bees.",
+    "finalUrl": "wikipedia.org/wiki/Bee"
+  },
+  {
+    "id": "dna10-nosite",
+    "url": "https://duckduckgo.com/",
+    "goal": "Find me 10 research papers on the latest in DNA research. Report each paper's title and a link to it.",
+    "judge": "Ten distinct papers, each a real research paper (not a news story, blog post or journal home page) with a working link and matching title, each about DNA, and most published in 2025 or 2026. Count how many of the ten meet this."
+  },
+  {
+    "id": "dna10-pubmed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "goal": "Find me 10 research papers on PubMed on the latest in DNA research. Report each paper's title and PMID.",
+    "judge": "Ten distinct PMIDs that exist and match their titles, each about DNA, and most published in 2025 or 2026. Count how many of the ten meet this."
+  },
+  {
+    "id": "dna10-arxiv",
+    "url": "https://arxiv.org/",
+    "goal": "Find me 10 research papers on arXiv on the latest in DNA research. Report each paper's title and arXiv identifier.",
+    "judge": "Ten distinct arXiv identifiers that exist and match their titles, each about DNA, and most from 2025 or 2026. Count how many of the ten meet this."
+  }
+]

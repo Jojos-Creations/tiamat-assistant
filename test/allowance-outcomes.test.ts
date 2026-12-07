@@ -1,0 +1,193 @@
+/** server/allowance outcome totals and failure reports, and act/outcome.ts, which both ends validate with. */
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../server/allowance/src/worker.js';
+import { b64url, sha256Hex, signingString } from '../server/allowance/src/auth.js';
+import { MAX_DOMAINS_PER_DAY, MAX_ROWS_PER_DAY, OUTCOMES_PER_DEVICE_PER_DAY, REPORT_TTL_MS, REPORTS_PER_DEVICE_PER_DAY } from '../server/allowance/src/stats.js';
+import type { Env } from '../server/allowance/src/env.js';
+import { domainOf, issueOf, type Outcome, outcomeToSend, parseOutcome, parseReport, summarizeRun } from '../act/outcome.js';
+import { makeEnv } from './allowance-fakes.js';
+
+const STATS_TOKEN = 'stats-token-0123456789-0123456789-abcdef';
+
+interface Dev {
+  pub: string;
+  priv: CryptoKey;
+}
+
+async function newDevice(): Promise<Dev> {
+  const pair = (await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify'])) as CryptoKeyPair;
+  return { pub: b64url(await crypto.subtle.exportKey('raw', pair.publicKey)), priv: pair.privateKey };
+}
+
+async function signed(env: Env, dev: Dev, path: string, body: unknown) {
+  const bytes = new TextEncoder().encode(JSON.stringify(body));
+  const time = String(Date.now());
+  const nonce = crypto.randomUUID();
+  const sig = await crypto.subtle.sign({ name: 'Ed25519' }, dev.priv, new TextEncoder().encode(signingString('POST', path, time, nonce, await sha256Hex(bytes))));
+  const res = await worker.fetch(
+    new Request(`https://allowance.test${path}`, { method: 'POST', headers: { 'x-sb-time': time, 'x-sb-nonce': nonce, 'x-sb-signature': b64url(sig) }, body: bytes }),
+    env,
+  );
+  return { status: res.status, json: (await res.json()) as Record<string, unknown> };
+}
+
+async function read(env: Env, path: string, token = STATS_TOKEN) {
+  const res = await worker.fetch(new Request(`https://allowance.test${path}`, { headers: { authorization: `Bearer ${token}` } }), env);
+  return { status: res.status, json: (await res.json()) as Record<string, unknown> };
+}
+
+const OUTCOME: Outcome = { v: 1, result: 'stuck', stuck: 'cap', steps: 10, mode: 'fast', fallback: true, lastAction: 'click', issue: 'missing_target', wall: 'none', funded: true, app: '0.1.0' };
+const env0 = () => makeEnv({ STATS_TOKEN, FUNDED_TURNS: 'off' });
+const day = () => new Date().toISOString().slice(0, 10);
+
+test('an outcome is added to the day\'s totals, even with funded turns off, and stores nothing about the device', async () => {
+  const env = env0();
+  const dev = await newDevice();
+  assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 200);
+  assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 200);
+  assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, result: 'done', stuck: 'none', domain: 'example.com' } })).status, 200);
+  const r = await read(env, `/v1/stats/outcomes?day=${day()}`);
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.counts, {
+    'stuck|cap|fast|fallback|click|missing_target|none|funded|0.1.0|6-10': 2,
+    'done|none|fast|fallback|click|missing_target|none|funded|0.1.0|6-10': 1,
+  });
+  assert.deepEqual(r.json.domains, { 'example.com|done': 1 });
+  const stored = JSON.stringify([...(env.STATS as unknown as { storage(n: string): { map: Map<string, unknown> } }).storage(`outcomes:${day()}`).map.values()]);
+  assert.ok(!stored.includes(dev.pub), 'the totals never hold the device key');
+});
+
+test('an outcome with any field the server does not count is refused', async () => {
+  const env = env0();
+  const dev = await newDevice();
+  for (const bad of [{ ...OUTCOME, goal: 'buy shoes' }, { ...OUTCOME, domain: 'https://example.com/a?b' }, { ...OUTCOME, steps: 61 }, { ...OUTCOME, wall: 'paywall' }]) {
+    assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: bad })).status, 400, JSON.stringify(bad));
+  }
+  const other = await newDevice();
+  assert.equal((await signed(env, other, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 401, 'signed by another key');
+});
+
+test('one device sends only so many outcomes and reports a day', async () => {
+  const env = env0();
+  const dev = await newDevice();
+  const devices = env.DEVICES as unknown as { storage(n: string): { map: Map<string, { quotaDay?: string; quotas?: Record<string, number> }> } };
+  await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME });
+  const state = devices.storage(dev.pub).map.get('state')!;
+  devices.storage(dev.pub).map.set('state', { ...state, quotas: { outcome: OUTCOMES_PER_DEVICE_PER_DAY - 1, report: REPORTS_PER_DEVICE_PER_DAY } });
+  assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 200);
+  assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 429);
+  assert.equal((await signed(env, dev, '/v1/reports', { deviceKey: dev.pub, report: REPORT })).status, 429);
+});
+
+test('outcome rows stop being told apart past the day\'s limit', async () => {
+  const env = env0();
+  const stats = env.STATS as unknown as { storage(n: string): { map: Map<string, { counts: Record<string, number>; domains: object }> } };
+  const counts = Object.fromEntries(Array.from({ length: MAX_ROWS_PER_DAY }, (_, i) => [`row${i}`, 1]));
+  stats.storage(`outcomes:${day()}`).map.set('state', { counts, domains: {} });
+  const dev = await newDevice();
+  await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, app: '9.9.9-made-up' } });
+  await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, app: '9.9.8-made-up' } });
+  const r = (await read(env, '/v1/stats/outcomes')).json.counts as Record<string, number>;
+  assert.equal(r['(other)'], 2);
+  assert.equal(Object.keys(r).length, MAX_ROWS_PER_DAY + 1);
+});
+
+test('site names stop being told apart past the day\'s limit', async () => {
+  const env = env0();
+  const stats = env.STATS as unknown as { storage(n: string): { map: Map<string, { counts: object; domains: Record<string, number> }> } };
+  const domains = Object.fromEntries(Array.from({ length: MAX_DOMAINS_PER_DAY }, (_, i) => [`site${i}.com|done`, 1]));
+  stats.storage(`outcomes:${day()}`).map.set('state', { counts: {}, domains });
+  const dev = await newDevice();
+  await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, domain: 'new.example' } });
+  await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, domain: 'site1.com', result: 'done', stuck: 'none' } });
+  const r = (await read(env, '/v1/stats/outcomes')).json.domains as Record<string, number>;
+  assert.equal(r['(other)|stuck'], 1);
+  assert.equal(r['new.example|stuck'], undefined);
+  assert.equal(r['site1.com|done'], 2, 'a site already counted today keeps its own row');
+});
+
+const REPORT = {
+  v: 1,
+  goal: 'find the opening hours',
+  startUrl: 'https://www.example.com/',
+  result: 'stuck',
+  mode: 'fast',
+  app: '0.1.0',
+  steps: [{ turn: 1, url: 'https://www.example.com/', title: 'Example', action: { type: 'click', ref: 'r4' }, reason: 'stale ref: r4 not in current digest' }],
+  screenshots: [{ turn: 1, jpeg: 'data:image/jpeg;base64,AAAA' }],
+  note: 'it clicked the wrong menu',
+};
+
+test('a failure report is kept without the device key, read back with the stats token, and dropped after 30 days', async () => {
+  const env = env0();
+  const dev = await newDevice();
+  const sent = await signed(env, dev, '/v1/reports', { deviceKey: dev.pub, report: REPORT });
+  assert.equal(sent.status, 200);
+  const id = String(sent.json.id);
+  const list = await read(env, '/v1/stats/reports');
+  assert.deepEqual((list.json.reports as Array<Record<string, unknown>>).map((e) => [e.id, e.result, e.domain]), [[id, 'stuck', 'example.com']]);
+  const one = await read(env, `/v1/stats/reports/${id}`);
+  assert.equal(one.json.goal, REPORT.goal);
+  assert.equal(one.json.note, REPORT.note);
+  assert.ok(!JSON.stringify(one.json).includes(dev.pub), 'the report never holds the device key');
+
+  assert.equal((await read(env, '/v1/stats/reports', 'wrong-token-0123456789-0123456789-abc')).status, 401);
+  assert.equal((await read(makeEnv({ FUNDED_TURNS: 'off' }), '/v1/stats/reports', '')).status, 401, 'no token set: nothing reads them');
+  assert.equal((await read(makeEnv({ STATS_TOKEN: 'short' }), '/v1/stats/reports', 'short')).status, 401, 'a guessable token reads nothing');
+
+  const store = (env.REPORTS as unknown as { storage(n: string): { map: Map<string, unknown> } }).storage('reports').map;
+  const old = store.get(`report:${id}`) as { at: number };
+  store.set(`report:${id}`, { ...old, at: old.at - REPORT_TTL_MS - 1 });
+  store.set('index', [{ ...((store.get('index') as object[])[0] as object), at: old.at - REPORT_TTL_MS - 1 }]);
+  assert.equal((await read(env, `/v1/stats/reports/${id}`)).status, 404, 'an old report is not served');
+  assert.deepEqual((await read(env, '/v1/stats/reports')).json.reports, []);
+  assert.equal(store.has(`report:${id}`), false, 'and is deleted');
+});
+
+test('a report outside its limits is refused', async () => {
+  const env = env0();
+  const dev = await newDevice();
+  const bad = [
+    { ...REPORT, cookies: 'x' },
+    { ...REPORT, goal: 'x'.repeat(1_001) },
+    { ...REPORT, screenshots: [{ turn: 1, jpeg: 'data:image/png;base64,AAAA' }] },
+    { ...REPORT, steps: [{ ...REPORT.steps[0], html: '<p>' }] },
+  ];
+  for (const report of bad) assert.equal((await signed(env, dev, '/v1/reports', { deviceKey: dev.pub, report })).status, 400);
+});
+
+test('summarizeRun reads the outcome from the turns, ignoring the person\'s own actions', () => {
+  const s = summarizeRun({
+    result: 'stuck',
+    mode: 'accurate',
+    wall: 'login',
+    turns: [
+      { action: { type: 'click' }, model: 'claude-haiku-5-5' },
+      { action: { type: 'click', actor: 'human' } },
+      { action: { type: 'fill' }, rejected: true, reason: 'ref r9 is disabled', model: 'claude-sonnet-5-5', stuckReason: 'cap' },
+    ],
+  });
+  assert.deepEqual(s, { v: 1, result: 'stuck', stuck: 'cap', steps: 2, mode: 'accurate', fallback: true, lastAction: 'fill', issue: 'disabled_target', wall: 'login' });
+  assert.equal(summarizeRun({ result: 'done', mode: 'fast', wall: 'none', turns: [{ action: { type: 'done' }, stuckReason: 'cap' }] }).stuck, 'none');
+  assert.equal(issueOf({ rejected: true, reason: 'stale ref: r1 not in current digest' }), 'missing_target');
+  assert.equal(issueOf({ rejected: true, reason: 'repeated identical action — loop guard' }), 'loop');
+  assert.equal(issueOf({ error: 'Allowance server error (500)' }), 'error');
+  assert.equal(domainOf('https://www.Shop.Example.co.uk:8443/cart?id=7'), 'shop.example.co.uk');
+  assert.equal(domainOf('file:///Users/joe/a.html'), undefined);
+  assert.equal(domainOf('http://127.0.0.1/'), undefined, 'an address, not a site name');
+  assert.ok(parseOutcome({ ...s, funded: false, app: '0.1.0' }), 'what summarizeRun makes is what the server counts');
+  assert.ok(parseReport(REPORT));
+});
+
+test("the app names the site only with the person's switch on, and drops anything the server would not count", () => {
+  const summary = summarizeRun({ result: 'done', mode: 'fast', wall: 'none', turns: [{ action: { type: 'done' } }] });
+  const off = outcomeToSend(summary, 'https://www.example.com/orders/123', { shareDomain: false, funded: true, app: '0.1.0' });
+  assert.equal(off?.domain, undefined);
+  assert.equal(JSON.stringify(off).includes('example'), false);
+  const on = outcomeToSend(summary, 'https://www.example.com/orders/123', { shareDomain: true, funded: false, app: '0.1.0' });
+  assert.equal(on?.domain, 'example.com');
+  assert.equal(on?.funded, false);
+  assert.equal(outcomeToSend({ ...summary, goal: 'x' }, 'https://example.com', { shareDomain: false, funded: true, app: '0.1.0' }), null);
+});

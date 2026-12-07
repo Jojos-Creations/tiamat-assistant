@@ -1,0 +1,144 @@
+# Deploy with `npx wrangler deploy` from this folder once the Cloudflare account exists.
+# Secrets (never in this file): `npx wrangler secret put` ANTHROPIC_API_KEY, SESSION_SECRET, GOOGLE_CLIENT_SECRET,
+# APPLE_PRIVATE_KEY (the .p8 file's text), RESEND_API_KEY, STATS_TOKEN (reads the outcome totals, usage and reports),
+# STATS_HASH_SECRET (names accounts in the usage rows), ALPHA_INVITE_CODES (plain codes or `sha256:<hex>` of them),
+# for selling credits PADDLE_API_KEY, PADDLE_WEBHOOK_SECRET and PADDLE_CLIENT_TOKEN, and ADMIN_TOKEN (settings and promo
+# codes without a deploy; see the README).
+name = "tiamat-allowance"
+main = "src/entry.ts"
+# The app reaches the server at this address, so the Worker's name can change without a new build.
+routes = [{ pattern = "allowance.trytiamat.com", custom_domain = true }]
+compatibility_date = "2026-10-01"
+
+[vars]
+# The kill switch: anything but "on" refuses every funded run and turn.
+FUNDED_TURNS = "on"
+DAILY_CAP_USD = "5"
+ACCOUNT_DAILY_CAP_USD = "0.25"
+WELCOME_ADVENTURES = "25"
+# Before signing in: a few adventures per device, and guests share at most this much of the day's cap.
+GUEST_ADVENTURES = "3"
+GUEST_DAILY_CAP_USD = "1"
+# The alpha: accounts that join with an invite code (the ALPHA_INVITE_CODES secret, comma separated) spend no
+# adventures until ALPHA_ENDS, held instead to ALPHA_ACCOUNT_DAILY_CAP_USD a day. Leave ALPHA_ENDS empty to run none.
+ALPHA_ENDS = "2026-12-29"
+# The first this-many signed-in accounts join the alpha with no code. Codes keep working alongside; 0 turns this off.
+ALPHA_OPEN_SEATS = "100"
+ALPHA_ACCOUNT_DAILY_CAP_USD = "2"
+# Alpha runs that reach done before an account may pick Sonnet or Opus for alpha runs, within the cap above.
+ALPHA_STRONG_AFTER_RUNS = "20"
+# The model free, guest and plan runs use, and its stuck-turn retry ("none" for no retry). A Sonnet run costs about
+# ten times a Haiku one, so the same daily caps pay for about a tenth as many runs. With no retry, a stuck run offers
+# "Finish with Sonnet", paid from the person's credits.
+FREE_MODEL = "claude-haiku-5-5"
+FREE_FALLBACK_MODEL = "none"
+# Signed-in free accounts are topped back up to this many adventures (a top-up, not a pile) every REFILL_EVERY_DAYS
+# UTC days: 3 a week is about a week of use each month.
+DAILY_REFILL_ADVENTURES = "3"
+REFILL_EVERY_DAYS = "7"
+# No payment can be taken yet: every run on Haiku with no stronger retry, and nothing sold except to TEST_BUYERS. "off" lifts it.
+HAIKU_ONLY = "on"
+# Paying for the Assistant. A credit is one cent of price; CREDIT_MARKUP is price over model cost.
+CREDIT_MARKUP = "3"
+# What paid turns may spend per account per UTC day, in credits ($20 of price).
+PAID_DAILY_CAP_CREDITS = "2000"
+# Each person's own daily limit on credit spending until they pick another in Settings, in credits ($3 of price).
+DAILY_LIMIT_CREDITS = "300"
+# Days of unlimited Haiku (held to PLAN_HAIKU_DAILY_USD, as on the plan) each bought credit pack adds, stacking.
+PACK_HAIKU_DAYS = "90"
+# A promotion: while above 0, each pack bought also turns ads off for this many days. Packs keep ads otherwise.
+PACK_ADS_OFF_DAYS = "0"
+# Invites: free adventures the inviter and the friend each get once the friend finishes 3 adventures. 0 keeps invites
+# off; it is turned on as a live setting once the alpha's open places are taken. Reward runs draw on DAILY_CAP_USD.
+REFERRAL_RUNS = "0"
+# The reward ad: a signed-in free account that has seen 100 ads rolls a die for 1-6 free adventures once every this
+# many days (about half a cent a roll). 0 turns it off.
+REWARD_ROLL_DAYS = "30"
+# A month of Lite (unlimited Haiku) bought from bought credits, which costs no Paddle fee: 400 is $4, a third of the
+# $12 Lite quarter. 0 stops selling it for credits.
+LITE_MONTH_CREDITS = "400"
+# The most the open promo codes may cost in model use if every use is taken and spent; keep it under about a month
+# of credit profit. A new code that would pass it is refused. A run-time setting, so it changes with sales.
+PROMO_COST_CAP_USD = "100"
+# The monthly plan's fair-use cap on its Haiku runs, in dollars of model cost per UTC day.
+PLAN_HAIKU_DAILY_USD = "0.10"
+# Unfinished paid runs come back up to this share of a month's paid spending, but at least this many credits.
+REFUND_SHARE = "0.2"
+REFUND_FLOOR_CREDITS = "50"
+# What is for sale. Fill in the Paddle price ids; an entry with an empty price is not sold. Credits are per unit.
+PADDLE_CATALOG = '{"pack": {"price": "pri_01m710zjz5jm4few8xm86fr849", "credits": 2500, "maxQuantity": 4}, "plan-10": {"price": "pri_01m76zb6ycw737am494p51cpbe", "credits": 1000, "plan": true}, "plan-25": {"price": "pri_01m76zb71y6emk8xpmaeqdc1z1", "credits": 2500, "plan": true}, "plan-50": {"price": "pri_01m76zb760s4a36z2jqjxs99r8", "credits": 5000, "plan": true}, "plan-100": {"price": "pri_01m76zb797117638dwhb309xbw", "credits": 10000, "plan": true}, "plan-200": {"price": "pri_01m76zb7d1vdxrzt2148w68kf8", "credits": 20000, "plan": true}, "lite-quarter": {"price": "pri_01m712fjd5npt65zgmhf6tm4va", "credits": 0, "plan": true}, "lite-year": {"price": "pri_01m712hd9rpjdx7j35j83je6ze", "credits": 0, "plan": true}}'
+PADDLE_API_BASE = "https://sandbox-api.paddle.com"
+CHECKOUT_URL = "https://allowance.trytiamat.com/checkout"
+# Google Cloud console > Credentials > OAuth client ID, type "Desktop app". The secret goes in with `wrangler secret put GOOGLE_CLIENT_SECRET`.
+GOOGLE_CLIENT_ID = "575211395985-h35jiqo4kuotejvna4bp4j9g09ci5ftm.apps.googleusercontent.com"
+# The Tiamat account whose sign-in also opens free adventures: its ID tokens must name this issuer and this app. The
+# sign-in is refused until the account server publishes its keys (its ID_TOKEN_KEY secret is set).
+TIAMAT_ORIGIN = "https://account.trytiamat.com"
+TIAMAT_CLIENT_ID = "tiamat-browser"
+# Apple developer portal: the Services ID (its return URL is https://<worker host>/v1/apple/callback), team id and key id.
+APPLE_SERVICES_ID = ""
+APPLE_TEAM_ID = ""
+APPLE_KEY_ID = ""
+# Resend's free plan sends 100 a day; the cap leaves room for its own retries.
+EMAIL_FROM = "Tiamat <signin@mail.tiamatbrowser.com>"
+EMAIL_DAILY_CAP = "90"
+
+[[durable_objects.bindings]]
+name = "ACCOUNTS"
+class_name = "AccountLedger"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "GlobalBudget"
+
+[[durable_objects.bindings]]
+name = "DEVICES"
+class_name = "DeviceRegistry"
+
+[[durable_objects.bindings]]
+name = "PENDING"
+class_name = "PendingStore"
+
+[[durable_objects.bindings]]
+name = "STATS"
+class_name = "OutcomeStats"
+
+[[durable_objects.bindings]]
+name = "REPORTS"
+class_name = "ReportStore"
+
+[[durable_objects.bindings]]
+name = "INVITES"
+class_name = "AlphaInvites"
+
+[[durable_objects.bindings]]
+name = "ADMIN"
+class_name = "AdminStore"
+
+# The account server's event channel, which tells a Tiamat account's apps their credits changed. The class lives in
+# that Worker, so it needs no migration here, and nothing is a secret: only this Worker's binding can reach it.
+[[durable_objects.bindings]]
+name = "ACCOUNT_EVENTS"
+class_name = "AccountEvents"
+script_name = "tiamat-account"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AccountLedger", "GlobalBudget", "DeviceRegistry", "PendingStore"]
+
+[[migrations]]
+tag = "v2-profiles"
+# Retired: the classes stay exported (src/retired.ts) so their stored data survives until a delete migration is run.
+new_sqlite_classes = ["ProfileStore", "LinkStore", "BackupIndex"]
+
+[[migrations]]
+tag = "v3-outcomes"
+new_sqlite_classes = ["OutcomeStats", "ReportStore"]
+
+[[migrations]]
+tag = "v4-alpha"
+new_sqlite_classes = ["AlphaInvites"]
+
+[[migrations]]
+tag = "v5-admin"
+new_sqlite_classes = ["AdminStore"]

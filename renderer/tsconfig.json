@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "jsx": "react-jsx", "lib": ["ES2022", "DOM", "DOM.Iterable"] },
+  "include": ["./**/*.ts", "./**/*.tsx", "../host/**/*.d.ts", "../host-types.ts"]
+}

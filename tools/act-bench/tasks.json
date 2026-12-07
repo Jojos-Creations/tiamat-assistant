@@ -1,0 +1,50 @@
+[
+  {
+    "id": "wiki-mercury-temp",
+    "url": "https://en.wikipedia.org/wiki/Mercury",
+    "goal": "Find the mean surface temperature of the planet Mercury at 0°N, 0°W, as given in its Wikipedia infobox (not the blackbody temperature, and not the chemical element). Report the value in Celsius.",
+    "answer": "\\b67\\s*°?\\s*C"
+  },
+  {
+    "id": "wiki-eiffel-year",
+    "url": "https://en.wikipedia.org/wiki/Main_Page",
+    "goal": "Find the year construction of the Eiffel Tower was completed, according to its Wikipedia article. Report the year.",
+    "answer": "\\b1889\\b"
+  },
+  {
+    "id": "govuk-renew-licence",
+    "url": "https://www.gov.uk/browse/driving",
+    "goal": "Find and open the page about renewing a driving licence.",
+    "finalUrl": "renew-driving-licence"
+  },
+  {
+    "id": "govuk-vat-rate",
+    "url": "https://www.gov.uk/",
+    "goal": "Find the current standard rate of VAT in the UK on GOV.UK and report it.",
+    "answer": "\\b20\\s*%"
+  },
+  {
+    "id": "books-vagabonding-price",
+    "url": "https://books.toscrape.com/",
+    "goal": "Find the price of the book 'Vagabonding: An Uncommon Guide to the Art of Long-Term World Travel' and report it.",
+    "answer": "36\\.94"
+  },
+  {
+    "id": "mdn-flat-depth",
+    "url": "https://developer.mozilla.org/en-US/",
+    "goal": "Find MDN's reference page for JavaScript's Array.prototype.flat() and report the default value of its depth parameter.",
+    "answer": "\\b1\\b|\\bone\\b"
+  },
+  {
+    "id": "hn-faq",
+    "url": "https://news.ycombinator.com/",
+    "goal": "Find and open the Hacker News FAQ page.",
+    "finalUrl": "newsfaq"
+  },
+  {
+    "id": "python-print-sep",
+    "url": "https://docs.python.org/3/",
+    "goal": "Find the documentation for Python's built-in print() function and report the default value of its sep parameter.",
+    "answer": "space|' '|\" \"|\\\\s"
+  }
+]

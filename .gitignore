@@ -2,3 +2,6 @@ node_modules/
 dist/
 *.tiaddon
 *.sig
+.scratch/
+.build-injection/
+act-bench-results/

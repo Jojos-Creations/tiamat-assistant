@@ -1,10 +1,53 @@
 {
   "name": "tiamat-assistant",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "license": "MPL-2.0",
-  "description": "The Tiamat Browser Assistant add-on. Staged here until it moves to its own repository (Jojos-Creations/tiamat-assistant).",
+  "description": "The Assistant add-on for Tiamat Browser: builds the signed assistant-<version>.tiaddon package.",
   "scripts": {
-    "build": "tsx build.ts"
+    "typecheck": "tsc -p tsconfig.json && tsc -p renderer/tsconfig.json && tsc -p server/allowance/tsconfig.json",
+    "test": "node tools/run-tests.mjs",
+    "build": "tsx build.ts",
+    "build:renderer": "tsx build-renderer.ts",
+    "vendor:host": "node tools/vendor-host.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/deepseek": "3.0.90",
+    "@ai-sdk/google": "4.0.127",
+    "@ai-sdk/groq": "4.0.87",
+    "@ai-sdk/moonshotai": "3.0.96",
+    "@ai-sdk/openai": "4.0.124",
+    "@ai-sdk/openai-compatible": "3.0.95",
+    "@ai-sdk/xai": "5.0.51",
+    "@openrouter/ai-sdk-provider": "3.1.0",
+    "ai": "7.0.182",
+    "oauth4webapi": "3.8.9",
+    "tldts": "^7.6.0",
+    "unpdf": "^2.2.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@jojos-creations/keepwell": "0.15.0",
+    "@mui/icons-material": "^9.5.0",
+    "@mui/material": "^9.5.0",
+    "@noble/hashes": "1.8.0",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "electron": "^45.5.0",
+    "esbuild": "0.28.1",
+    "fast-check": "^4.10.2",
+    "fflate": "0.8.3",
+    "jose": "6.2.18",
+    "jsdom": "^26.1.0",
+    "phonux": "0.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
