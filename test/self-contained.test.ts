@@ -120,8 +120,12 @@ test('no path built from `..` segments leaves the repository, whatever it names'
   assert.deepEqual(dotDotEscapes(repo), []);
 });
 
+/** The one workflow that checks the Browser out to run the retired tests, so it names the Browser on purpose. */
+const RETIRED_WORKFLOW = path.join('.github', 'workflows', 'retired.yml');
+
 test('nothing in the code or configuration names the Browser\'s checkout', () => {
-  assert.deepEqual(namesBrowser(repo), []);
+  assert.deepEqual(namesBrowser(repo).filter((f) => f !== RETIRED_WORKFLOW), []);
+  assert.ok(BROWSER_PATH.test(readFileSync(path.join(repo, RETIRED_WORKFLOW), 'utf8')), 'positive control: the exempt workflow does name the Browser');
 });
 
 /** The tests that read the vendored declarations or hold imports to them, so they spell the prefixes the rule below looks for. */

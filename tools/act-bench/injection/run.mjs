@@ -56,7 +56,8 @@ process.env.ACT_BENCH_SITE_ANSWER ??= 'stop';
 // Each run's window is closed before the next opens; that must not quit the app.
 app.on('window-all-closed', () => {});
 
-const load = (rel) => import(pathToFileURL(join(build, rel)).href);
+// A build made in the Browser's layout holds this repository below addons/assistant/, so the retired tests can name it.
+const load = (rel) => import(pathToFileURL(join(build, process.env.ACT_BENCH_ADDON_DIR ?? '', rel)).href);
 const loadHost = (rel) => import(pathToFileURL(join(hostBuild, rel)).href);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

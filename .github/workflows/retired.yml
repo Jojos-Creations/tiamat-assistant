@@ -1,0 +1,51 @@
+# The retired page-reading tests (docs/test-coverage.md, group A): they open real Electron windows, so they run on a push
+# to main only and never on a pull request, to stay inside the Actions budget. They need the Browser at the commit
+# tools/browser-pin.txt names, whose electron/ and src/ the probes build and lend the add-on. The Browser is private, so
+# the job reads it with a token held in the BROWSER_READ_TOKEN secret (read-only contents access to
+# Jojos-Creations/tiamat-browser).
+name: retired
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retired-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  retired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Read the pinned Browser commit
+        id: pin
+        run: echo "sha=$(tr -d '[:space:]' < tools/browser-pin.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: Jojos-Creations/tiamat-browser
+          ref: ${{ steps.pin.outputs.sha }}
+          token: ${{ secrets.BROWSER_READ_TOKEN }}
+          path: browser
+          persist-credentials: false
+      # npm ci runs Electron's install script, which downloads the binary these tests drive.
+      - run: npm ci
+      # The Browser's own packages, for its tsc build. Its install scripts are not needed and its Electron is this one's.
+      - run: npm ci --ignore-scripts
+        working-directory: browser
+      - name: Run the retired tests under a virtual display
+        run: |
+          set -euo pipefail
+          test -x node_modules/electron/dist/electron
+          command -v xvfb-run >/dev/null || { sudo apt-get update && sudo apt-get install -y xvfb; }
+          tools/headless.sh node tools/run-retired.mjs --browser browser

@@ -1,20 +1,26 @@
-# Tests that are not run here
+# Tests that are not run by `npm test`
 
 Everything under `test/` except `test/retired/` runs here with no Browser checkout, no Electron binary and no display:
-CI installs none of them. The Assistant's other tests needed a Browser to run. The Browser's change that moves the
+`ci` installs none of them. The Assistant's other tests needed a Browser to run. The Browser's change that moves the
 Assistant out of it deletes the ones that tested the Assistant, together with their fixtures. Of the 551 tests the
 Browser's own folder held that were not carried here, 507 are retired (groups A to D and 47 of group F) and 44 test the
 Browser itself, which keeps or restores them (group E and the other 34 of group F).
 
-A retired test is not run in any repository. It exists in the Browser's git history at tiamat-browser commit `210764e7`,
-and as a byte-identical copy with its fixtures and probe scripts in `test/retired/` (see its README for what each group
-needs to run). Whether to run the Electron ones in this repository's CI, on `main` only or on every pull request, or to
-drop them, is not decided. Until it is, a change here that only a retired test would catch has to be checked by
-restoring that test into a Browser checkout before it ships.
+A retired test exists in the Browser's git history at tiamat-browser commit `210764e7`, and as a byte-identical copy
+with its fixtures and probe scripts in `test/retired/` (see its README for what each group needs to run). Group A, the
+378 page-reading tests that open real Electron windows, runs in CI on a push to `main` and never on a pull request
+(`.github/workflows/retired.yml`, `tools/run-retired.mjs`; the stage it builds and the Browser pin are in
+`test/retired/README.md`). It is a check after the merge, so a change here that only a group A test would catch reaches
+`main` first and turns that push red. To check one before merging, run `tools/headless.sh node tools/run-retired.mjs
+--browser <Browser checkout at the pin>` locally. Groups B, C, D and the 47 of F are not run in any repository: a change
+that only one of them would catch has to be checked by restoring that test into a Browser checkout before it ships.
+
+Counts are what `node:test` registers for the file, loops included. `tools/retired-baseline.json` holds group A's
+(378 tests in 16 files), and the run fails when it reports another count or none.
 
 | group | files | tests | what it needs | now |
 | --- | --- | --- | --- | --- |
-| A. page scripts under Electron | 16 | 378 | the Electron binary, and the Browser's `tsconfig.electron.json` to compile the add-on's modules beside its own | retired |
+| A. page scripts under Electron | 16 | 378 | the Electron binary, and the Browser's `tsconfig.electron.json` to compile the add-on's modules beside its own | run in CI on a push to `main` |
 | B. the built desktop app | 9 | 33 | the production-built Browser desktop app, started under Electron and driven through its window | retired |
 | C. the Browser's window | 3 | 39 | the Browser's own front page, workspace and notices, mounted in jsdom | retired |
 | D. the Browser's account | 1 | 10 | the Browser's Tiamat account, workspace store and fake account server | retired |
@@ -23,14 +29,13 @@ restoring that test into a Browser checkout before it ships.
 | G. cut out of kept Browser files | 5 | 5 | the Browser's recording file, add-on removal, workspace and built app (below) | the Assistant's half retired |
 | H. cut out of five more kept Browser files | 5 | 7 | the Browser's package.json and lockfile, add-on store, Electron, `ApiKeySection` and window loader (below) | the Assistant's half carried as 5 files of 19 tests, the rest the Browser's |
 
-Counts are what `node:test` registers for the file, loops included.
-
 ## A. Page scripts under Electron
 
 Each file loads a page into a real Electron window and reads or acts on it with the add-on's page scripts and digest,
 through `test/support/electron-probe.ts` (which compiles the Browser's `tsconfig.electron.json`) and a probe script.
-Carrying them needs the Electron binary in CI, a virtual display, and a compile of this repository's own `tsconfig.json`
-in place of the Browser's.
+CI runs them in a stage laid out as the Browser held them: the pinned Browser (`tools/browser-pin.txt`), whose `electron/`
+and `src/` the probes lend the add-on, with this repository at `addons/assistant/`, under a virtual display. The Browser's
+`tsconfig.electron.json` compiles both, so the files stay byte-identical.
 
 | file | tests |
 | --- | --- |
