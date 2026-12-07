@@ -1,19 +1,26 @@
-# Tests that need the Browser
+# Tests that are not run here
 
-Everything under `test/` runs here with no Browser checkout, no Electron binary and no display: CI installs none of
-them. These are the Assistant's tests that cannot, each left with the Browser that has what they need. A test listed
-here is not weakened to fit: it is not run in this repository at all, so a change here that only these tests would catch
-has to be checked from a Browser checkout before it ships.
+Everything under `test/` except `test/retired/` runs here with no Browser checkout, no Electron binary and no display:
+CI installs none of them. The Assistant's other tests needed a Browser to run. The Browser's change that moves the
+Assistant out of it deletes the ones that tested the Assistant, together with their fixtures. Of the 551 tests the
+Browser's own folder held that were not carried here, 507 are retired (groups A to D and 47 of group F) and 44 test the
+Browser itself, which keeps or restores them (group E and the other 34 of group F).
 
-| group | files | tests | what it needs |
-| --- | --- | --- | --- |
-| A. page scripts under Electron | 16 | 378 | the Electron binary, and the Browser's `tsconfig.electron.json` to compile the add-on's modules beside its own |
-| B. the built desktop app | 9 | 33 | the production-built Browser desktop app, started under Electron and driven through its window |
-| C. the Browser's window | 3 | 39 | the Browser's own front page, workspace and notices, mounted in jsdom |
-| D. the Browser's account | 1 | 10 | the Browser's Tiamat account, workspace store and fake account server |
-| E. one test of a Browser module | 8 | 10 | a Browser module the test checks itself (below) |
-| F. `web-panel.test.ts` | 1 | 81 | the Browser's front page and web panels (below) |
-| G. cut out of kept Browser files | 5 | 5 | the Browser's recording file, add-on removal, workspace and built app (below) |
+A retired test is not run in any repository. It exists in the Browser's git history at tiamat-browser commit `210764e7`,
+and as a byte-identical copy with its fixtures and probe scripts in `test/retired/` (see its README for what each group
+needs to run). Whether to run the Electron ones in this repository's CI, on `main` only or on every pull request, or to
+drop them, is not decided. Until it is, a change here that only a retired test would catch has to be checked by
+restoring that test into a Browser checkout before it ships.
+
+| group | files | tests | what it needs | now |
+| --- | --- | --- | --- | --- |
+| A. page scripts under Electron | 16 | 378 | the Electron binary, and the Browser's `tsconfig.electron.json` to compile the add-on's modules beside its own | retired |
+| B. the built desktop app | 9 | 33 | the production-built Browser desktop app, started under Electron and driven through its window | retired |
+| C. the Browser's window | 3 | 39 | the Browser's own front page, workspace and notices, mounted in jsdom | retired |
+| D. the Browser's account | 1 | 10 | the Browser's Tiamat account, workspace store and fake account server | retired |
+| E. one test of a Browser module | 8 | 10 | a Browser module the test checks itself (below) | restored in the Browser |
+| F. `web-panel.test.ts` | 1 | 81 | the Browser's front page and web panels (below) | 47 retired, 34 kept by the Browser |
+| G. cut out of kept Browser files | 5 | 5 | the Browser's recording file, add-on removal, workspace and built app (below) | the Assistant's half retired |
 
 Counts are what `node:test` registers for the file, loops included.
 
@@ -45,8 +52,9 @@ in place of the Browser's.
 
 Their fixtures (`act-assistant-window`, `act-bench-misreads`, `act-consent-reader`, `act-control-name`,
 `act-cover-regression`, `act-gaps-3`, `act-iframe-digest`, `act-press-read`, `act-script-input`,
-`act-settle-read-reveal`, `act-stressfix-a`, `act-visible-text`, `consent-banners`) and the probe scripts stay with them.
-`tools/clickable-check.mjs` stays too: it runs under Electron against a compiled tree and is not a test.
+`act-settle-read-reveal`, `act-stressfix-a`, `act-visible-text`, `consent-banners`: 246 files) and their probe scripts are
+in `test/retired/test/fixtures/`. `tools/clickable-check.mjs`, which runs under Electron against a compiled tree and is
+not a test, is in `test/retired/tools/`.
 
 ## B. The built desktop app
 
@@ -82,7 +90,9 @@ stand-in for the model, and drives the Assistant through the window with real cl
 ## E. One test of a Browser module
 
 The rest of each file is carried. Each test below checks a Browser module's own behaviour, so a stand-in for the module
-would only test the stand-in.
+would only test the stand-in. The Browser tests each of them in its own files (`permission-refusals`,
+`gesture-handlers-sender`, `ads-lite-off`, `dev-entries`, `tiamat-link-ask`, `other-pages-beside`, `task-notice`), under
+rewritten titles; its `docs/removed-tests.md` says which.
 
 | file | test | what it needs |
 | --- | --- | --- |
@@ -111,20 +121,23 @@ The Assistant half of `openTiamatMenu` in `free-adventures-one-signin` runs agai
 
 ## F. `web-panel.test.ts`
 
-The file has 87 tests. Six come over as `test/assistant-words.test.ts` (`describeWall`, `describeStep`, `stepCount`,
+The file had 87 tests. Six come over as `test/assistant-words.test.ts` (`describeWall`, `describeStep`, `stepCount`,
 `fieldHint`, `formatReceiptAction`, `describeRunOutcome` twice, `keyStatusMessage`, `describeActStatus` and
 `lastRunIssue`). The other 81 mount the Browser's whole front page (`mountPage`: workspace, History, web panels, the
 Settings popup) in jsdom, so none of them runs without the Browser's `client/` code.
 
 By title, 47 of the 81 are the Assistant's half: its run reaching `act.start`, the wall notice, the sign-in pop-ups,
 free adventures, the failure report and outcome, the API-key and model sections of Settings, the Assistant panel, its
-footer and `holdFocus`, the run switches, pins and the digest, and the Assistant's cover over the workspace. The other 34
-are the Browser's own page: its pages, history, find row, page bar, zoom pill, reader view, downloads, search engine
-and menu commands.
+footer and `holdFocus`, the run switches, pins and the digest, and the Assistant's cover over the workspace. Those 47 are
+retired; the file as it was, with all 87, is `test/retired/test/web-panel.test.ts`. The other 34 are the Browser's own
+page: its pages, history, find row, page bar, zoom pill, reader view, downloads, search engine and menu commands, and
+the Browser keeps them. The Browser's file now holds 37 tests: those 34, and 3 that it rewrote so they name no add-on
+(the page that did not load, menu commands under an add-on cover, the Safe Browsing key field); the originals of those 3
+are among the 47.
 
 ## G. Assistant tests that were cut out of files the Browser kept
 
-These tests sat in Browser test files that stay with the Browser. The first table is what runs here now; the second is
+These tests sat in Browser test files that the Browser keeps. The first table is what runs here now; the second is
 what does not, with the exact reason.
 
 Carried, each running here with the Browser's parts replaced by the stand-ins in `test/hostFixture.ts`,
@@ -144,6 +157,8 @@ Carried, each running here with the Browser's parts replaced by the stand-ins in
 | `release-settings`, the app reads baked settings when the environment names no server | `allowance-settings` (the baked settings written out, in place of the Browser's `releaseSettings`) |
 | `release-settings`, the environment overrides baked settings | `allowance-settings` |
 | `addon-service`, removing the Assistant empties the saved runs and recordings, every AI key, the sign-in and the guarded sites, and tries all even when one fails | `assistant-removal`: the Assistant's half only (below) |
+| `byok-channels`, neither the main process nor the preload offers an unchecked way to save or clear a key | `byok-channels`: the Assistant's half, which holds its main-process handlers and its renderer api to the `byok:status` channel alone; the Browser keeps the preload half |
+| `terms-gate-integration`, TG1 Accept unlocks only after all four ticks | `assistant-terms-point`: the Assistant's point in the terms list (`termsPoints`: its own id, not the red money point, its words); the gate and its run under Electron are the Browser's |
 
 The original that read the Browser's startup, `assistant-startup`, is carried whole as `assistant-startup`: it registers the
 add-on from source under node, with a stand-in for the `electron` module (`test/support/electron-stand-in.ts`), where the
@@ -162,7 +177,7 @@ Three of those keep only the Assistant's half; the Browser's half is not run her
   their order, that each clears its own store, and that the key hook points the acting loop at what the keyring holds even
   when a key could not be removed.
 
-Not carried:
+Not carried (the Assistant's half is retired; the original is `git show 210764e7:test/<file>.test.ts` in the Browser's history):
 
 | Browser file, test | why it is not run here |
 | --- | --- |
@@ -186,8 +201,13 @@ Browser's phone tests load"). `test/page-scripts.test.ts` holds what that tool r
 ## Reconciling the count
 
 The Browser's own test folder held 80 files and 1020 tests of the Assistant: 463 tests in 50 files are
-carried (457 from 49 files, plus the 6 of `assistant-words.test.ts`), 551 stay with the Browser (groups A to F: 378 +
-33 + 39 + 10 + 10 + 81), and 6 are replaced. `tools/test-baseline.json` is the 762 tests of the files already here, plus
-those 463, plus the 2 tests added to `test/self-contained.test.ts`, which is 1227 tests in 138 files. This branch adds 21 tests in 11 new files: `assistant-startup` 2, `act-start-terms` 1,
-`named-sites` 2, `allowance-paddle-timeout` 1, `licenses` 3, `allowance-settings` 2, `assistant-removal` 2, `driven-page` 1,
-`recording-wiring` 2, `assistant-shortcut` 2 and `page-scripts` 3, so 1248 tests in 149 files.
+carried (457 from 49 files, plus the 6 of `assistant-words.test.ts`), 551 are not carried, and 6 are replaced. The 551
+are the groups A to F: 378 + 33 + 39 + 10 + 10 + 81. Of them 507 are retired (A to D, and 47 of F: 378 + 33 + 39 + 10 +
+47) and 44 are the Browser's own (E's 10 and the other 34 of F).
+
+`tools/test-baseline.json` is the 762 tests of the files already here, plus those 463, plus the 2 tests added to
+`test/self-contained.test.ts`, which is 1227 tests in 138 files. Then 21 tests in 11 new files: `assistant-startup` 2,
+`act-start-terms` 1, `named-sites` 2, `allowance-paddle-timeout` 1, `licenses` 3, `allowance-settings` 2,
+`assistant-removal` 2, `driven-page` 1, `recording-wiring` 2, `assistant-shortcut` 2 and `page-scripts` 3, which is 1248
+tests in 149 files. Then 6 tests: `byok-channels` 2 and `assistant-terms-point` 1 in two new files, `act-service-blocklist`
+2 more and `self-contained` 1 more, so 1254 tests in 151 files.
