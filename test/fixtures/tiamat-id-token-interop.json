@@ -1,0 +1,21 @@
+{
+  "origin": "https://account.trytiamat.com",
+  "clientId": "tiamat-browser",
+  "deviceKey": "AAAAAAAAAAAAAAAAAAAAAbbbbbbbbbbbbbbbbbbbbbb",
+  "challenge": "interop-challenge-0000001",
+  "now": 1794830400000,
+  "subject": "acct_interop_joe",
+  "idToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImRzZ18zSE9jVEZJWk55NjNHOFc3UUhlYUZ4NHJUV3NxaHNvNnRLRWY5a0EifQ.eyJpc3MiOiJodHRwczovL2FjY291bnQudHJ5dGlhbWF0LmNvbSIsImF1ZCI6InRpYW1hdC1icm93c2VyIiwic3ViIjoiYWNjdF9pbnRlcm9wX2pvZSIsImlhdCI6MTc5NDgzMDQwMCwiZXhwIjoxNzk0ODM0MDAwLCJub25jZSI6InpSNzNGLTVOOG55Q0xqTExIaVd4cmtpRHI5dHZVaW1LN21tT3JwUU43SWMiLCJlbWFpbCI6ImpvZUBleGFtcGxlLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlfQ.H5rwPBq7Ij51_eh6K51wNsNO_CFuTitKA8kY3CL5mo20XVELjuTeVnT5a_QvLcyEcl-zTMnu9e5sXLP-4RYwpNHJT9R8rH5LvqSt4kWviupaLK-vOFeZ0rbhrfGDPyUXX76kvZn1QeqGOdNRdfddcx_RWwi1ljSU8gkQBQr1G0da_z3b0dAZzucND2VpdLqgqwpjvIW0Q3H27ZL4E3KWkQkAVoJLtiNK-_3Yqd98IVIcIgbAeNP8v4yGQg0RcEcjgj9P6cqLEEc7spk1hze_ilXiKqTrPitdARdwDiC5XMafDry7rnVsyJPDHKEWDO7z9bbY7Fun4Q8cFbArtwBKEQ",
+  "jwks": {
+    "keys": [
+      {
+        "kty": "RSA",
+        "n": "ir1AEihnUP5JPAVONmuK1AH1TIS-GmXDl8A68sxI6W6QUDFxvecGHvmcHYFLRIgXBP68TDJS2uk3Y4M7X-_k9u2UxsPhLi93x2d8oH5fdN67-PI6Y8R-gJStzqG9LkFzqSEIGCHDOYqcW097l0zbwF2ToIn_IHl0ykDnoDobr3Y4h9yA5tYaZ04mxAwatGElsicV_ExshaDlfZYSDpSWOed7878krTfxUS-Vy0qszE7tRe_d3hQCCgICyaDiN13ygyOBx_4JuMQOtJrSE3AZ21FahvioTA9_j2aour8SuoiqKFmAVgxLiPILJgaY_wFWo-UwGA3FLGd2xyx7Ch_30Q",
+        "e": "AQAB",
+        "kid": "dsg_3HOcTFIZNy63G8W7QHeaFx4rTWsqhso6tKEf9kA",
+        "alg": "RS256",
+        "use": "sig"
+      }
+    ]
+  }
+}

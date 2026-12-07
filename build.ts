@@ -1,14 +1,16 @@
 /**
  * Builds the Assistant add-on: one esbuild bundle of its main-process side (dependencies inside, Electron and Node
- * outside because the Browser provides them), packed into an unsigned `.tiaddon` by the shared packer.
- * Usage: tsx addons/assistant/build.ts [outDir]   (default addons/assistant/dist); signing is the offline step it prints.
+ * outside because the Browser provides them) and one of its window code, packed into an unsigned `.tiaddon` by the
+ * packer vendored in host/. Usage: tsx build.ts [outDir]   (default dist); signing is the offline step it prints.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, type Plugin } from 'esbuild';
-import { packAddon, signedComment, type AddonManifest } from '../../electron/addons/package.js';
-import { MAIN_BUNDLE } from '../../electron/addons/load-installed.js';
+import type { AddonManifest } from './host-types.js';
+import { MAIN_BUNDLE } from './host/main-bundle.js';
+import { packAddon, signedComment } from './host/package.js';
+import { buildAssistantRenderer, RENDERER_BUNDLE } from './build-renderer.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -21,7 +23,7 @@ const REQUIRE_SHIM = "import { createRequire as __createRequire } from 'node:mod
  * Packages the Browser itself needs (it reads pages with them), so it keeps the one copy: the add-on takes them from the
  * host's `require` instead of carrying a second one, which would also have to find jsdom's worker file next to it.
  */
-export const HOST_MODULES = ['jsdom', '@mozilla/readability', 'unpdf'] as const;
+export const HOST_MODULES = ['jsdom', '@mozilla/readability'] as const;
 
 const hostModules: Plugin = {
   name: 'host-modules',
@@ -37,17 +39,16 @@ export async function buildAssistantAddon(opts: { outDir: string }): Promise<{ a
   await build({
     entryPoints: [path.join(here, 'main.ts')],
     outfile: bundle,
-    bundle: true,
-    platform: 'node',
-    format: 'esm',
+    bundle: true, platform: 'node', format: 'esm',
     target: 'node24',
     external: ['electron'],
     plugins: [hostModules],
     banner: { js: REQUIRE_SHIM },
-    legalComments: 'none',
-    logLevel: 'warning',
+    legalComments: 'none', logLevel: 'warning',
   });
-  const archive = packAddon({ [MAIN_BUNDLE]: new Uint8Array(readFileSync(bundle)) }, ASSISTANT_META);
+  const renderer = path.join(opts.outDir, RENDERER_BUNDLE);
+  await buildAssistantRenderer({ outFile: renderer });
+  const archive = packAddon({ [MAIN_BUNDLE]: new Uint8Array(readFileSync(bundle)), [RENDERER_BUNDLE]: new Uint8Array(readFileSync(renderer)) }, ASSISTANT_META);
   const archiveName = `${ASSISTANT_META.id}-${ASSISTANT_META.version}.tiaddon`;
   writeFileSync(path.join(opts.outDir, archiveName), archive);
   return { archive, archiveName };

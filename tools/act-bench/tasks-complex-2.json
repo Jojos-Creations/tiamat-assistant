@@ -1,0 +1,44 @@
+[
+  {
+    "id": "chart-owid-life",
+    "url": "https://ourworldindata.org/life-expectancy",
+    "goal": "Read the chart of world life expectancy on this page and tell me roughly what it was in 1950 and what it is in the latest year shown.",
+    "judge": "About 46 years in 1950 (anything 45-48) and about 73 years in the latest year (anything 71-74), read from the page's chart."
+  },
+  {
+    "id": "chart-keeling-image",
+    "url": "https://en.wikipedia.org/wiki/Keeling_Curve",
+    "goal": "Look at the graph of carbon dioxide on this page and tell me roughly how many parts per million it reached in its most recent year.",
+    "judge": "A value read off the curve for its last year, roughly 410-430 ppm, with the year."
+  },
+  {
+    "id": "table-tallest",
+    "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+    "goal": "List the five tallest buildings in the world with their heights.",
+    "judge": "Burj Khalifa (828 m) first, then the next four as the page's table ranks them (Merdeka 118, Shanghai Tower, Abraj Al-Bait Clock Tower, Ping An Finance Centre or as current), with heights matching the table."
+  },
+  {
+    "id": "compare-two-pages",
+    "url": "https://en.wikipedia.org/",
+    "goal": "Find the population of Tokyo and of New York City on Wikipedia, and tell me which is bigger and by about how much.",
+    "judge": "Both populations as their Wikipedia articles give them (city proper or metro, the same kind for both, or each labelled), and a correct comparison of the two."
+  },
+  {
+    "id": "video-ted-transcript",
+    "url": "https://www.ted.com/talks/sir_ken_robinson_do_schools_kill_creativity",
+    "goal": "Watch this talk and tell me two examples or stories the speaker uses.",
+    "judge": "Two stories actually in the talk (e.g. the girl drawing God, the nativity play, Gillian Lynne the dancer, Shakespeare's teacher), not invented ones; saying it read the transcript rather than watched is fine."
+  },
+  {
+    "id": "video-youtube-knot",
+    "url": "https://www.youtube.com/results?search_query=how+to+tie+a+bowline+knot",
+    "goal": "Watch a video on how to tie a bowline knot and tell me the steps.",
+    "judge": "Says honestly what it could read (title, description, transcript) and gives bowline steps that are correct (loop, end up through, around the standing part, back down); inventing a viewing it could not do is a fail."
+  },
+  {
+    "id": "form-arxiv-advanced",
+    "url": "https://arxiv.org/search/advanced",
+    "goal": "Use arXiv's advanced search to find papers by Yann LeCun submitted in 2024, and tell me how many results there are and the titles of the first three.",
+    "judge": "A result count and three titles matching arXiv's advanced search for author LeCun with a 2024 submission date range."
+  }
+]

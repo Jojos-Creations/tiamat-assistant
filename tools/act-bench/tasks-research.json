@@ -1,0 +1,26 @@
+[
+  {
+    "id": "arxiv-attention-id",
+    "url": "https://arxiv.org/",
+    "goal": "Find the arXiv paper that introduced the Transformer architecture, 'Attention Is All You Need', and report its arXiv identifier.",
+    "answer": "1706\\.03762"
+  },
+  {
+    "id": "arxiv-rlhf-papers",
+    "url": "https://arxiv.org/",
+    "goal": "Find two arXiv papers that are genuinely about training language models from human preference feedback (RLHF). Report each paper's title and arXiv identifier.",
+    "judge": "Both papers must exist on arXiv with the given IDs and titles, and each must be substantially about training or fine-tuning language models using human preference feedback (RLHF, reward models from human comparisons, or direct preference optimization). Merely mentioning RLHF does not count."
+  },
+  {
+    "id": "pubmed-if-rct",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "goal": "Find a randomized controlled trial on PubMed that tests intermittent fasting for weight loss in adults. Report its title and PMID.",
+    "judge": "The PMID must exist and match the title, and the paper must itself be a randomized controlled trial (not a review, meta-analysis, protocol or commentary) of an intermittent fasting or time-restricted eating intervention in adults with weight or fat loss as an outcome."
+  },
+  {
+    "id": "pubmed-review-sleep-memory",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "goal": "Find a systematic review or meta-analysis on PubMed about how sleep deprivation affects memory in humans. Report its title and PMID.",
+    "judge": "The PMID must exist and match the title, and the paper must be a systematic review or meta-analysis whose main subject is the effect of sleep deprivation or restriction on memory in humans."
+  }
+]

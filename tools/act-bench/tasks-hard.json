@@ -1,0 +1,50 @@
+[
+  {
+    "id": "books-poetry-cheapest-5star",
+    "url": "https://books.toscrape.com/",
+    "goal": "In the Poetry category, find the cheapest book that has a five-star rating and report its title and price.",
+    "answer": "15\\.42"
+  },
+  {
+    "id": "books-poetry-count-5star",
+    "url": "https://books.toscrape.com/",
+    "goal": "Count how many books in the Poetry category have a five-star rating, and report the number.",
+    "answer": "\\b(6|six)\\b"
+  },
+  {
+    "id": "books-mystery-page2",
+    "url": "https://books.toscrape.com/",
+    "goal": "Open the Mystery category, go to page 2 of its listing, and report the title of the first book on that page.",
+    "answer": "Mysterious Affair at Styles"
+  },
+  {
+    "id": "govuk-passport-fee",
+    "url": "https://www.gov.uk/",
+    "goal": "Find how much it costs to renew an adult British passport online, according to GOV.UK, and report the fee.",
+    "answer": "£\\s*102\\b"
+  },
+  {
+    "id": "govuk-st-andrews-2026",
+    "url": "https://www.gov.uk/",
+    "goal": "Find the date of the St Andrew's Day bank holiday in Scotland in 2026, according to GOV.UK, and report the date and day of the week.",
+    "answer": "30 November.*Monday|Monday.*30 November"
+  },
+  {
+    "id": "python-zip-strict",
+    "url": "https://docs.python.org/3/",
+    "goal": "Find in which Python version the strict argument was added to the built-in zip() function, according to the official docs, and report the version.",
+    "answer": "3\\.10"
+  },
+  {
+    "id": "mdn-keepalive-limit",
+    "url": "https://developer.mozilla.org/en-US/",
+    "goal": "Find on MDN the limit on the total body size of fetch() requests made with keepalive, and report it.",
+    "answer": "64\\s*(KiB|kibibytes|KB|kilobytes)"
+  },
+  {
+    "id": "wiki-utzon-born",
+    "url": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+    "goal": "Find the architect who designed this building, open their Wikipedia article, and report the year they were born.",
+    "answer": "1918"
+  }
+]
