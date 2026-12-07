@@ -12,7 +12,6 @@ const unlisten = (): (() => void) => noop;
 
 export const AppColumnContext = createContext<unknown>(null);
 export const AppWorkspaceContext = createContext<unknown>(null);
-export const IfAddon = ({ children }: { id?: string; children?: ReactNode }): ReactNode => children ?? null;
 export const LiveWebview = nothing;
 export const PanelShell = nothing;
 export const MONEY_RED = '#c62828';
@@ -72,7 +71,27 @@ export const tryBridge = <T>(use: (b: Record<string, any>) => T): T | undefined 
     return undefined;
   }
 };
-export const loadedAddons = (): string[] => [];
+/** The ids `bridge().addons.list()` reports; a bridge with no `addons` lists the Assistant, so a test that installs a bridge for one component need not also list it, and a window with no bridge, or a list that fails, lists nothing. */
+export const loadedAddons = async (): Promise<readonly string[]> => {
+  try {
+    const api = bridge().addons as { list(): Promise<readonly string[]> } | undefined;
+    return api ? await api.list() : ['assistant'];
+  } catch {
+    return [];
+  }
+};
+/** Draws `children` only while add-on `id` is loaded, as renderer-host.d.ts says: nothing until the list has been read, and nothing when it does not name `id`. */
+export const IfAddon = ({ id, children }: { id: string; children?: ReactNode }): ReactNode => {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void loadedAddons().then((ids) => live && setLoaded(ids.includes(id)));
+    return () => {
+      live = false;
+    };
+  }, [id]);
+  return loaded ? (children ?? null) : null;
+};
 export const listeners = new Set<() => void>();
 export const guests = new Map<string, { id: number | null; url: string | null }>();
 export const useOtherPages = (): unknown[] => [];
