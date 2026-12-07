@@ -77,7 +77,8 @@ test('a package changed after it was signed is refused (mutation)', () => {
   assert.doesNotThrow(() => open(), 'control: the untouched package opens, so each refusal below is the change\'s');
 
   const flipped = new Uint8Array(archive);
-  flipped[flipped.length >> 1] ^= 1;
+  const middle = flipped.length >> 1;
+  flipped[middle] = flipped[middle]! ^ 1;
   assert.throws(() => open({ archive: flipped }), (e: unknown) => e instanceof SignatureError && /does not match the package/.test(e.message), 'one byte of the archive');
 
   const truncated = archive.slice(0, archive.length - 1);
