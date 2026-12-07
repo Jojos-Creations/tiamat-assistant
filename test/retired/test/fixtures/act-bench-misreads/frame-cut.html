@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Banner at the end of the page, another origin's frame</title>
+<style>body { margin: 0; font: 16px sans-serif; } p { margin: 6px 12px; } #banner { position: fixed; left: 0; right: 0; bottom: 0; background: #eee; }</style>
+</head>
+<body>
+<!-- 300 links, then a frame of another origin that holds 60 more, then a fixed cookie banner last in the body: the banner is
+     on screen, and it must stay when the frame's controls are added to the list. -->
+<main id="main"></main>
+<iframe src="http://localhost:__PORT__/frame-links.html" style="width:300px;height:100px"></iframe>
+<div id="banner"><button>Accept all</button> <button>Reject all</button> <button>Cookie settings</button></div>
+<script>
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 300; i += 1) main.insertAdjacentHTML('beforeend', '<p><a href="#story' + i + '">Story ' + i + '</a></p>');
+</script>
+</body>
+</html>

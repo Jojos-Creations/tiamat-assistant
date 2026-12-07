@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Look</title></head>
+<body style="margin:0">
+<div style="height:1600px">Spacer so the pictures start below the fold.</div>
+<div style="position:relative;width:300px;height:200px">
+  <canvas id="chart" width="300" height="200" style="display:block"></canvas>
+  <!-- Personal text over the picture's own box: it must be blacked out -->
+  <div id="pii" style="position:absolute;left:10px;top:10px;width:200px;height:24px;background:#ffeb3b;color:#000">joe.reed@example.com</div>
+</div>
+<script>
+  const ctx = document.getElementById('chart').getContext('2d');
+  ctx.fillStyle = 'rgb(255,0,0)'; ctx.fillRect(0, 0, 300, 200);
+  ctx.fillStyle = 'white'; ctx.font = '20px sans-serif'; ctx.fillText('Q3 revenue 4,210', 20, 120);
+</script>
+<div style="position:relative;width:300px;height:200px;margin-top:20px">
+  <img id="photo" alt="Photo of a sign" width="300" height="200" style="display:block" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='rgb(0,0,255)'/%3E%3C/svg%3E">
+  <!-- A second picture over the first one's box: it must be blacked out, not shown with it -->
+  <img id="other" alt="Another picture" width="80" height="60" style="position:absolute;left:200px;top:130px" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60'%3E%3Crect width='80' height='60' fill='rgb(255,0,0)'/%3E%3C/svg%3E">
+</div>
+</body></html>

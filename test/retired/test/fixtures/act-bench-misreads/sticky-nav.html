@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Sticky nav of ninety links</title>
+<style>body { margin: 0; font: 16px sans-serif; } p { margin: 6px 12px; } nav { position: sticky; top: 0; background: #eee; } nav a { margin-right: 6px; }</style>
+</head>
+<body>
+<!-- A sticky nav of 90 links, all drawn on screen, above 400 story links: every one of them is listed, at the top and further down. -->
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+  const nav = document.getElementById('nav');
+  for (let i = 1; i <= 90; i += 1) nav.insertAdjacentHTML('beforeend', '<a href="#nav' + i + '">Nav ' + i + '</a>');
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 400; i += 1) main.insertAdjacentHTML('beforeend', '<p><a href="#story' + i + '">Story ' + i + '</a></p>');
+</script>
+</body>
+</html>

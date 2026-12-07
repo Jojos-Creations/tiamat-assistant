@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Two links of the same name, a frame</title>
+<style>body { margin: 0; font: 16px sans-serif; } p { margin: 6px 12px; }</style>
+</head>
+<body>
+<!-- 300 links, two of them named "More details" (the 5th and the 150th), and a frame of another origin holding 60 more. Scrolled to the end, the 150th is in the window but far from the screen. -->
+<main id="main"></main>
+<iframe src="http://localhost:__PORT__/frame-links.html" style="width:300px;height:100px"></iframe>
+<script>const m=document.getElementById("main");for(let i=1;i<=300;i+=1)m.insertAdjacentHTML("beforeend","<p><a href=\"#story"+i+"\">"+(i===5||i===150?"More details":"Story "+i)+"</a></p>");</script>
+</body>
+</html>

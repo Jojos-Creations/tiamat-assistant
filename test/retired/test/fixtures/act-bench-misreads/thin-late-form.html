@@ -1,0 +1,11 @@
+<!doctype html><html><head><title>Reads</title></head><body><nav><a href="/signin">Sign in</a></nav><div id="app"></div>
+<script>setTimeout(() => {
+  const app = document.getElementById('app');
+  const h = document.createElement('h1'); h.textContent = 'Create account'; app.appendChild(h);
+  const form = document.createElement('form');
+  for (const name of ['username', 'password', 'password2']) {
+    const input = document.createElement('input'); input.name = name; input.type = name === 'username' ? 'text' : 'password'; form.appendChild(input);
+  }
+  const b = document.createElement('button'); b.textContent = 'Register'; form.appendChild(b);
+  app.appendChild(form);
+}, 1800)</script></body></html>

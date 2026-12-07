@@ -1,0 +1,36 @@
+<!doctype html><html><head><title>Controls that look covered but are not</title><style>
+body{margin:0;font:16px sans-serif}
+.page{height:1800px;padding:12px}
+/* OWID style: a visually hidden checkbox with its label laid over it */
+.opt{position:relative;height:30px;margin:12px 0}
+.opt input{position:absolute;left:0;top:0;width:24px;height:24px;opacity:0}
+.opt label{position:absolute;left:0;top:0;right:0;bottom:0;padding-left:30px;background:#eef}
+/* a fixed banner whose own layers sit over its Close button */
+#banner{position:fixed;left:0;right:0;bottom:0;height:70px;z-index:50;background:#ddd}
+#banner .layer{position:absolute;inset:0}
+#banner .closer{position:absolute;right:8px;top:8px;width:60px;height:30px}
+#banner .hit{position:absolute;inset:0;background:#bbb;text-align:center}
+/* a sticky header, and a dialog above it whose close button overlaps the header after the page has scrolled */
+header{position:sticky;top:0;height:60px;background:#246;color:#fff;z-index:10}
+#dlg{position:fixed;left:20px;top:0;width:200px;height:120px;z-index:100;background:#fff;border:1px solid #000;display:none}
+#dlg .close{position:absolute;right:4px;top:8px;width:40px;height:28px}
+</style></head><body>
+<header>Site header</header>
+<div class="page">
+  <div class="opt"><input type="checkbox" id="jp" onchange="document.title = this.checked ? 'japan on' : 'japan off'"><label for="jp">Japan</label></div>
+  <x-btn id="xb"><span style="display:block;width:160px;height:36px">Save changes</span></x-btn>
+  <button id="far" style="margin-top:700px" onclick="document.title='far clicked'">Far button</button>
+</div>
+<div id="banner"><div class="layer"></div><span>We use cookies</span>
+  <div class="closer"><button aria-label="Close banner" style="width:100%;height:100%;pointer-events:none" onclick="document.title='banner closed'"></button><span class="hit" onclick="this.previousElementSibling.click()">x</span></div></div>
+<div id="dlg" role="dialog" aria-label="Offer"><span>Special offer</span><button class="close" onclick="document.title='dialog closed'">Close offer</button></div>
+<script>
+customElements.define('x-btn', class extends HTMLElement {
+  connectedCallback() {
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = '<style>button{width:160px;height:36px;padding:0}</style><button><slot></slot></button>';
+    root.querySelector('button').addEventListener('click', () => { document.title = 'slotted clicked'; });
+  }
+});
+</script>
+</body></html>

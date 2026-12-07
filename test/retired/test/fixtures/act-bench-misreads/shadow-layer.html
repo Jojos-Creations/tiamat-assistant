@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>A fixed layer inside a shadow root, after 400 stories</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  p { margin: 0; height: 20px; line-height: 20px; }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<div id="layer"></div>
+<script>
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 400; i += 1) main.insertAdjacentHTML('beforeend', '<p><a href="#story' + i + '">Story ' + i + '</a></p>');
+  const root = document.getElementById('layer').attachShadow({ mode: 'open' });
+  root.innerHTML = '<div style="position: fixed; top: 0; right: 0; width: 150px; background: #fff"></div>';
+  for (let i = 1; i <= 8; i += 1) root.firstChild.insertAdjacentHTML('beforeend', '<div><a href="#shadow' + i + '">Shadow ' + i + '</a></div>');
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Parent (top-level)</title></head>
+<body>
+  <h1>Top-level document</h1>
+  <button id="top-btn">Top-level button</button>
+  <input id="plain-field" placeholder="Plain field" value="plain value" />
+  <input id="password-field" type="password" placeholder="Secret word" value="hunter2" />
+  <input id="card-field" autocomplete="cc-number" placeholder="Card number" value="4111111111111111" />
+  <input id="otp-field" autocomplete="one-time-code" placeholder="One-time code" value="123456" />
+  <!-- Text-free content: an icon-font star rating, a cover-image link, and a spacer row that draws nothing. -->
+  <style>.icon-star::before { content: "\2605"; }</style>
+  <div>Rated <p class="star-rating Five"><i class="icon-star"></i><i class="icon-star"></i><i class="icon-star"></i></p></div>
+  <div>Menu <span class="Icon P5N0m"><i class="icon-star"></i></span> <span class="svgWrapper_x9Q2"><i class="icon-star"></i></span></div>
+  <a href="#cover"><img alt="Cover of A Light in the Attic" width="40" height="40"
+    src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='teal'/%3E%3C/svg%3E"></a>
+  <table style="width:300px"><tr><td>Row text</td></tr><tr class="spacer" style="height:5px"><td></td></tr></table>
+  <!-- Control state, widget roles and a web component: a ticked box, the selected tab, a closed
+       disclosure, a select whose option value differs from its text, and a button in an open shadow root. -->
+  <label><input type="checkbox" id="news-box" checked /> Send me news</label>
+  <label><input type="checkbox" id="terms-box" /> Accept terms</label>
+  <div role="tablist"><div role="tab" aria-selected="true">Overview</div><div role="tab" aria-selected="false">Reviews</div></div>
+  <details><summary>Shipping details</summary>Ships in 2 days</details>
+  <select id="size-select"><option value="s">Small</option><option value="m" selected>Medium</option></select>
+  <h2>Most read</h2>
+  <ol><li><a href="#spain">Spain begins three days of mourning</a></li></ol>
+  <table><tr><td>1</td><td><a href="#ng">Nigeria</a></td><td>227,882,945</td></tr></table>
+  <!-- A menu that opens with a featured card: the card's own heading sits inside its link, and an icon carries a style sheet. -->
+  <nav><a href="#plans"><h3>Plans and Packages</h3></a><a href="#studio">Ivy Studio</a>
+    <a href="#ads"><svg width="10" height="10"><style>.st0 { fill: #fff; }</style><rect class="st0" width="10" height="10"/></svg> ChatGPT Ads</a></nav>
+  <div style="position:relative;height:40px"><button id="covered-btn" style="width:120px;height:30px">Button under a banner</button>
+    <div style="position:absolute;inset:0;background:white">Join our newsletter</div></div>
+  <shadow-card></shadow-card>
+  <!-- Text only a pointer shows: a hover date on a relative time, an image named only by its file,
+       an image whose file name is a hash, and a div the page made clickable with tabindex. -->
+  <a href="#posted" title="March 3, 2026 at 4:12 PM">2 hours ago</a>
+  <a href="#story" title="Read the full story">Read the full story</a>
+  <a href="#book" title="Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991">Our Band Could Be ...</a>
+  <a href="#tower"><img src="/photos/Eiffel_Tower_at_night.png" width="40" height="40"></a>
+  <a href="#hash"><img src="/photos/3f9c2e1b7d04.jpg" width="40" height="40"></a>
+  <div tabindex="0" class="chip">Sort by price</div>
+  <!-- Charts and pictures: an SVG chart with a title, description and drawn labels; a canvas with only an
+       aria-label and fallback text; a captioned figure with a data table; an image with alt text only; an
+       image named only by its caption; and a decorative image with nothing to say. -->
+  <svg id="svg-chart" width="300" height="160" role="img"><title>Population by year</title><desc>Line chart of the town population</desc>
+    <text x="10" y="150">1990</text><text x="150" y="150">2020</text><text x="10" y="20">12,400</text><text x="250" y="20">31,900</text><polyline points="10,140 290,30" stroke="black" fill="none"/></svg>
+  <canvas id="canvas-chart" width="300" height="160" aria-label="Monthly sales" >Sales rose from 5 to 9 units</canvas>
+  <canvas width="200" height="100"></canvas>
+  <figure><svg width="300" height="120"><rect width="300" height="120" fill="teal"/></svg><figcaption>Figure 1: Rainfall by month</figcaption>
+    <table><tr><th>Month</th><th>mm</th></tr><tr><td>Jan</td><td>81</td></tr></table></figure>
+  <p><img alt="Aerial photo of the harbour at dusk" width="120" height="90" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Crect width='120' height='90' fill='navy'/%3E%3C/svg%3E"></p>
+  <figure><img width="120" height="90" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Crect width='120' height='90' fill='gray'/%3E%3C/svg%3E"><figcaption>Mayor opening the new bridge</figcaption></figure>
+  <p><img width="120" height="90" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Crect width='120' height='90' fill='red'/%3E%3C/svg%3E"></p>
+  <script>
+    customElements.define('shadow-card', class extends HTMLElement {
+      constructor() {
+        super();
+        const root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = '<button id="shadow-btn">Button inside shadow root</button>';
+        root.getElementById('shadow-btn').addEventListener('click', (e) => { e.target.textContent = 'clicked in shadow'; });
+      }
+    });
+  </script>
+  <!-- Same-origin: served from this same host:port, so a plain relative src
+       resolves to the identical origin as this page. -->
+  <iframe id="same-origin-frame" src="/child.html" width="300" height="150"></iframe>
+  <!-- Cross-origin on purpose: a different hostname AND a different port
+       (localhost:__CROSS_PORT__ vs 127.0.0.1:<this server's own ephemeral
+       port>), a genuinely different origin under the same-origin policy even
+       though both are loopback. __CROSS_PORT__ is templated at serve time
+       (test/act-iframe-digest.test.ts's serveDir()) -- cdp-fixture-ephemeral-
+       ports: the cross server binds an OS-assigned ephemeral port, not a
+       hardcoded one, so this can't be a literal number in a static file. -->
+  <iframe id="cross-origin-frame" src="http://localhost:__CROSS_PORT__/cross-child.html" width="300" height="150"></iframe>
+</body>
+</html>

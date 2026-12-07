@@ -1,0 +1,8 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Busy page</title></head>
+<body>
+  <button id="busy-btn">Button on a page whose script is busy</button>
+  <script>setTimeout(() => { const t = Date.now(); while (Date.now() - t < 5000); }, 200);</script>
+</body>
+</html>

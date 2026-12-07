@@ -1,0 +1,2 @@
+<!doctype html><title>Late field</title><body><p id="status">Ready</p>
+<button onclick="document.getElementById('status').textContent='Loading'; setTimeout(function(){ var i=document.createElement('input'); i.setAttribute('aria-label','Query'); document.body.appendChild(i); document.getElementById('status').textContent='Loaded'; }, 450)">Search</button></body>

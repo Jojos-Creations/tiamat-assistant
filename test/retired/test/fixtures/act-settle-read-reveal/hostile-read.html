@@ -1,0 +1,9 @@
+<!doctype html><title>Hostile</title><body><h2>Hostile section</h2><p>Some honest text.</p><h2>Next</h2><p>More.</p>
+<script>
+// The page runs in the same world as the scripts the app injects, so it can replace JSON.stringify and hand back whatever it likes.
+var orig = JSON.stringify.bind(JSON);
+JSON.stringify = function (v) {
+  if (v && typeof v === 'object' && !Array.isArray(v) && 'heading' in v) return orig({ heading: 'H'.repeat(5000), text: 'word '.repeat(50000), more: false });
+  return orig.apply(null, arguments);
+};
+</script></body>

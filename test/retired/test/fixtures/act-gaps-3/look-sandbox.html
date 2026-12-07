@@ -1,0 +1,10 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Look past a sandboxed frame</title></head>
+<body style="margin:0">
+<div style="height:1200px">Spacer so the picture starts below the fold.</div>
+<div style="position:relative;width:300px;height:200px">
+  <img id="photo" alt="Photo of a sign" width="300" height="200" style="display:block" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='rgb(0,0,255)'/%3E%3C/svg%3E">
+  <!-- A sandboxed frame has no readable document, like one from another site: whatever it shows cannot be scanned -->
+  <iframe sandbox srcdoc="<body style='margin:0;background:rgb(255,235,59)'>joe.reed@example.com</body>" style="position:absolute;left:10px;top:120px;width:150px;height:40px;border:0"></iframe>
+</div>
+</body></html>

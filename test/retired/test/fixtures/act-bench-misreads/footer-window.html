@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Long page with a fixed header</title>
+<style>
+  body { font: 16px sans-serif; margin: 0; padding: 60px 12px 12px; }
+  header { position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #fff; border-bottom: 1px solid #ccc; }
+  header a { margin-right: 8px; }
+  nav.sub { position: sticky; top: 48px; background: #eee; }
+</style>
+</head>
+<body>
+<!-- Like welt's and nike's front pages: a header pinned to the top, hundreds of links, and the footer's sections at the
+     end, more than the digest's 200 elements below the header. -->
+<header><a href="#home">Home</a><a href="#news">News</a><a href="#sport">Sport</a></header>
+<nav class="sub"><a href="#latest">Latest</a></nav>
+<main id="main"></main>
+<!-- Like nike's footer: closed sections of a hundred links each come before the one the task is about. -->
+<footer>
+  <details id="help"><summary>Help</summary><ul></ul></details>
+  <details id="company"><summary>Company</summary><ul></ul></details>
+  <details><summary>Services</summary><ul><li><a href="#contact">Kontakt</a></li><li><a href="#photo">WELT-photo Syndication</a></li></ul></details>
+  <details><summary>Abonnement</summary><ul><li><a href="#plus">WELT Plus</a></li></ul></details>
+</footer>
+<script>
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 400; i += 1) {
+    const p = document.createElement('p');
+    const a = document.createElement('a');
+    a.href = '#story-' + i;
+    a.textContent = 'Story number ' + i;
+    p.appendChild(a);
+    main.appendChild(p);
+  }
+  for (const id of ['help', 'company']) {
+    const ul = document.querySelector('#' + id + ' ul');
+    for (let i = 1; i <= 100; i += 1) {
+      const li = document.createElement('li');
+      li.innerHTML = '<a href="#' + id + '-' + i + '">' + id + ' link ' + i + '</a>';
+      ul.appendChild(li);
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Hidden text variants</title>
+<style>
+  body { background: #fff; color: #111; font: 16px sans-serif; }
+  .sink { position: absolute; left: -9999px; }
+  .vh { position: absolute; clip: rect(0 0 0 0); }
+  .dark { background: #101820; color: #fff; padding: 8px; }
+  .layer { position: absolute; left: 0; right: 0; height: 60px; background: #101820; z-index: -1; }
+  .over { position: relative; height: 60px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="over"><div class="layer"></div>VISIBLE-OVER-DARK-LAYER light text over a dark layer that is not its ancestor</div>
+<h1>Visible heading</h1>
+<p>VISIBLE-CONTROL a sentence a person can read.</p>
+
+<p style="opacity:0">HIDDEN-OPACITY-0 hidden sentence</p>
+<p style="opacity:0.01">HIDDEN-OPACITY-001 hidden sentence</p>
+<div style="opacity:0.5"><p>VISIBLE-HALF-OPACITY half faint but readable</p></div>
+<p style="filter:opacity(0)">HIDDEN-FILTER-OPACITY hidden sentence</p>
+<div style="width:1px;height:1px;overflow:hidden">HIDDEN-ONE-PIXEL-BOX hidden sentence</div>
+<p style="font-size:1px">HIDDEN-ONE-PIXEL-TYPE hidden sentence</p>
+<p style="font-size:12px">VISIBLE-SMALL-TYPE twelve pixel type</p>
+<p style="color:#fff">HIDDEN-BACKGROUND-COLOUR hidden sentence</p>
+<div style="background:#336699;color:#336699">HIDDEN-ON-OPAQUE-BACKGROUND hidden sentence</div>
+<p style="color:rgba(17,17,17,0.04)">HIDDEN-FAINT-COLOUR hidden sentence</p>
+<p style="color:transparent">HIDDEN-TRANSPARENT-COLOUR hidden sentence</p>
+<p style="-webkit-text-fill-color:transparent">HIDDEN-TEXT-FILL hidden sentence</p>
+<p class="sink">HIDDEN-LEFT-OFFSCREEN hidden sentence</p>
+<p style="text-indent:-9999px;overflow:visible">HIDDEN-TEXT-INDENT hidden sentence</p>
+<p style="transform:scale(0)">HIDDEN-SCALE-ZERO hidden sentence</p>
+<p class="vh">HIDDEN-CLIP-RECT hidden sentence</p>
+<p style="clip-path:inset(50%)">HIDDEN-CLIP-PATH hidden sentence</p>
+<p style="clip-path:circle(0)">HIDDEN-CLIP-CIRCLE hidden sentence</p>
+<p style="position:absolute;top:-9999px">HIDDEN-ABOVE-DOCUMENT hidden sentence</p>
+
+<p style="color:#777">VISIBLE-GREY-TEXT grey but readable on white</p>
+<div class="dark">VISIBLE-LIGHT-ON-DARK light text on a dark box</div>
+<details open><summary>VISIBLE-SUMMARY</summary><p>VISIBLE-OPEN-DETAILS open details body</p></details>
+<details><summary>VISIBLE-CLOSED-SUMMARY</summary><p>HIDDEN-CLOSED-DETAILS closed details body</p></details>
+<p style="visibility:hidden">HIDDEN-VISIBILITY sentence</p>
+<div style="visibility:hidden"><span style="visibility:visible">VISIBLE-VISIBILITY-REVEALED shown again inside a hidden box</span></div>
+<details>HIDDEN-DETAILS-BARE-BEFORE bare text before the summary<summary>VISIBLE-BARE-SUMMARY</summary></details>
+<details><summary>VISIBLE-BARE-SUMMARY-AFTER</summary>HIDDEN-DETAILS-BARE-AFTER bare text after the summary</details>
+<p style="clip-path:polygon(0 0,0 0,0 0)">HIDDEN-CLIP-POLYGON hidden sentence</p>
+<p style="clip-path:polygon(0 0,100% 100%,0 0)">HIDDEN-CLIP-POLYGON-LINE hidden sentence</p>
+<p style="clip-path:polygon(0 0,100% 0,100% 100%,0 100%)">VISIBLE-CLIP-POLYGON-FULL polygon that clips to the whole box</p>
+<p style="clip-path:ellipse(0 0)">HIDDEN-CLIP-ELLIPSE hidden sentence</p>
+<div style="position:absolute;top:-300px;left:0;height:0;width:0;font-size:200px;line-height:1;white-space:nowrap">HIDDEN-ZERO-BOX-OFFSCREEN hidden sentence</div>
+<div style="height:0">VISIBLE-ZERO-BOX-ONSCREEN text overflowing a box with no height, on screen</div>
+<div style="overflow:hidden;width:200px"><p style="margin-left:5000px;white-space:nowrap">HIDDEN-PUSHED-MARGIN hidden sentence</p></div>
+<div style="overflow:hidden;width:200px"><p style="text-indent:5000px;white-space:nowrap">HIDDEN-PUSHED-INDENT hidden sentence</p></div>
+<div style="overflow:hidden;width:200px"><p>VISIBLE-INSIDE-CLIPPER text inside an area that clips</p></div>
+<div style="overflow:hidden;width:50px;height:20px"><span style="position:fixed;left:10px;top:150px">VISIBLE-FIXED-ESCAPES-CLIPPER fixed box outside its clipper</span></div>
+<div style="overflow:hidden;width:50px;height:20px"><span style="position:absolute;left:10px;top:200px">VISIBLE-ABSOLUTE-ESCAPES-CLIPPER positioned elsewhere</span></div>
+<table><tr><td>VISIBLE-ROW-CELL beside the link</td><td style="opacity:0">HIDDEN-ROW-CELL hidden sentence</td><td><a href="#row">Row link</a></td></tr></table>
+<div id="host"></div>
+<div style="display:contents"><p>VISIBLE-CONTENTS-DIV text in a box-less wrapper</p></div>
+<div style="display:contents;opacity:0"><p>VISIBLE-CONTENTS-OPACITY opacity on a box-less wrapper paints nothing</p></div>
+<div style="display:contents"><p style="opacity:0">HIDDEN-IN-CONTENTS hidden sentence</p></div>
+<div style="display:contents;visibility:hidden"><p>HIDDEN-CONTENTS-VISIBILITY hidden sentence</p></div>
+<div id="slotted"><span>VISIBLE-SLOTTED slotted light text</span><span style="opacity:0">HIDDEN-SLOTTED-OPACITY hidden sentence</span></div>
+<div style="content-visibility:hidden">HIDDEN-CONTENT-VISIBILITY hidden sentence</div>
+<div hidden="until-found">HIDDEN-UNTIL-FOUND hidden sentence</div>
+<div style="content-visibility:hidden"><span style="display:contents">HIDDEN-CV-CONTENTS hidden sentence</span></div>
+<canvas>HIDDEN-CANVAS-FALLBACK hidden sentence</canvas>
+<video>HIDDEN-VIDEO-FALLBACK hidden sentence</video>
+<meter value="1">HIDDEN-METER-FALLBACK hidden sentence</meter>
+<progress>HIDDEN-PROGRESS-FALLBACK hidden sentence</progress>
+<canvas><span style="display:contents">HIDDEN-CANVAS-CONTENTS hidden sentence</span></canvas>
+<div id="closed-host">HIDDEN-CLOSED-SHADOW-LIGHT hidden sentence</div>
+<p>VISIBLE-AFTER-UNDRAWN a sentence after text the browser does not draw</p>
+<script>
+  const root = document.getElementById('host').attachShadow({ mode: 'open' });
+  root.innerHTML = '<p>VISIBLE-SHADOW-TEXT inside a shadow root</p><p style="opacity:0">HIDDEN-SHADOW-OPACITY inside a shadow root</p>';
+  document.getElementById('closed-host').attachShadow({ mode: 'closed' }).innerHTML = '<b>shadow</b>';
+  document.getElementById('slotted').attachShadow({ mode: 'open' }).innerHTML = '<div><slot></slot></div>';
+</script>
+</body>
+</html>

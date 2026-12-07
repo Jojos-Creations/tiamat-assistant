@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>App shell with a same-origin frame</title>
+<style>body { margin: 0; font: 16px sans-serif; } #app { position: fixed; inset: 0; overflow: auto; } p { margin: 6px 12px; }</style>
+</head>
+<body>
+<!-- The whole page is one fixed shell of 300 links, and a same-origin frame at its end adds a few of its own. -->
+<div id="app"></div>
+<script>
+  const app = document.getElementById('app');
+  for (let i = 1; i <= 300; i += 1) app.insertAdjacentHTML('beforeend', '<p><a href="#item' + i + '">Item ' + i + '</a></p>');
+  app.insertAdjacentHTML('beforeend', '<iframe srcdoc="<a href=&quot;#f1&quot;>Frame one</a> <a href=&quot;#f2&quot;>Frame two</a>" style="width:300px;height:60px"></iframe>');
+</script>
+</body>
+</html>

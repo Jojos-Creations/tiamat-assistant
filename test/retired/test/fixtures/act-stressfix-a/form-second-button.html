@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Form with two buttons</title></head><body>
+<form id="f" action="form-second-button.html" method="get"><label>Name <input id="q" name="q" type="text"></label>
+<button id="b1" type="button" onclick="document.getElementById('out').textContent='wrong:plain'">Preview</button>
+<button id="b2" type="submit">Send</button></form><p id="out"></p>
+<script>document.getElementById('b2').addEventListener('click',(e)=>{e.preventDefault();document.getElementById('out').textContent='default:'+document.getElementById('q').value;});</script>
+</body></html>

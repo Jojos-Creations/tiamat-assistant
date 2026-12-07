@@ -18,11 +18,13 @@ const SOURCE = /\.(ts|tsx|mjs|cjs|js)$/;
 const CONFIG = /\.(json|ya?ml)$/;
 const SKIPPED_DIRS = new Set(['node_modules', 'dist', '.git', '.scratch']);
 const SKIPPED_FILES = new Set(['package-lock.json']);
+/** Tests kept out of the run, whose files import the Browser's modules and name its paths on purpose. */
+const RETIRED = path.join(repo, 'test', 'retired');
 
 function walk(dir: string, pattern: RegExp): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(dir, entry.name);
-    if (SKIPPED_DIRS.has(entry.name) || SKIPPED_FILES.has(entry.name)) return [];
+    if (SKIPPED_DIRS.has(entry.name) || SKIPPED_FILES.has(entry.name) || full === RETIRED) return [];
     return entry.isDirectory() ? walk(full, pattern) : pattern.test(entry.name) ? [full] : [];
   });
 }
@@ -63,9 +65,8 @@ function configEscapes(root: string): string[] {
   });
 }
 
-/** The string literals of `text`, comments already removed; a template literal's `${...}` holes stay as written. */
+/** A string literal; its `${...}` holes stay as written. */
 const STRING = String.raw`'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|\x60(?:[^\x60\\]|\\.)*\x60`;
-const stringLiterals = (text: string): string[] => [...text.matchAll(new RegExp(STRING, 'g'))].map((m) => m[0].slice(1, -1));
 
 /** How many directories above its start a path climbs once its own `x/..` pairs cancel; `${...}` at the front stands for the file's folder. */
 function climb(literal: string): number {
@@ -76,20 +77,21 @@ function climb(literal: string): number {
 
 /**
  * Paths a file builds out of `..` segments that leave `root` by climbing from the file's own folder, whether written
- * as one string (`'../../x/y.ts'`) or as separate arguments (`'..', '..', 'x', 'y.ts'`). None of these is an import, so
- * the import scan cannot see them, and none names the Browser, so the name scan cannot either.
+ * as one string (`'../../x/y.ts'`), as separate arguments (`'..', '..', 'x', 'y.ts'`), or as pieces added together
+ * (`here + '/../../x'`, `'..' + '/..'`). None of these is an import, so the import scan cannot see them, and none
+ * names the Browser, so the name scan cannot either. A run of literals is joined as the code would join it: `+` end to
+ * end, `,` as path arguments.
  */
 function dotDotEscapes(root: string, files = walk(root, SOURCE)): string[] {
+  const piece = new RegExp(String.raw`(${STRING})|([,+])`, 'g');
+  const run = new RegExp(String.raw`(?:${STRING})(?:\s*[,+]\s*(?:${STRING}))*`, 'g');
   return files.flatMap((file) => {
     const depth = path.relative(root, path.dirname(file)).split(path.sep).filter(Boolean).length;
     const text = withoutComments(readFileSync(file, 'utf8'));
-    const single = stringLiterals(text).filter((s) => /^(\$\{[^}]*\}\/)?\.\.(\/|\\|$)/.test(s) && climb(s) > depth);
-    const run = new RegExp(String.raw`(?:${STRING})(?:\s*,\s*(?:${STRING}))*`, 'g');
-    const runs = [...text.matchAll(run)]
-      .map((m) => stringLiterals(m[0]))
-      .filter((parts) => parts.length > 1 && /^\.\.$/.test(parts[0]!) && climb(parts.join('/')) > depth)
-      .map((parts) => parts.join('/'));
-    return [...single, ...runs].map((s) => `${path.relative(root, file)} -> ${s}`);
+    return [...text.matchAll(run)]
+      .map((m) => [...m[0].matchAll(piece)].map((p) => (p[1] !== undefined ? p[1].slice(1, -1) : p[2] === ',' ? '/' : '')).join(''))
+      .filter((joined) => /^(\$\{[^}]*\}\/|\/)?\.\.(\/|\\|$)/.test(joined) && climb(joined.replace(/^(\$\{[^}]*\}\/|\/)/, '')) > depth)
+      .map((joined) => `${path.relative(root, file)} -> ${joined}`);
   });
 }
 
@@ -131,6 +133,12 @@ test('only host-types.ts and the vendored declarations name the Browser\'s types
     .filter((f) => /['"]@host(-renderer)?\//.test(readFileSync(f, 'utf8')))
     .map((f) => path.relative(repo, f));
   assert.deepEqual(named, ['host-types.ts']);
+});
+
+test('the retired tests sit outside the scans, which are meant for files that build with nothing beside them (positive control)', () => {
+  assert.ok(readdirSync(RETIRED).includes('README.md'), 'the folder exists');
+  assert.ok(walk(RETIRED, SOURCE).length >= 30, 'positive control: the folder holds the retired test files');
+  assert.deepEqual(walk(repo, SOURCE).filter((f) => f.startsWith(RETIRED + path.sep)), []);
 });
 
 test('a planted escape is found in each form and an ordinary import is not (positive control)', () => {
@@ -186,12 +194,14 @@ test('a planted `..` path that leaves the repository is found as separate segmen
     writeFileSync(path.join(root, 'tools', 'segments.mjs'), `const main = path.join(here, '${UP}', '${UP}', 'electron', 'main.ts');`);
     writeFileSync(path.join(root, 'tools', 'single.mjs'), `const main = path.resolve(dir, '${UP}/${UP}/electron/main.ts');`);
     writeFileSync(path.join(root, 'tools', 'template.mjs'), `const main = \`\${here}/${UP}/${UP}/electron/main.ts\`;`);
+    writeFileSync(path.join(root, 'tools', 'added.mjs'), `const main = here + '/${UP}/${UP}/electron/main.ts';`);
+    writeFileSync(path.join(root, 'tools', 'added-segments.mjs'), `const main = join(here, '${UP}' + '/${UP}', 'electron');`);
     writeFileSync(path.join(root, 'tools', 'url.mjs'), `const main = new URL('${UP}/${UP}/electron/main.ts', import.meta.url);`);
     writeFileSync(path.join(root, 'build.ts'), `const out = path.join(here, '${UP}', 'sibling');`);
     writeFileSync(path.join(root, '.github', 'workflows', 'ci.yml'), `        working-directory: ${UP}/browser`);
-    writeFileSync(path.join(root, 'tools', 'clean.mjs'), [`const root = path.join(here, '${UP}');`, `const out = path.join(here, '${UP}', 'dist');`, `const url = new URL('${UP}/dist-electron', import.meta.url);`, `const sub = path.join(here, 'a', '${UP}', 'b');`].join('\n'));
+    writeFileSync(path.join(root, 'tools', 'clean.mjs'), [`const root = path.join(here, '${UP}');`, `const out = path.join(here, '${UP}', 'dist');`, `const url = new URL('${UP}/dist-electron', import.meta.url);`, `const sub = path.join(here, 'a', '${UP}', 'b');`, `const added = here + '/${UP}/dist';`, `const addedSegments = join(here, '${UP}' + '/dist');`].join('\n'));
     writeFileSync(path.join(root, 'tools', 'comment.mjs'), `// path.join(here, '${UP}', '${UP}', 'electron')\nconst fine = 1;`);
-    assert.deepEqual([...new Set(dotDotEscapes(root).map((e) => e.split(' -> ')[0]))].sort(), ['build.ts', path.join('tools', 'segments.mjs'), path.join('tools', 'single.mjs'), path.join('tools', 'template.mjs'), path.join('tools', 'url.mjs')].sort(), 'each planted path is found once and the clean files are not');
+    assert.deepEqual([...new Set(dotDotEscapes(root).map((e) => e.split(' -> ')[0]))].sort(), ['build.ts', path.join('tools', 'added-segments.mjs'), path.join('tools', 'added.mjs'), path.join('tools', 'segments.mjs'), path.join('tools', 'single.mjs'), path.join('tools', 'template.mjs'), path.join('tools', 'url.mjs')].sort(), 'each planted path is found once and the clean files are not');
     assert.deepEqual(yamlEscapes(root).map((e) => e.split(' -> ')[0]), [path.join('.github', 'workflows', 'ci.yml')]);
   } finally {
     rmSync(root, { recursive: true, force: true });

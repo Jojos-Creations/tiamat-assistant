@@ -1,5 +1,6 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": { "jsx": "react-jsx", "lib": ["ES2022", "DOM", "DOM.Iterable"], "paths": { "tiamat-renderer-host": ["./support/rendererHost.ts"] } },
-  "include": ["./**/*.ts", "../renderer/**/*.tsx"]
+  "include": ["./**/*.ts", "../renderer/**/*.tsx"],
+  "exclude": ["./retired"]
 }

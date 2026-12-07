@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width">
+<title>Reveal</title>
+<style>
+  body { font: 16px sans-serif; margin: 8px; }
+  #menu { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #000; display: none; }
+  #menu.open { display: block; }
+  .item { display: none; }
+  .item.active { display: block; }
+</style>
+</head>
+<body>
+<h1>A long front page</h1>
+<button id="acct" aria-expanded="false" aria-controls="menu">Account</button>
+<button id="noop">Nothing</button>
+<div id="ticker"><span>Updated 0 seconds ago</span></div>
+<p class="filler"></p>
+<h2>Tech Partners: a curation and creative layer built for modern buying stacks, with contextual targeting, connected creative and measurement for every partner in the chain from the first bid to the final report</h2>
+<p id="panel-body">Integrate advanced contextual curation into existing buying stacks.</p>
+<p class="filler"></p>
+<p class="filler"></p>
+<!-- Parts of the page that change by themselves, far below the screen: a nested ticker, a carousel and a live feed. -->
+<p id="clock"><a href="#clock"><span>Markets at 0 past the hour</span></a></p>
+<div class="carousel"><div class="inner">
+  <div class="item active"><h3>Slide one: spring river cruises</h3></div>
+  <div class="item"><h3>Slide two: autumn harbor tours</h3></div>
+  <div class="item"><h3>Slide three: winter summit lodges</h3></div>
+</div></div>
+<ul id="feed"><li>Feed story 0 posted</li></ul>
+<div id="score">Live score 0 to 0</div>
+<div id="quote"><span>Market cap 100 billion</span></div>
+<div id="figures"></div>
+<div id="app"></div>
+<div id="menu"><ul><li>Manage Your Example ID</li><li>Example Store Account</li><li>Example Cloud Settings</li><li>$129.99</li></ul></div>
+<script>
+  const words = 'river stone garden lantern copper meadow harbor violet summit orchard'.split(' ');
+  let n = 0;
+  for (const p of document.querySelectorAll('.filler')) {
+    const out = [];
+    for (let i = 0; i < 400; i++) out.push(words[(n++ * 7) % words.length]);
+    p.textContent = out.join(' ') + '.';
+  }
+  // A ticker that swaps in a new line every quarter second, on its own.
+  let tick = 0;
+  setInterval(() => { document.getElementById('ticker').innerHTML = '<span>Updated ' + (++tick) + ' seconds ago</span>'; }, 250);
+  // Each a different shape of churn: text swapped inside a link, the shown slide moved by class, stories prepended.
+  setInterval(() => { document.querySelector('#clock a').innerHTML = '<span>Markets at ' + tick + ' past the hour</span>'; }, 250);
+  let slide = 0;
+  setInterval(() => {
+    const items = document.querySelectorAll('.item');
+    items[slide].classList.remove('active');
+    slide = (slide + 1) % items.length;
+    items[slide].classList.add('active');
+  }, 300);
+  let story = 0;
+  setInterval(() => {
+    const li = document.createElement('li');
+    li.textContent = 'Feed story ' + (++story) + ' posted';
+    document.getElementById('feed').prepend(li);
+  }, 300);
+  // Directly under <body>: a toast that comes and goes, and a score widget replaced whole.
+  let sold = 0;
+  setInterval(() => {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = 'Someone in Ohio just bought item ' + (++sold);
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 350);
+  }, 700);
+  let goals = 0;
+  setInterval(() => {
+    const score = document.createElement('div');
+    score.id = 'score';
+    score.textContent = 'Live score ' + (++goals) + ' to 0';
+    document.getElementById('score').replaceWith(score);
+  }, 400);
+  const acct = document.getElementById('acct');
+  acct.addEventListener('click', () => {
+    document.getElementById('menu').classList.toggle('open');
+    acct.setAttribute('aria-expanded', String(acct.getAttribute('aria-expanded') !== 'true'));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>script input</title>
+<button id="any">Count me</button>
+<button id="strict">Trusted only</button>
+<form id="f" action="/submitted.html" method="get">
+  <label>Search <input id="q" name="q" type="text"></label>
+</form>
+<script>
+  window.seen = { any: [], strict: 0, input: [] };
+  document.getElementById('any').addEventListener('click', (e) => window.seen.any.push(e.isTrusted));
+  // The kind of site the bench is measuring for: it acts only on input the browser itself vouches for.
+  document.getElementById('strict').addEventListener('click', (e) => { if (e.isTrusted) window.seen.strict += 1; });
+  document.getElementById('q').addEventListener('input', (e) => window.seen.input.push(e.target.value));
+</script>

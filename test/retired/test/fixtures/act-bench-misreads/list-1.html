@@ -1,0 +1,3 @@
+<!doctype html><html><head><title>Page 1</title></head><body><h1>Books page 1</h1><p>Item one, item two.</p>
+<a id="next" href="/list-2.html">next</a> <a id="noop" href="/list-1.html" onclick="event.preventDefault()">same</a>
+<script>document.getElementById('next').addEventListener('click', (e) => { e.preventDefault(); setTimeout(() => { location.href = '/list-2.html'; }, 700); });</script></body></html>

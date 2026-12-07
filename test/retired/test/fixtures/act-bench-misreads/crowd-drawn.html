@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>A drawn fixed layer of 300 links over the page</title>
+<style>
+  body { margin: 0; font: 16px sans-serif; }
+  p { margin: 0; line-height: 20px; height: 20px; }
+  #layer { position: fixed; top: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.5); }
+</style>
+</head>
+<body>
+<!-- 30 links on screen and, after them, a fixed layer of 300 links that is drawn over the page, then 200 links far below:
+     the layer takes at most half of the places when the page on screen needs the rest, every link of the page on screen
+     is listed, and every place the page leaves over goes to the layer, not to the links far below. -->
+<main id="main"></main>
+<div style="height: 3000px"></div>
+<section id="far"></section>
+<div id="layer"></div>
+<script>
+  const main = document.getElementById('main');
+  for (let i = 1; i <= 30; i += 1) main.insertAdjacentHTML('beforeend', '<p><a href="#story' + i + '">Story ' + i + '</a></p>');
+  const far = document.getElementById('far');
+  for (let i = 1; i <= 200; i += 1) far.insertAdjacentHTML('beforeend', '<p><a href="#far' + i + '">Far ' + i + '</a></p>');
+  const layer = document.getElementById('layer');
+  for (let i = 1; i <= 300; i += 1) layer.insertAdjacentHTML('beforeend', '<a href="#layer' + i + '">Layer ' + i + '</a> ');
+</script>
+</body>
+</html>

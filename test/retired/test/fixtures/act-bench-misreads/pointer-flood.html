@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pointing hand on every tile</title>
+<style>body { font: 16px sans-serif; margin: 0; } p, .tile { margin: 4px 8px; } .tile { cursor: pointer; }</style>
+</head>
+<body>
+<!-- 120 links, then 200 short text tiles that show the pointing hand and nothing else, then 60 more links and a closed section of 40 links: the
+     tiles come after every drawn control that fits, and before the closed section's links. -->
+<div id="page"></div>
+<script>
+  const page = document.getElementById('page');
+  const links = (prefix, n) => {
+    for (let i = 1; i <= n; i += 1) page.insertAdjacentHTML('beforeend', '<p><a href="#' + prefix + i + '">' + prefix + ' ' + i + '</a></p>');
+  };
+  links('Real', 120);
+  for (let i = 1; i <= 200; i += 1) page.insertAdjacentHTML('beforeend', '<div class="tile">tile ' + i + '</div>');
+  links('Tail', 60);
+  page.insertAdjacentHTML('beforeend', '<details><summary>More</summary><ul>' + Array.from({ length: 40 }, (_, i) => '<li><a href="#hid' + (i + 1) + '">Hidden ' + (i + 1) + '</a></li>').join('') + '</ul></details>');
+</script>
+</body>
+</html>
