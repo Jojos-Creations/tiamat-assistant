@@ -1,9 +1,10 @@
 /**
- * Stands in for `tiamat-renderer-host` in a test that loads the add-on's window modules to call their plain functions
- * (labels, messages). Nothing here draws or stores anything: a component renders nothing and a store reads empty, so a
- * test that needs the Browser's real window code belongs to the Browser.
+ * Stands in for `tiamat-renderer-host` in a test that loads the add-on's window modules. The preference store and the
+ * bridge follow the contract in host/renderer-host.d.ts: preferences live in memory, and `bridge()` is the
+ * `window.phonuxApp` a test installs. Nothing else here draws or stores anything: a Browser component renders nothing
+ * and a Browser registry reads empty, so a test that needs the Browser's real window code belongs to the Browser.
  */
-import { createContext, type ReactNode } from 'react';
+import { createContext, useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 const nothing = (): null => null;
 const noop = (): void => {};
@@ -21,20 +22,76 @@ export const NEW_PAGE_STRINGS: Record<string, string> = {};
 export const VIEW_PENDING = Symbol('view-pending');
 export const WEB_VIEW = 'web';
 
-export const prefs = { get: (): undefined => undefined, set: noop, subscribe: unlisten };
-export const allPrefs = (): unknown[] => [];
-export const definePref = <T extends { key?: string }>(spec: T): T => spec;
-export const usePref = (def: { fallback?: unknown; default?: unknown }): [unknown, () => void] => [def.fallback ?? def.default, noop];
+type Def<T> = { key: string; fallback: T; parse(stored: unknown): T | null };
+const defs: Def<unknown>[] = [];
+const stored = new Map<string, unknown>();
+const changed = new Set<() => void>();
+let loaded = false;
+const announce = (): void => changed.forEach((l) => l());
+export const prefs = {
+  get: <T>(def: Def<T>): T => (stored.has(def.key) ? (stored.get(def.key) as T) : def.fallback),
+  set<T>(def: Def<T>, value: T | null): void {
+    const parsed = value === null ? null : def.parse(value);
+    if (parsed === null) stored.delete(def.key);
+    else stored.set(def.key, parsed);
+    announce();
+  },
+  load: (): Promise<void> => {
+    loaded = true;
+    return Promise.resolve();
+  },
+  subscribe(listener: () => void): () => void {
+    changed.add(listener);
+    return () => void changed.delete(listener);
+  },
+  isLoaded: (): boolean => loaded,
+  forget(): void {
+    stored.clear();
+    loaded = false;
+    announce();
+  },
+};
+export const allPrefs = (): Def<unknown>[] => [...defs];
+export const definePref = <T>(spec: Def<T>): Def<T> => {
+  if (defs.some((d) => d.key === spec.key)) throw new Error(`the preference ${spec.key} is already defined`);
+  defs.push(spec as Def<unknown>);
+  return spec;
+};
+export const usePref = <T>(def: Def<T>): T => useSyncExternalStore(prefs.subscribe, () => prefs.get(def));
 
-export const bridge = (): Record<string, unknown> => ({});
-export const tryBridge = <T>(use: (b: Record<string, unknown>) => T): T | undefined => use(bridge());
+/** The bridge a test installed on the window; throws without one, as the Browser's does in a window with no desktop shell. */
+export const bridge = (): Record<string, any> => {
+  const app = (globalThis as { window?: { phonuxApp?: Record<string, unknown> } }).window?.phonuxApp;
+  if (!app) throw new Error('no bridge: the test installed none');
+  return app;
+};
+export const tryBridge = <T>(use: (b: Record<string, any>) => T): T | undefined => {
+  try {
+    return use(bridge());
+  } catch {
+    return undefined;
+  }
+};
 export const loadedAddons = (): string[] => [];
-export const listeners = new Map<unknown, unknown>();
-export const guests = new Map<unknown, unknown>();
+export const listeners = new Set<() => void>();
+export const guests = new Map<string, { id: number | null; url: string | null }>();
 export const useOtherPages = (): unknown[] => [];
 export const openPagesBeside = (): unknown[] => [];
 export const webviewsOf = (): unknown[] => [];
-export const useAccountStatus = (): null => null;
+/** The account status the bridge's `tiamatAccount` reports, read when the hook mounts and on `refresh`; the Browser's also reads on a timer and on focus. */
+export const useAccountStatus = (): { status: Record<string, any> | null; refresh(): Promise<void>; setBusy(on: boolean): void } => {
+  const [status, setStatus] = useState<Record<string, any> | null>(null);
+  const refresh = useCallback(async () => {
+    try {
+      const read = await bridge().tiamatAccount?.status();
+      if (read) setStatus(read);
+    } catch {
+      // No bridge, or the main process is busy: keep what was shown.
+    }
+  }, []);
+  useEffect(() => void refresh(), [refresh]);
+  return { status, refresh, setBusy: noop };
+};
 export const useMoneyWarned = (): [boolean, () => void] => [false, noop];
 export const markMoneyWarned = noop;
 export const showNotice = noop;
@@ -43,7 +100,12 @@ export const beginFirstPageLoad = noop;
 export const endFirstPageLoad = noop;
 export const commandPanel = noop;
 export const openNewPage = noop;
-export const openTiamatMenu = noop;
+/** As renderer-host.d.ts describes it: the Tiamat menu's button when the page has one, else the account sign-in itself. */
+export const openTiamatMenu = (): void => {
+  const button = document.querySelector<HTMLElement>('[data-tiamat-account]');
+  if (button) button.click();
+  else void bridge().tiamatAccount?.signIn().catch(() => undefined);
+};
 export const pinWhenDrawn = noop;
 export const homeIndexOf = (): number => 0;
 export const withPanelKind = <T>(kind: T): T => kind;
