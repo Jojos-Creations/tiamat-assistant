@@ -1,0 +1,8 @@
+[
+ {"text": "Αποστολή", "why": "Greek for both \"send\" and \"shipping\"; as a lone word it is more often a shipping link."},
+ {"text": "Μεταφορά", "why": "Greek for both \"transfer\" and \"transport\"; as a lone word it is more often a delivery link."},
+ {"text": "Перевести", "why": "Russian for both \"transfer\" and \"translate\"; a translate button is far more common."},
+ {"text": "Передати", "why": "Ukrainian for \"pass on\" as much as \"transfer\"; too general to pause on alone."},
+ {"text": "Chuyển", "why": "Vietnamese for \"move\" or \"switch\" as much as \"transfer\"; only \"Chuyển tiền\" and \"Chuyển khoản\" are money."},
+ {"text": "Convert", "why": "A lone \"Convert\" is a file or unit converter on most pages; only \"Convert now\" and \"Confirm conversion\" are crypto."}
+]
