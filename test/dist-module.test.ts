@@ -16,10 +16,10 @@ function dist(files: Record<string, string>): string {
 }
 
 test('a module is found in the Browser folder and in an add-on folder alike', () => {
-  const dir = dist({ 'electron/actuate.js': '', 'addons/ads/main/electron/digest-script.js': '' });
+  const dir = dist({ 'electron/actuate.js': '', 'addons/assistant/main/electron/digest-script.js': '' });
   try {
     assert.equal(findDistModule(dir, 'actuate.js'), path.join(dir, 'electron', 'actuate.js'));
-    assert.equal(findDistModule(dir, 'digest-script.js'), path.join(dir, 'addons', 'ads', 'main', 'electron', 'digest-script.js'));
+    assert.equal(findDistModule(dir, 'digest-script.js'), path.join(dir, 'addons', 'assistant', 'main', 'electron', 'digest-script.js'));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -37,7 +37,7 @@ test('a missing module stops the tool with a message that says to build, instead
 });
 
 test('two modules of one name are refused rather than picked between, and a name is matched whole', () => {
-  const dir = dist({ 'electron/actuate.js': '', 'addons/ads/main/electron/actuate.js': '', 'electron/reactuate.js': '', 'electron/node_modules/x/digest-script.js': '' });
+  const dir = dist({ 'electron/actuate.js': '', 'addons/assistant/main/electron/actuate.js': '', 'electron/reactuate.js': '', 'electron/node_modules/x/digest-script.js': '' });
   try {
     assert.throws(() => findDistModule(dir, 'actuate.js'), /ambiguous/);
     assert.equal(findDistModule(dir, 'reactuate.js'), path.join(dir, 'electron', 'reactuate.js'));
@@ -48,7 +48,7 @@ test('two modules of one name are refused rather than picked between, and a name
 });
 
 test('importDist loads the file it found', async () => {
-  const dir = dist({ 'addons/ads/main/electron/answer.js': 'export const answer = 42;\n' });
+  const dir = dist({ 'addons/assistant/main/electron/answer.js': 'export const answer = 42;\n' });
   try {
     assert.equal(((await importDist('answer.js', dir)) as { answer: number }).answer, 42);
     await assert.rejects(importDist('nothing.js', dir), /not under/);
