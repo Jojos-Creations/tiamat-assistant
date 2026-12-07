@@ -17,7 +17,7 @@ Everything builds, typechecks and tests here with no Browser checkout beside it.
 | `server/allowance/` | the allowance Worker (billing, ledger, sign-in), deployed from here |
 | `host/` | vendored from the Browser: the packer and declarations of what the Browser lends. Generated, never edited |
 | `host-types.ts`, `host-lib.ts` | the add-on's list of Browser types it uses, and the lent helpers kept at register time |
-| `test/` | the tests; `test/hostFixture.ts` stands in for what the Browser lends |
+| `test/` | the tests; `test/hostFixture.ts` stands in for what the Browser lends. The tests that need the Browser are listed in [docs/test-coverage.md](docs/test-coverage.md) |
 | `tools/` | the test runner and its guards, the vendoring script, `act-bench/` (benches that need a built Browser) |
 
 ## Commands
