@@ -1,0 +1,48 @@
+# What a pull request must pass before main takes it: the typechecks, the whole test suite (the allowance server's
+# tests included; none needs a display or the Electron binary) and the build of the package. The package it builds is
+# unsigned, because the signing key is offline. Runs only for a pull request and a push to main to stay inside the
+# Actions budget.
+name: ci
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Electron is a dev dependency for its types only; a test that reached for the binary would fail here.
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # The runner's own flags and count reporter fail the step when a test or a whole file goes unreported, and
+      # tools/test-baseline.json fails it when the run reports fewer tests than the repository holds.
+      - run: npm test
+      - name: Build the package
+        run: |
+          set -euo pipefail
+          rm -rf dist
+          npm run build
+          test "$(find dist -maxdepth 1 -name '*.tiaddon' | wc -l)" = 1
+          test -s dist/main.mjs
+          test -s dist/renderer.js

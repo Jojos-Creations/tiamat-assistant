@@ -14,6 +14,7 @@ import { buildAssistantRenderer, RENDERER_BUNDLE } from './build-renderer.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
+/** The manifest fields the package carries, read from `manifest.json`; the packer adds the file checksums. */
 export const ASSISTANT_META = JSON.parse(readFileSync(path.join(here, 'manifest.json'), 'utf8')) as Omit<AddonManifest, 'files'>;
 
 /** Bundled CommonJS dependencies call `require` for Node modules; an ES module has none, so it is made from the bundle's own URL. */
@@ -33,6 +34,7 @@ const hostModules: Plugin = {
   },
 };
 
+/** Bundles both halves into `outDir` and writes the unsigned package beside them; resolves with the package's bytes and file name. */
 export async function buildAssistantAddon(opts: { outDir: string }): Promise<{ archive: Uint8Array; archiveName: string }> {
   mkdirSync(opts.outDir, { recursive: true });
   const bundle = path.join(opts.outDir, MAIN_BUNDLE);

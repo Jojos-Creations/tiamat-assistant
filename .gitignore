@@ -3,3 +3,5 @@ dist/
 *.tiaddon
 *.sig
 .scratch/
+.build-injection/
+act-bench-results/
