@@ -11,7 +11,7 @@ function hooks(over: { playbackFails?: boolean; keyFails?: string } = {}) {
   const registered: Hook[] = [];
   const keys = ['anthropic', 'openai'];
   registerAssistantRemoval(
-    { registerRemovalHook: (addon, what, clear) => (registered.push({ addon, what, clear }), () => {}) },
+    { registerRemovalHook: (addon: string, what: string, clear: () => void) => (registered.push({ addon, what, clear }), () => {}) },
     {
       playback: { clear: () => (over.playbackFails ? (() => { throw new Error('disk'); })() : void calls.push('playback')) },
       keys: {

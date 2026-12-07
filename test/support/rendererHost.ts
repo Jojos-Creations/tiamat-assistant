@@ -99,7 +99,13 @@ export const hideNotice = noop;
 export const beginFirstPageLoad = noop;
 export const endFirstPageLoad = noop;
 export const commandPanel = noop;
-export const openNewPage = noop;
+/** The workspaces `openNewPage` was asked to open a page in, and who each page was then shown to, so a test reads what the add-on asked for. */
+export const newPagesOpened: unknown[] = [];
+export const newPagesShownTo: string[] = [];
+export const openNewPage = (workspace: unknown): { show(source: string): void } => {
+  newPagesOpened.push(workspace);
+  return { show: (source) => void newPagesShownTo.push(source) };
+};
 /** As renderer-host.d.ts describes it: the Tiamat menu's button when the page has one, else the account sign-in itself. */
 export const openTiamatMenu = (): void => {
   const button = document.querySelector<HTMLElement>('[data-tiamat-account]');
