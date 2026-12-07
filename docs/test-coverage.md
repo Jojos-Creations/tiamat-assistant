@@ -21,6 +21,7 @@ restoring that test into a Browser checkout before it ships.
 | E. one test of a Browser module | 8 | 10 | a Browser module the test checks itself (below) | restored in the Browser |
 | F. `web-panel.test.ts` | 1 | 81 | the Browser's front page and web panels (below) | 47 retired, 34 kept by the Browser |
 | G. cut out of kept Browser files | 5 | 5 | the Browser's recording file, add-on removal, workspace and built app (below) | the Assistant's half retired |
+| H. cut out of five more kept Browser files | 5 | 7 | the Browser's package.json and lockfile, add-on store, Electron, `ApiKeySection` and window loader (below) | the Assistant's half carried as 5 files of 19 tests, the rest the Browser's |
 
 Counts are what `node:test` registers for the file, loops included.
 
@@ -187,6 +188,42 @@ Not carried (the Assistant's half is retired; the original is `git show 210764e7
 | `page-panel-chrome-integration`, at the short step the pills inside the frame cover neither the page nor the Assistant panel | starts the production-built Browser desktop app under Electron and measures the Assistant panel's pills in its window by real input |
 | `page-bar-integration`, a page that loaded shows its tools at once, and they work by real presses and keys (its "Give me a task" step, which opens the Assistant panel with the keyboard in its field) | the same built desktop app under Electron, as one scene with the Browser's page bar; the step is not separable from it |
 
+## H. Assistant assertions cut out of five more kept Browser files
+
+These tests also sat in Browser files the Browser keeps (`addon-packaging`, `addon-load-installed`, `addon-host`,
+`addons-window`, `addon-renderer-builtin`). Each is carried here where the Assistant's own code can be held to it; what is
+left is the Browser's.
+
+Carried, running here with no Browser and no Electron:
+
+| Browser file, test | now in |
+| --- | --- |
+| `addon-packaging`, every package the add-on's code imports is declared in the add-on's package.json, or lent by the Browser, or a Node module (and its planted-import negative control) | `package-imports`: the main side, the window side and the Browser's types, against this repository's `package.json`; the window side's lent packages are `LENT_SPECIFIERS`, the main side's are `HOST_MODULES` and Electron |
+| `addon-load-installed`, the Assistant builds into a signed package whose main bundle registers the same channels under Electron | `signed-package`: the package is built with the vendored packer, signed with a key made in the test, and opened with the vendored `openAddon` (signature, trusted comment, manifest, checksums, `main.mjs` and `renderer.js` byte for byte), and refused after a flipped byte, an edited trusted comment, an untrusted key, another version, another id, an old Browser and a swapped file; `register-channels` and `built-package` hold what it registers |
+| `addon-host`, the Assistant add-on registers exactly its channels and forwards wall events | `register-channels`: the channels (each once, all in the add-on's own namespaces, none of the Browser's ad blocking), the driven-page check, startup task, account link, run partition, removal hooks and `--act`, the wall event on `act-wall` through the lent sender, and the lent content blocker loaded into the run session. Run from source with the electron stand-in and the lent library of `test/hostFixture.ts`, in place of the compiled tree under Electron with the Browser's own library |
+| `addons-window`, with the Assistant loaded its screens show, and a saved key makes the AI available | `addon-gated-window`: availability for a saved, environment and free-adventures key, none of them, an add-on that is not loaded (the key status is then not asked), and a list or status that fails |
+| `addons-window`, AssistantSettings draws nothing without the add-on, and something with it | `addon-gated-window`, with the same check for the free-adventures and key entry (`accountSettings`) |
+| `addon-renderer-builtin`, the packed window bundle shares the Browser's React, MUI and phonux | `renderer-bundle`: no lent package among the packages esbuild says were bundled, no mark of React's code, the reads from `__tiamatRendererHost` named, a bundle made without lending as the negative control and `tldts` as the bundled control, and the bundle run against a lent host to register its seams |
+
+The stand-in for the Browser's window module (`test/support/rendererHost.ts`) now follows the declaration of
+`loadedAddons` and `IfAddon`: the list is the bridge's `addons.list()`, and `IfAddon` draws its children only while the
+add-on is on it. A bridge with no `addons` lists the Assistant, so a test that installs a bridge for one component need not
+list it. `built-package` also holds ten channels, the single driven-page check and the run partition of the built bundle.
+
+Not carried, the Browser's half:
+
+| Browser file, test | why it is not run here |
+| --- | --- |
+| `addon-packaging`, the root package.json depends on the add-on by folder, keeps its source out of the app, and the lockfile links it | reads the Browser's own `package.json`, `package-lock.json` and electron-builder `build.files` for a `file:addons/assistant` dependency; the Browser now holds the opposite (it names no add-on folder) in its rewritten test |
+| `addon-packaging`, the wiring check reports each way the packages could silently drop out of the app (negative controls) | the same: it copies the Browser's root package.json and removes lines from it |
+| `addon-packaging`, the packages that moved to the add-on (`ai`, `unpdf`, `oauth4webapi`, `zod`) are no longer dependencies of the Browser | asserts on the Browser's own `dependencies` |
+| `addon-load-installed`, the installed package is stored, loaded and registered under Electron (`store.install`, `store.activeDir`, and the probe script `addon-installed-probe.mjs`) | needs the Browser's `createAddonStore`, its trusted keys and acceptance rules, and the Browser's compile (`buildElectron`) and Electron to run the probe with the Browser's own library; the Assistant's side of it, that the package opens and that the built bundle registers, is `signed-package` and `built-package` |
+| `addons-window`, a bridge that predates add-ons shows everything as before | the fallback is the Browser's `loadedAddons` (`WITHOUT_ADDON_API`), which this repository's stand-in only imitates, so a test here would read the stand-in |
+| `addons-window`, the key settings keep the account and Safe Browsing parts but drop the Assistant ones without the add-on | mounts the Browser's `ApiKeySection`; the Assistant's parts of it are the `accountSettings` entry carried above |
+| `addon-renderer-builtin`, the packed window bundle registers the same seams as the built-in one | compares with the Browser's `BUILT_IN_RENDERERS`, which no longer holds an Assistant to compare with |
+| `addon-renderer-builtin`, every package the bundle reads from the host is one the Browser lends; the host throws for one it does not | needs the Browser's `LENT_PACKAGES` and `lendRendererHost`; here the bundle's reads are held to the packages the Browser's window is documented to lend, in `renderer-bundle` |
+| `addon-renderer-builtin`, the build and the window name the same global | the Browser's `RENDERER_HOST_GLOBAL` is not here; `renderer-bundle` holds the build's name to the literal `__tiamatRendererHost` that `HOST_API.md` names |
+
 ## Replaced, not carried
 
 `addon-self-contained.test.ts` (6 tests) was the Browser's check that the Assistant folder reached nothing outside
@@ -211,3 +248,7 @@ are the groups A to F: 378 + 33 + 39 + 10 + 10 + 81. Of them 507 are retired (A 
 `assistant-removal` 2, `driven-page` 1, `recording-wiring` 2, `assistant-shortcut` 2 and `page-scripts` 3, which is 1248
 tests in 149 files. Then 6 tests: `byok-channels` 2 and `assistant-terms-point` 1 in two new files, `act-service-blocklist`
 2 more and `self-contained` 1 more, so 1254 tests in 151 files.
+
+Then 19 tests in 5 new files from group H: `package-imports` 3, `signed-package` 4, `register-channels` 4,
+`addon-gated-window` 5 and `renderer-bundle` 3, so 1273 tests in 156 files. They are additions to what the 1020 held:
+the groups' own counts above are unchanged.
