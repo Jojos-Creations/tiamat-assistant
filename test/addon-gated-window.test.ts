@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { resetAiKeyForTests, useAiAvailable } from '../renderer/aiKey.js';
 import { AssistantSettings } from '../renderer/AssistantSettings.js';
+import { accountSettings } from '../renderer/assistant/seamParts.js';
 
 type Api = { phonuxApp: Record<string, unknown> };
 const api = () => (window as unknown as Api).phonuxApp;
@@ -70,11 +71,11 @@ test('a list that cannot be read, or a key status that cannot be read, leaves th
   assert.equal(await available(['assistant'], new Error('the main process is busy')), 'available=false');
 });
 
-async function settingsHtml(loaded: string[]): Promise<string> {
+async function settingsHtml(loaded: string[], component: () => ReturnType<typeof createElement> | null = () => createElement(AssistantSettings)): Promise<string> {
   installFakeBridge();
   api().byok = { status: async () => noKey };
   api().addons = { list: async () => loaded };
-  const root = await mount(createElement(AssistantSettings));
+  const root = await mount(createElement(component));
   await settle();
   await settle();
   return root.innerHTML;
@@ -88,4 +89,11 @@ test('AssistantSettings draws nothing without the add-on, and something with it'
   assert.notEqual(withIt, '', 'control: with the Assistant loaded the same component draws its sections');
   await cleanup();
   assert.equal(await settingsHtml(['another']), '', 'another add-on loaded is not the Assistant');
+});
+
+test('the Assistant\'s share of the account settings, the free-adventures and key sections, draws nothing without the add-on, and something with it', async () => {
+  assert.equal(await settingsHtml([], accountSettings), '');
+  await cleanup();
+  const withIt = await settingsHtml(['assistant'], accountSettings);
+  assert.notEqual(withIt, '', 'control: with the Assistant loaded the same entry draws');
 });
