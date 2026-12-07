@@ -1,5 +1,5 @@
 /**
- * Where a "Submit order" really sends, for the plain-form allowance (addons/assistant/act/plain-form.ts). The allowance is closed by
+ * Where a "Submit order" really sends, for the plain-form allowance (act/plain-form.ts). The allowance is closed by
  * construction: the press must land on a practice or echo host that sends nothing anywhere real. The address word
  * checks stay as a second layer, never the gate. Pure.
  */

@@ -1,4 +1,4 @@
-/** addons/assistant/main/electron/phone-follow.ts: the phone panel follows the hidden driver's pages, and a page opened in the panel reaches the driver. */
+/** main/electron/phone-follow.ts: the phone panel follows the hidden driver's pages, and a page opened in the panel reaches the driver. */
 import './hostFixture.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -2,7 +2,7 @@
  * Judging a move the page makes by itself (a script, a meta refresh, a server redirect, a form posting into a frame)
  * in the driver, before its request goes. The driver's navigation events are synchronous and cannot wait for the
  * person, so a move the site rules do not allow is stopped here and recorded; the loop raises the card before the next
- * turn (addons/assistant/main/electron/act-site-gate.ts).
+ * turn (main/electron/act-site-gate.ts).
  */
 import { judgeMove, judgeRedirect, normalizeUrl, type RunSites } from '../../act/site-boundary.js';
 

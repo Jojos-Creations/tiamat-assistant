@@ -177,7 +177,7 @@ export interface PrivateRules {
   names: string[];
   /** Every pattern to black out in a picture of the page, names included. */
   patterns: PrivatePattern[];
-  /** The task needs money figures and the page is only finance-worded (addons/assistant/act/private-loosen.ts): amounts are shown, everything else is still hidden. */
+  /** The task needs money figures and the page is only finance-worded (act/private-loosen.ts): amounts are shown, everything else is still hidden. */
   amountsShown?: boolean;
 }
 
@@ -240,7 +240,7 @@ export function privateRulesFor(digest: Pick<ActionDigest, 'title' | 'excerpt' |
   const text = digestText(digest);
   const kind = privateKindOf(text);
   if (!kind) return null;
-  // A task that needs money figures may read the amounts on a page only finance words made "bank" (addons/assistant/act/private-loosen.ts); names, numbers and addresses stay hidden.
+  // A task that needs money figures may read the amounts on a page only finance words made "bank" (act/private-loosen.ts); names, numbers and addresses stay hidden.
   return privateRules(kind, text, { amountsShown: opts?.moneyGoal === true && amountsMayShow(text, digest, signCounts(text), kind) });
 }
 

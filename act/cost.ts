@@ -3,7 +3,7 @@
  * run at its limit and says so first) and the allowance server (which refuses a funded turn past a looser limit).
  */
 
-/** The token counts of one finished call (addons/assistant/act/claude.ts's ClaudeCallStats has the same fields). */
+/** The token counts of one finished call (act/claude.ts's ClaudeCallStats has the same fields). */
 export interface TurnTokens {
   inputTokens: number;
   outputTokens: number;

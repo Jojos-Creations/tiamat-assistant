@@ -1,4 +1,4 @@
-/** addons/assistant/main/electron/digest-datetimes.ts's sbNoteDatetimes, run against jsdom: a relative or short date carries the exact value its datetime attribute holds. */
+/** main/electron/digest-datetimes.ts's sbNoteDatetimes, run against jsdom: a relative or short date carries the exact value its datetime attribute holds. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';

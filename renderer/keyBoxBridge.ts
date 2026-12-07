@@ -8,7 +8,7 @@ export interface SavedKey {
   model: string;
 }
 
-/** The main process's `keys:*` channels (addons/assistant/main/ipc/ai-key-handlers.ts). */
+/** The main process's `keys:*` channels (main/ipc/ai-key-handlers.ts). */
 export interface KeyBoxBridge {
   list(): Promise<SavedKey[]>;
   /** Checks the key with the company before saving; `company` overrides the guess from the key's shape. */

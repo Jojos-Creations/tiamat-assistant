@@ -1,4 +1,4 @@
-/** Prices live with the app's (addons/assistant/act/cost.ts), so the server bills a turn exactly as the app counts it. */
+/** Prices live with the app's (act/cost.ts), so the server bills a turn exactly as the app counts it. */
 import { PRICES } from '../../../act/cost.js';
 export { costNano, PRICES } from '../../../act/cost.js';
 

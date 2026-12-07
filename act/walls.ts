@@ -2,7 +2,7 @@
  * Detect a login wall or a CAPTCHA/bot-check wall with code, never by asking
  * the model — see plans/records/act-wall-detection-and-handoff.md.
  *
- * Two layers, wired in from addons/assistant/main/electron/actuate.ts:
+ * Two layers, wired in from main/electron/actuate.ts:
  *
  *  - Layer A (`detectLoginWall`) runs once, before the acting loop's first
  *    turn (actuate.ts's `navigate`, the only place act-service.ts calls it —
@@ -30,7 +30,7 @@
  *    drawn button or checkbox whose whole name is "I am human", "I'm not a
  *    robot" or "Press and hold".
  *
- * Neither layer — nor anything reachable from addons/assistant/main/electron/actuate.ts — ever
+ * Neither layer — nor anything reachable from main/electron/actuate.ts — ever
  * references a CAPTCHA or challenge widget's own submit control.
  * CHALLENGE_MARKER_SCRIPT (challenge-marker.ts) is the entire challenge-facing surface, and
  * it only ever *reads* (querySelector, innerText); it never calls `.click()`
@@ -58,7 +58,7 @@ export interface WallDetection {
 /**
  * src/extract/index.ts's fetchHtml throws `"${status} ${statusText}"` on a
  * non-ok response (e.g. "403 Forbidden", "401 Unauthorized") — that message
- * is reproduced verbatim in the callout addons/assistant/main/electron/actuate.ts builds on a
+ * is reproduced verbatim in the callout main/electron/actuate.ts builds on a
  * failed wall-check fetch. Only 401/403-shaped failures count as a hard
  * block; anything else (DNS failure, timeout, wrong content-type) is a real
  * error a human hand-off cannot fix, and must not hang the run waiting for

@@ -28,7 +28,7 @@ export interface AgentAction {
    * itself proposes, which is every action that existed before this field.
    * Additive-only: apply.ts's sameAction/type-union checks never read it, so
    * an agent-proposed action's own validation is unaffected either way; it
-   * exists purely so history (see addons/assistant/main/electron/act-service.ts's
+   * exists purely so history (see main/electron/act-service.ts's
    * reportHumanAction) and claude.ts's own prompt-building can tell the two
    * apart.
    */

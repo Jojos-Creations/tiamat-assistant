@@ -1,5 +1,5 @@
 /**
- * The names on a private page (addons/assistant/act/private-page.ts), found by what labels them: a greeting, "Account holder",
+ * The names on a private page (act/private-page.ts), found by what labels them: a greeting, "Account holder",
  * "Payee", "Patient" and so on. A name nothing labels is not found. Pure, so it is tested without a browser.
  */
 

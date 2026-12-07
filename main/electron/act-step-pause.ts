@@ -1,5 +1,5 @@
 /**
- * The pause before paying, in the run: every action that is about to reach the page is judged first (addons/assistant/act/pay-step.ts),
+ * The pause before paying, in the run: every action that is about to reach the page is judged first (act/pay-step.ts),
  * and one that would take a pay, buy, send or delete step waits for the person's own answer. Only 'continue' lets it
  * through, for that one action. No answer, no one to ask, a stopped run or a run out of time all end without the press.
  */

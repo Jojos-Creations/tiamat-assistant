@@ -1,5 +1,5 @@
 /**
- * The practice-host test of a press destination (addons/assistant/act/plain-destination.ts): the address must resolve to a host that
+ * The practice-host test of a press destination (act/plain-destination.ts): the address must resolve to a host that
  * only echoes, and not be a redirect on it. Pure.
  */
 

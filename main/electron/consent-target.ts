@@ -1,6 +1,6 @@
 /**
- * The consent guard's second check in the loop (addons/assistant/act/consent-deny.ts): judges a press by what the page reads say
- * (addons/assistant/main/electron/consent-reads.ts) and reads the stored consent a let-through click wrote. Loads without Electron: reads are deps.
+ * The consent guard's second check in the loop (act/consent-deny.ts): judges a press by what the page reads say
+ * (main/electron/consent-reads.ts) and reads the stored consent a let-through click wrote. Loads without Electron: reads are deps.
  */
 import type { WebContents } from 'electron';
 import { judgeUnrecognisedPress, pickConsentLayer, type ConsentRead } from '../../act/consent-deny.js';

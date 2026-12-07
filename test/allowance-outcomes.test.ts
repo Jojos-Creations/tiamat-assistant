@@ -1,4 +1,4 @@
-/** server/allowance outcome totals and failure reports, and addons/assistant/act/outcome.ts, which both ends validate with. */
+/** server/allowance outcome totals and failure reports, and act/outcome.ts, which both ends validate with. */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

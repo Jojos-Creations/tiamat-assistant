@@ -1,4 +1,4 @@
-/** A test login the goal supplies (addons/assistant/act/goal-login.ts): when it waives the start-of-run login wall, and when it must not. Pure. */
+/** A test login the goal supplies (act/goal-login.ts): when it waives the start-of-run login wall, and when it must not. Pure. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isSignupAddress } from '../act/credential-words.js';

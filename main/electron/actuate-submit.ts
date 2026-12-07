@@ -9,7 +9,7 @@ import { clickRef, clipText, evalForRef, refArg } from './actuate-refs.js';
  * Submits the form a ref belongs to by clicking its default submit button (through clickRef, so the cover check and the
  * real click path apply), because a page's own click handler on that button (a script that renders the result and stops
  * the reload) never runs for `form.requestSubmit()`. The button is the one the pay/delete/send guard judged
- * (`sbSubmitButton`, shared with addons/assistant/main/electron/actuate-press.ts). Only a form with no pressable submit button, or whose button
+ * (`sbSubmitButton`, shared with main/electron/actuate-press.ts). Only a form with no pressable submit button, or whose button
  * posts elsewhere than the form (formaction, formmethod, formtarget, formenctype), is submitted with `requestSubmit`: the
  * guards judged this submit by the form's own address, so the form goes where they looked. The guards judge the `submit`
  * action before it gets here, so they run on the same action whichever way it is carried out.

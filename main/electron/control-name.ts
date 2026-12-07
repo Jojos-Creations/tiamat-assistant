@@ -1,6 +1,6 @@
 /**
  * Page-side naming of a control, shared by the digest (what a click is judged by) and the read of what a submit would
- * press (addons/assistant/main/electron/actuate-press.ts), so the two can never name one control differently. Defines accessibleName(el) and
+ * press (main/electron/actuate-press.ts), so the two can never name one control differently. Defines accessibleName(el) and
  * the helpers it needs, in HTML-AAM's order: aria-labelledby first.
  */
 import { OWN_WORDS_FN } from './digest-page-fns.js';

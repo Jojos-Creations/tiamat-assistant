@@ -10,7 +10,7 @@ type PrivateKind = NonNullable<RunProgress['digestSummary']['private']>['kind'];
 
 const KIND_WORDS: Record<PrivateKind, string> = { bank: 'a bank', health: 'a health', tax: 'a tax or pay', insurance: 'an insurance' };
 
-/** The address a choice is kept under: the page without its #fragment, as addons/assistant/act/private-page.ts keys it. */
+/** The address a choice is kept under: the page without its #fragment, as act/private-page.ts keys it. */
 const pageKey = (url: string): string => url.split('#')[0] ?? url;
 
 /** The private page the running task is on and still hides from the Assistant, unless the person already answered its note. */

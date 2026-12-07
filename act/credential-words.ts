@@ -1,4 +1,4 @@
-/** What a goal's words about a login can be without being a credential, and which addresses register rather than sign in (addons/assistant/act/goal-login.ts). Pure. */
+/** What a goal's words about a login can be without being a credential, and which addresses register rather than sign in (act/goal-login.ts). Pure. */
 
 /**
  * Words that follow a label without being its value: filler ("your password"), a noun phrase about the label

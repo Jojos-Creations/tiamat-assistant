@@ -1,6 +1,6 @@
 /**
  * The driver's navigation events, judged before a request goes. They are synchronous, so a move that needs the person
- * is stopped here and recorded by the run (addons/assistant/main/electron/act-nav-hooks.ts); only a run that holds the window judges anything.
+ * is stopped here and recorded by the run (main/electron/act-nav-hooks.ts); only a run that holds the window judges anything.
  */
 import type { WebContents } from 'electron';
 import { isWebUrl } from '../../host-lib.js';

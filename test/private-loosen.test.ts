@@ -1,4 +1,4 @@
-/** Money figures for a task that needs them (addons/assistant/act/private-loosen.ts): ordinary pages pass, bank and payment pages stay hidden. Pure. */
+/** Money figures for a task that needs them (act/private-loosen.ts): ordinary pages pass, bank and payment pages stay hidden. Pure. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { goalNeedsMoney } from '../act/private-loosen.js';

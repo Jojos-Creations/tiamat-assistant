@@ -1,7 +1,7 @@
 /**
- * The consent guard of one acting run (addons/assistant/act/consent.ts), asked before an action reaches the page. It judges what the
+ * The consent guard of one acting run (act/consent.ts), asked before an action reaches the page. It judges what the
  * action presses, not only the ref's name: a control whose name answers yes, a select's chosen value, an Enter, submit
- * or select in a banner (by the form's default button or the chosen value), and any click in a consent layer (addons/assistant/main/electron/consent-target.ts).
+ * or select in a banner (by the form's default button or the chosen value), and any click in a consent layer (main/electron/consent-target.ts).
  * An accept the setting allows records the site for clearing at run end.
  */
 import type { WebContents } from 'electron';

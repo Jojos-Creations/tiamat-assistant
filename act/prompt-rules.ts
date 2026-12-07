@@ -1,5 +1,5 @@
 /**
- * Rules the system prompt (addons/assistant/act/prompt.ts) carries for goals that span pages, for filling forms and for where a fact
+ * Rules the system prompt (act/prompt.ts) carries for goals that span pages, for filling forms and for where a fact
  * may come from, and the lengths its history cuts values to. Kept apart because prompt.ts is at its size baseline.
  */
 

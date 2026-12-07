@@ -1,4 +1,4 @@
-/** Whether a page is a calculator, not an account, for addons/assistant/act/private-loosen.ts. Pure. */
+/** Whether a page is a calculator, not an account, for act/private-loosen.ts. Pure. */
 import { signedInCue } from './signed-in.js';
 import type { ActionDigest } from './types.js';
 

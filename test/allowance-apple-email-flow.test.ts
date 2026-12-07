@@ -1,5 +1,5 @@
 /**
- * addons/assistant/main/electron/allowance-signin.ts for Apple and email, end to end: a fake system browser follows the real redirects
+ * main/electron/allowance-signin.ts for Apple and email, end to end: a fake system browser follows the real redirects
  * (Apple's to the worker's callback, the worker's back to the app's loopback server), with Apple and Resend mocked.
  */
 

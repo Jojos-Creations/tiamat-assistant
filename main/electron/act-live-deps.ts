@@ -19,7 +19,7 @@ export function setPlaybackStore(next: ManagedPlaybackStore | null): void {
   recordings = next;
 }
 
-/** The person's consent setting (addons/assistant/main/electron/consent-setting.ts), applied at startup and on every change. */
+/** The person's consent setting (main/electron/consent-setting.ts), applied at startup and on every change. */
 let acceptCookiesWhenNeeded = false;
 export function setAcceptCookiesWhenNeeded(on: boolean): void {
   acceptCookiesWhenNeeded = on;

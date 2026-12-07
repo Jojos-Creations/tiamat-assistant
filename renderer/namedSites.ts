@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { goalSites, siteOf } from '../act/site-boundary.js';
 import { guests, listeners } from 'tiamat-renderer-host';
 
-/** The run's own granularity (addons/assistant/act/address-provenance.ts); a test holds the two together, since that module cannot be imported here. */
+/** The run's own granularity (act/address-provenance.ts); a test holds the two together, since that module cannot be imported here. */
 export const RUN_GRANULARITY = 'registrable' as const;
 
 /** The start site first, then each site `goal` names, none twice. The run computes the same list, so what the person removes is what the run drops. */

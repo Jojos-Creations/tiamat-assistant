@@ -1,6 +1,6 @@
 /**
- * The app's allowance path: addons/assistant/act/claude.ts picks the person's own key over the allowance, and
- * addons/assistant/main/electron/allowance-client.ts talks to the real server code in-process (Node's crypto signing, the server's WebCrypto
+ * The app's allowance path: act/claude.ts picks the person's own key over the allowance, and
+ * main/electron/allowance-client.ts talks to the real server code in-process (Node's crypto signing, the server's WebCrypto
  * verifying), with Anthropic mocked.
  */
 

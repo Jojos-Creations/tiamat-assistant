@@ -45,7 +45,7 @@ export const isMoneyStep = (kind: StepKind): boolean => kind === 'pay' || kind =
 /** What the person answers. `logins`, `read` and `back` are accepted only from a card that offered them. */
 export type PauseAnswer = 'continue' | 'mine' | 'stop' | 'logins' | 'read' | 'back';
 
-/** What a submit or Enter at a control would press, read from the live page (addons/assistant/main/electron/actuate-press.ts). */
+/** What a submit or Enter at a control would press, read from the live page (main/electron/actuate-press.ts). */
 export interface PressContext {
   /** The name of the default submit button of the form the control is in; '' when there is no form or no such button. */
   button: string;

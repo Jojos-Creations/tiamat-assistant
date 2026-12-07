@@ -1,4 +1,4 @@
-/** The stored-consent read behind the guard's post-click check (addons/assistant/main/electron/consent-target.ts). Reads only. */
+/** The stored-consent read behind the guard's post-click check (main/electron/consent-target.ts). Reads only. */
 import type { WebContents } from 'electron';
 import type { ConsentTrace } from '../../act/consent-traces.js';
 import { evalMainIsolated } from './frame-eval-isolated.js';

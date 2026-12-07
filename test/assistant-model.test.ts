@@ -1,5 +1,5 @@
 /**
- * The Assistant's model choice: the setting persists and reaches the request addons/assistant/act/claude.ts sends, and the
+ * The Assistant's model choice: the setting persists and reaches the request act/claude.ts sends, and the
  * Haiku default is what a run uses when nothing was chosen. Electron-free, so it runs under plain tsx.
  */
 

@@ -37,7 +37,7 @@ import { Serial } from './serial.js';
 import { acceptReferral, countReferralRun, type ReferralState, rewardReferrer, rewardsThisYear } from './referrals.js';
 
 /**
- * Calls one run may make, by the step mode the person picked (addons/assistant/act/run-modes.ts: Fast 10 turns, Accurate 25), plus
+ * Calls one run may make, by the step mode the person picked (act/run-modes.ts: Fast 10 turns, Accurate 25), plus
  * room for retried calls, the one stronger retry and the screenshot last chance. A run that names no mode gets Accurate's.
  */
 export const MAX_CALLS_BY_MODE = { fast: 16, accurate: 31 } as const;

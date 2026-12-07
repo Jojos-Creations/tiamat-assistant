@@ -1,5 +1,5 @@
 /**
- * addons/assistant/main/electron/phone-actuation-size.ts's pure resolveActuationSize -- see that
+ * main/electron/phone-actuation-size.ts's pure resolveActuationSize -- see that
  * file's own header for why it has zero Electron dependencies.
  */
 import { test } from 'node:test';

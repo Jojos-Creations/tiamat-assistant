@@ -1,4 +1,4 @@
-/** addons/assistant/act/focus-label.ts: what the phone panel is pointed at after an action. */
+/** act/focus-label.ts: what the phone panel is pointed at after an action. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { focusLabelFor } from '../act/focus-label.js';

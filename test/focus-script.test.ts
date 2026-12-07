@@ -1,4 +1,4 @@
-/** addons/assistant/main/electron/focus-script.ts, run against jsdom: which element the phone panel scrolls to and outlines. */
+/** main/electron/focus-script.ts, run against jsdom: which element the phone panel scrolls to and outlines. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';

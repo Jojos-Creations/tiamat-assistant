@@ -1,5 +1,5 @@
 /**
- * addons/assistant/main/electron/allowance-signin.ts end to end: a fake system browser follows Google's redirect to the real loopback
+ * main/electron/allowance-signin.ts end to end: a fake system browser follows Google's redirect to the real loopback
  * server, and the code reaches the real allowance server code in-process, with Google's token endpoint mocked.
  */
 

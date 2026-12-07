@@ -1,9 +1,9 @@
-/** Signs of a person's own account, for addons/assistant/act/private-loosen.ts. Pure. */
+/** Signs of a person's own account, for act/private-loosen.ts. Pure. */
 
 /**
  * Signs of a person's own account: any one keeps a bank page's amounts hidden whatever the goal says. A masked
  * number, a loan, card or account number, transactions, statements and the like are all a person's own, and on a
- * calculator page (addons/assistant/act/private-loosen.ts) they still stop the loosening.
+ * calculator page (act/private-loosen.ts) they still stop the loosening.
  */
 export const STRONG_ACCOUNT_SIGNS: readonly RegExp[] = [
   /\b(routing|account|loan|card|member|policy|reference) (number|no\b|#)/i,

@@ -1,5 +1,5 @@
 /**
- * Page-side rank of a control in a covering layer as its way out (addons/assistant/main/electron/cover-info.ts): 4 best, 3 next, 0 not offered.
+ * Page-side rank of a control in a covering layer as its way out (main/electron/cover-info.ts): 4 best, 3 next, 0 not offered.
  * `labels` is everything the control says (aria-label, title, visible text, value). Deny by default: offered only when
  * EVERY non-empty label is explicit close or decline wording (X, Close, Reject, No thanks, Dismiss and their Spanish,
  * German, French, Polish, Russian and Turkish equivalents) and none says yes, so a label in any other language, or one

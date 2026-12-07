@@ -1,6 +1,6 @@
 /**
- * The app's side of paid credits: addons/assistant/main/electron/allowance-client.ts reads the balance and ends runs against the real
- * server code in-process, addons/assistant/main/electron/allowance-credits.ts asks for a checkout, the buy IPC checks what the renderer
+ * The app's side of paid credits: main/electron/allowance-client.ts reads the balance and ends runs against the real
+ * server code in-process, main/electron/allowance-credits.ts asks for a checkout, the buy IPC checks what the renderer
  * sends, and Settings words the balance as money.
  */
 

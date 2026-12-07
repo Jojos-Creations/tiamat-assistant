@@ -1,5 +1,5 @@
 /**
- * addons/assistant/act/company-turn.ts and the other-company branch of proposeAction: the request each company's SDK provider
+ * act/company-turn.ts and the other-company branch of proposeAction: the request each company's SDK provider
  * sends, and its reply read back through the same parser as Claude's. Fetch is faked; no key leaves the test.
  */
 

@@ -1,4 +1,4 @@
-/** The run's private pages (addons/assistant/act/private-page.ts): the current page's rules and the pages shown. One run at a time, so one slot. */
+/** The run's private pages (act/private-page.ts): the current page's rules and the pages shown. One run at a time, so one slot. */
 
 import {
   hidePrivateDigest,

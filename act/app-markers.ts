@@ -14,7 +14,7 @@ export const EXCERPT_NOTES = {
   walkCut: ' [the rest of this page was too long to check]',
 } as const;
 
-/** Lines the turn's message is built from (addons/assistant/act/prompt.ts, page-text.ts, element-delta.ts). */
+/** Lines the turn's message is built from (act/prompt.ts, page-text.ts, element-delta.ts). */
 export const PROMPT_LINES = {
   goal: 'Goal:',
   history: 'Actions taken so far, most recent last:',

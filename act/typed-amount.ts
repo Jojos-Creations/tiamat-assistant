@@ -1,5 +1,5 @@
 /**
- * What a person typed into a field on a page whose amounts are shown for the task (addons/assistant/act/private-loosen.ts): the
+ * What a person typed into a field on a page whose amounts are shown for the task (act/private-loosen.ts): the
  * Assistant may read an amount they typed (a calculator's input), never an identifier. Everything else typed stays hidden.
  * Pure.
  *

@@ -1,5 +1,5 @@
 /**
- * addons/assistant/act/claude.ts's parsing and error handling, against a mocked fetch —
+ * act/claude.ts's parsing and error handling, against a mocked fetch —
  * no network call, no real API key. What a live key buys on top of this is
  * covered by plans/queue.yaml's MANUAL evidence_required bullet, not here.
  */

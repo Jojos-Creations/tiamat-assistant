@@ -1,5 +1,5 @@
 /**
- * The main process's own read of what a page shows, for the `look` action's redaction (addons/assistant/main/electron/look.ts).
+ * The main process's own read of what a page shows, for the `look` action's redaction (main/electron/look.ts).
  *
  * A page script cannot see into a CLOSED shadow root, so any scan made by script has a hole there that no
  * heuristic fully closes. The Chrome DevTools protocol is not subject to that: DOMSnapshot.captureSnapshot reports every

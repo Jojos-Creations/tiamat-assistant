@@ -9,7 +9,7 @@
  *  - a hard 401/403 block is not a form at all and is never waved through.
  *
  * This only decides whether the run starts on the sign-in page without a hand-off. The step that follows is judged by
- * the same pay / sign-up / send consent rules as any other (addons/assistant/act/pay-step.ts); nothing here weakens them. Pure.
+ * the same pay / sign-up / send consent rules as any other (act/pay-step.ts); nothing here weakens them. Pure.
  */
 import { hasCredentialPair, isSignupAddress } from './credential-words.js';
 import type { WallDetection } from './walls.js';

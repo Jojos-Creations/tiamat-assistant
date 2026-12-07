@@ -1,4 +1,4 @@
-/** Page-side helpers the digest script interpolates, kept apart because addons/assistant/main/electron/digest-script.ts is already long. */
+/** Page-side helpers the digest script interpolates, kept apart because main/electron/digest-script.ts is already long. */
 
 /** Page-side helper: the elements that hold some of the page's text and are drawn now, in document order. */
 export const TEXT_HOLDERS_FN = `function sbTextHolders() {

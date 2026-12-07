@@ -1,5 +1,5 @@
 /**
- * The pure parts of addons/assistant/main/electron/cdp-redact.ts (the main process's own read of a page for `look`), and its session handling against
+ * The pure parts of main/electron/cdp-redact.ts (the main process's own read of a page for `look`), and its session handling against
  * a fake debugger. The real thing, against closed shadow roots and a collapsed select in a hidden window, is in
  * test/act-gaps-3-electron.test.ts.
  */

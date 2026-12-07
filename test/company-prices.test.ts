@@ -1,4 +1,4 @@
-/** addons/assistant/act/company-prices.ts: every model another company's key runs on has a price, and its spend counts against a limit. */
+/** act/company-prices.ts: every model another company's key runs on has a price, and its spend counts against a limit. */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

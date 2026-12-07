@@ -2,15 +2,15 @@
  * The `look` action: the model asks to see one picture or chart the digest listed, and gets that element's
  * box as an image on its next turn.
  *
- * This is the on-demand sibling of the stuck-run screenshot (addons/assistant/main/electron/screenshot-redact.ts), for what the page
+ * This is the on-demand sibling of the stuck-run screenshot (main/electron/screenshot-redact.ts), for what the page
  * gives no words for: a chart without data, text drawn inside an image. It is off the default turn: nothing is
- * captured unless the model asks, and a run gets MAX_LOOKS_PER_RUN (addons/assistant/act/action-limits.ts) of them. The element is scrolled into view
+ * captured unless the model asks, and a run gets MAX_LOOKS_PER_RUN (act/action-limits.ts) of them. The element is scrolled into view
  * and only its box is captured, through the SAME redaction pipeline as the stuck-run screenshot (emails, long
  * digit strings, long text, form inputs and other pictures are blacked out, and the bytes about to be sent are
  * checked); if that check cannot be passed, nothing is sent. The scan reads the top page, every open shadow root and every
  * same-origin frame in it, since the digest gives pictures there refs too; anything over the box it cannot read (a frame from
  * another site, a closed shadow root) refuses the look. A page script cannot see into a closed shadow root or a select's chosen
- * option, so the MAIN process also reads the page through the debugger (addons/assistant/main/electron/cdp-redact.ts), around the capture, and
+ * option, so the MAIN process also reads the page through the debugger (main/electron/cdp-redact.ts), around the capture, and
  * redacts the union; if it cannot attach, or its read fails, or a frame from another site overlaps the box, nothing is sent. Only the exact element that was resolved is spared, matched by ref AND box.
  *
  * A human check is never a subject: a page showing one is refused outright (the loop's own wall detection hands it to

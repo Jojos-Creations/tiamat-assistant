@@ -1,5 +1,5 @@
 /**
- * Page-side reading of every word a control carries, for the pause before paying (addons/assistant/act/pay-step.ts). The digest keeps
+ * Page-side reading of every word a control carries, for the pause before paying (act/pay-step.ts). The digest keeps
  * one name per control; a control can be a pay step by any of its other labels, so the pause reads them all. Runs after
  * CONTROL_NAME_FNS in the same page script, so accessibleName and the label helpers are in scope.
  */

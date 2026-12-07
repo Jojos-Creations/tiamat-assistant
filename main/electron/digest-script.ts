@@ -1,6 +1,6 @@
 /**
  * The script the acting loop injects into a page to read its interactive surface (the "digest"), and the selector
- * for what counts as interactive. Kept apart from addons/assistant/main/electron/actuate.ts, which runs it, because it is a page-side
+ * for what counts as interactive. Kept apart from main/electron/actuate.ts, which runs it, because it is a page-side
  * program written as a string and has grown to be most of that file.
  */
 

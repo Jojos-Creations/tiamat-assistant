@@ -1,6 +1,6 @@
 /**
  * How an adventure ended, in words that say nothing about the person or the page: the app sends one of these when a
- * run ends (addons/assistant/main/electron/allowance-session.ts), and the allowance server only adds it to the day's totals
+ * run ends (main/electron/allowance-session.ts), and the allowance server only adds it to the day's totals
  * (server/allowance/src/stats.ts). The site's domain rides along only when the person turned that on in Settings.
  * The same module validates both ends, so the app can never send a field the server would not count.
  */

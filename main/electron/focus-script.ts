@@ -4,8 +4,8 @@
  * The match is the best VISIBLE element: exact text, exact aria-label/placeholder/alt/title, then text that contains
  * the label, then attributes that contain it; within a rank the smallest element wins, so a link beats the list that
  * holds it. Open shadow roots are searched; cross-origin frames are not. Returns whether anything was found. Given `ring`,
- * the outline goes on the control the match belongs to, since that is what a step presses (addons/assistant/main/electron/focus-control.ts), in
- * that colour until addons/assistant/main/electron/pause-ring.ts takes it off. Set important, so a page's :focus style cannot hide it.
+ * the outline goes on the control the match belongs to, since that is what a step presses (main/electron/focus-control.ts), in
+ * that colour until main/electron/pause-ring.ts takes it off. Set important, so a page's :focus style cannot hide it.
  */
 import { FOCUS_FNS } from './focus-control.js';
 

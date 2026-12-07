@@ -1,5 +1,5 @@
 /**
- * Page-side reading of whether a document is a checkout, for the backstop before paying (addons/assistant/act/pay-step.ts). Runs in the
+ * Page-side reading of whether a document is a checkout, for the backstop before paying (act/pay-step.ts). Runs in the
  * same page script as CONTROL_NAME_FNS and returns 'card', 'frame' or ''.
  */
 

@@ -1,6 +1,6 @@
 /**
- * Page-side chooser of the button a submit presses, shared by the guard that judges the press (addons/assistant/main/electron/actuate-press.ts)
- * and the code that makes it (addons/assistant/main/electron/actuate-submit.ts), so the button judged is the button clicked.
+ * Page-side chooser of the button a submit presses, shared by the guard that judges the press (main/electron/actuate-press.ts)
+ * and the code that makes it (main/electron/actuate-submit.ts), so the button judged is the button clicked.
  *
  * Injected into scripts that run in the page; defines `sbSubmitButton(el, form, enter)`: the ref'd control itself when it is a
  * submit button that can be pressed, otherwise the first submit button the form owns, in tree order, that a person could

@@ -13,7 +13,7 @@ import { isLocalAiServer, LOCAL_AI_SERVERS, type LocalAiServer } from './local-a
 /** Every company the key box knows. */
 export type AiCompany = 'anthropic' | 'openai' | 'gemini' | 'groq' | 'xai' | 'openrouter' | 'deepseek' | 'moonshot' | LocalAiServer;
 
-/** One company the key box offers: its name and how its key is checked. Its models and prices are in addons/assistant/act/company-prices.ts. */
+/** One company the key box offers: its name and how its key is checked. Its models and prices are in act/company-prices.ts. */
 export interface AiCompanyInfo {
   id: AiCompany;
   /** What the company row shows. */

@@ -1,4 +1,4 @@
-/** Page-side helper the digest script interpolates, kept apart because addons/assistant/main/electron/digest-page-fns.ts is at its size baseline. */
+/** Page-side helper the digest script interpolates, kept apart because main/electron/digest-page-fns.ts is at its size baseline. */
 /**
  * Page-side helper: finds the place of each repeated list item (the quotes of a quote page, the cards of a product grid,
  * the rows of a result list) at its first line of `lines`, the page's text a line at a time, as a [line, number] pair:

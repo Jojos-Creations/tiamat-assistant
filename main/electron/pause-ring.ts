@@ -1,4 +1,4 @@
-/** The ring the pause before paying keeps on the page's own control while the person decides (addons/assistant/main/electron/focus-script.ts draws it). */
+/** The ring the pause before paying keeps on the page's own control while the person decides (main/electron/focus-script.ts draws it). */
 import type { WebContents } from 'electron';
 import { evalMain } from './frame-eval.js';
 

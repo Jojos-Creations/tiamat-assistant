@@ -1,5 +1,5 @@
 /**
- * Enter, submit and select inside a consent layer (addons/assistant/act/consent-deny.ts): what is pressed is the form's default
+ * Enter, submit and select inside a consent layer (act/consent-deny.ts): what is pressed is the form's default
  * submit button, or the chosen dropdown value, not the control the action names, so those are judged here.
  */
 

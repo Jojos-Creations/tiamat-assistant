@@ -1,5 +1,5 @@
 /**
- * The app's guest flow against the real worker: addons/assistant/main/electron/allowance-signin.ts asks for a guest profile, the allowance
+ * The app's guest flow against the real worker: main/electron/allowance-signin.ts asks for a guest profile, the allowance
  * client runs it out and gets the sign-in sentence, and an email sign-in that carries the guest session keeps it.
  */
 

@@ -8,7 +8,7 @@ export interface ConsentSettingStore {
 /**
  * "Accept cookies when a site won't work otherwise, and clear its cookies afterward": off unless the person turned
  * it on. Persisted beside the other settings and applied to the acting loop at startup and on every change, the
- * same shape as act-model-setting.ts. See addons/assistant/act/consent.ts for what it allows.
+ * same shape as act-model-setting.ts. See act/consent.ts for what it allows.
  */
 export function createConsentSetting(store: ConsentSettingStore) {
   const stored = (): boolean => store.load() === true;

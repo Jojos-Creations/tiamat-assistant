@@ -5,7 +5,7 @@ import type { StepAsk, StepTarget } from './pay-step.js';
 /** Names of a place a thing is dropped to be thrown away. */
 const BIN = /\b(trash|trash\s*can|bin|dustbin|recycle|recycling|rubbish|garbage|discard|shred)\b/i;
 
-/** `value` of the click a drag is judged as (addons/assistant/act/press-judged.ts). */
+/** `value` of the click a drag is judged as (act/press-judged.ts). */
 export const DROP = 'drop';
 
 export function dropStep(action: { type: string; ref?: string; value?: string }, page: { url: string; elements: readonly (StepTarget & { ref: string })[] }): StepAsk | null {

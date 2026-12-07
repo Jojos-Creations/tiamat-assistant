@@ -1,4 +1,4 @@
-/** Page-side helpers that read the words a control is named by, which addons/assistant/main/electron/control-name.ts puts first or last in its order. */
+/** Page-side helpers that read the words a control is named by, which main/electron/control-name.ts puts first or last in its order. */
 
 export const LABEL_FNS = `
   // The one test for "shown", shared by the visible-text walk and the picture fallback. Computed display does not

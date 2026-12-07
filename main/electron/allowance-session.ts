@@ -171,7 +171,7 @@ export async function signInWithEmailCode(email: string, code: string): Promise<
   keep(o.serverUrl, await finishEmailSignIn(o, email, code));
 }
 
-/** Wires a saved session, if any, into addons/assistant/act/claude.ts as the transport for turns without a key of the person's own. */
+/** Wires a saved session, if any, into act/claude.ts as the transport for turns without a key of the person's own. */
 export function loadAllowanceSession(): void {
   const raw = readEncrypted(sessionPath());
   const key = raw ? deviceKey() : null;

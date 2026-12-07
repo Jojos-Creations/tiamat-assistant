@@ -1,5 +1,5 @@
 /**
- * What a page and its form say about money, for the pause before paying (addons/assistant/act/pay-step.ts): which step an address
+ * What a page and its form say about money, for the pause before paying (act/pay-step.ts): which step an address
  * takes by being opened, whether a page takes payment or a form sends money, and whether a "Submit order" is an
  * ordinary form's. Pure, so it is tested without a browser.
  */

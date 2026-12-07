@@ -1,7 +1,7 @@
 /**
  * The acting loop's browser surface: every exported function acts on a `WebContents`, which is either a hidden
  * actuation window this module opens (`electron . --act`, or a run with no shared target) or the visible, user-owned
- * `<webview>` (addons/assistant/main/electron/act-service.ts's RunDeps.openTarget decides). Nothing below cares which one it was handed.
+ * `<webview>` (main/electron/act-service.ts's RunDeps.openTarget decides). Nothing below cares which one it was handed.
  *
  * `click` uses `sendInputEvent`, a real OS-trusted input, because some sites' own JS ignores a synthetic `.click()`.
  * `fill` focuses the field then uses `insertText`, for the same reason. `select`/`submit`/`scroll` stay small injected
@@ -206,7 +206,7 @@ async function executeBasic(target: WebContents, action: AgentAction): Promise<s
     case 'dialog':
       throw new Error(`executeBasic called with ${action.type} (executeWidgetOrBasic handles it)`);
     case 'look':
-      throw new Error('executeAction called with look (act-service.ts takes the picture itself, through addons/assistant/main/electron/look.ts)');
+      throw new Error('executeAction called with look (act-service.ts takes the picture itself, through main/electron/look.ts)');
     case 'pin':
       throw new Error('executeAction called with pin (act-service.ts records the pin itself; it never touches the page)');
     case 'spread':

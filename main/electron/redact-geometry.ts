@@ -27,7 +27,7 @@ export interface LabelRef {
  * Right 30% of the viewport width, top 15% of its height. Sign-in/login
  * controls sit here on every one of the three real pages probed while
  * building this feature (a fixture forum, Wikipedia, Hacker News) — see
- * addons/assistant/test/screenshot-redact.test.ts's containment check against those exact
+ * test/screenshot-redact.test.ts's containment check against those exact
  * recorded rects. A generous margin (real probes land at 80-88% width,
  * 1-3% height) is intentional: this heuristic only has to be right often
  * enough to be worth trying once, since it fires only as a last-chance
@@ -93,7 +93,7 @@ export function selectRefLabels(
 }
 
 /**
- * Page-side helper shared by the scan below and addons/assistant/main/electron/look.ts: the transform that takes a point in `win`'s own
+ * Page-side helper shared by the scan below and main/electron/look.ts: the transform that takes a point in `win`'s own
  * viewport to the top page's viewport. Identity for the top window; for a same-origin frame, the frame element's
  * content box (past its border and padding) plus any scale on it, composed up the chain of frames.
  */

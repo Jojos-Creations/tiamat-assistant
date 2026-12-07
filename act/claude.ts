@@ -110,7 +110,7 @@ export function usingOwnKey(): boolean {
 let actModel: string | null = null;
 let paidAllowance = false;
 
-/** Whether the allowance account has bought tokens; addons/assistant/main/electron/allowance-session.ts sets it from the server's answers. */
+/** Whether the allowance account has bought tokens; main/electron/allowance-session.ts sets it from the server's answers. */
 export function setPaidAllowance(paid: boolean): void {
   paidAllowance = paid;
 }
@@ -217,7 +217,7 @@ export interface ProposeActionOptions {
   canLook?: boolean;
   /**
    * The picture the model asked to look at on its previous turn, cropped to that element with personal text
-   * blacked out (addons/assistant/main/electron/look.ts). Attached to this turn's message as an image block.
+   * blacked out (main/electron/look.ts). Attached to this turn's message as an image block.
    */
   look?: { ref: string; name: string; base64: string };
   /** What the previous action returned besides moving the page (the text a `read` asked for). Shown for this turn only. */

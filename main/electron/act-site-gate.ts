@@ -1,7 +1,7 @@
 /**
  * The site gate of one acting run. Before an action reaches the page it works out where the action would send the page
  * (an address, a link, a form's action) or what it would write (a box inside another site's frame, text that is posted)
- * and asks the site rules (addons/assistant/act/site-boundary.ts). A move the rules do not allow asks the person, with the pay
+ * and asks the site rules (act/site-boundary.ts). A move the rules do not allow asks the person, with the pay
  * pause's wait; a yes allows one address, once. The driver's hooks stop a move the page makes by itself before its
  * request goes, and after the page has moved the gate checks where it landed.
  */

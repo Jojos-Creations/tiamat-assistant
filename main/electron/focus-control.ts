@@ -1,4 +1,4 @@
-/** Page-side helpers for addons/assistant/main/electron/focus-script.ts: the elements to search, and the control a match belongs to. */
+/** Page-side helpers for main/electron/focus-script.ts: the elements to search, and the control a match belongs to. */
 
 export const FOCUS_FNS = `
   var shown = function (el) {

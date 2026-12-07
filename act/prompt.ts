@@ -26,7 +26,7 @@ const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 export const ANTHROPIC_VERSION = '2023-06-01';
 export const MAX_TOKENS = 16_000;
 
-/** The runtime list of addons/assistant/act/types.ts's ActionType union, shared with the validator. */
+/** The runtime list of act/types.ts's ActionType union, shared with the validator. */
 const ACTION_TYPES: readonly string[] = ACTION_TYPE_LIST;
 
 /** The one tool every reply must call. `look` is in its list only on a turn where a look is still allowed. */
@@ -109,15 +109,15 @@ export interface TurnInput {
   look?: { ref: string; name: string; base64: string };
   canLook?: boolean;
   /**
-   * The elements of an earlier turn on this same page (addons/assistant/act/element-delta.ts). The message opens with that list,
+   * The elements of an earlier turn on this same page (act/element-delta.ts). The message opens with that list,
    * unchanged, so it is read from the prompt cache, and says what has changed since. Absent on a page's first turn.
    */
   base?: DigestElement[]; baseText?: PageText;
   /** What the previous action produced besides moving the page: the text a `read` returned, or a remark about what the page did. */
   note?: string;
-  /** The other pages open in the run's workspace (addons/assistant/act/open-pages.ts), the same on every turn of a run. */
+  /** The other pages open in the run's workspace (act/open-pages.ts), the same on every turn of a run. */
   openPages?: string;
-  /** The Assistant's last few runs before this one (addons/assistant/act/recent-runs.ts), the same on every turn of a run. */
+  /** The Assistant's last few runs before this one (act/recent-runs.ts), the same on every turn of a run. */
   recentRuns?: string;
   /** The fence tags. Without them the request is built as an old client's, unfenced and unstripped. */
   tags?: TurnTags;

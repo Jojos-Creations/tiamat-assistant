@@ -3,7 +3,7 @@ import { type ActEffort, isActEffort, isActModel } from '../../act/models.js';
 export interface ActModelStore {
   load: () => string | null;
   save: (model: string) => void;
-  /** Hands the model to the acting loop (addons/assistant/act/claude.ts setActModel). */
+  /** Hands the model to the acting loop (act/claude.ts setActModel). */
   apply: (model: string | null) => void;
 }
 

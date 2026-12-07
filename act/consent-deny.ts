@@ -2,19 +2,19 @@
  * The consent guard's second half: a press that is not accept-shaped by name still can be a yes (a fixed aria-label
  * like "dismiss cookie message", "Close" over a Japanese "agree" text, "Accept all, do not reject me"). Inside a consent
  * layer a press is allowed only when every label it carries is a recognised way out; anything else is unknown and is
- * handled as an accept (addons/assistant/act/consent.ts). Unknown fails safe, so a language or banner nobody listed is refused.
+ * handled as an accept (act/consent.ts). Unknown fails safe, so a language or banner nobody listed is refused.
  * Pure, so it is tested without a browser.
  */
 
 import { isSettingsName, mentionsConsent, type ConsentContext, type ConsentVerdict } from './consent.js';
 
-/** What the page reader says about the pressed control and the layers around it (addons/assistant/main/electron/consent-target.ts). */
+/** What the page reader says about the pressed control and the layers around it (main/electron/consent-target.ts). */
 export interface ConsentRead {
   /** Everything the control says: aria-label, title, visible text, value. Empty ones already dropped. */
   labels: string[];
   /** A toggle, switch, checkbox, tab, disclosure or link to another page: it changes a choice or navigates, it answers nothing. */
   structural: boolean;
-  /** The page-side close/decline rank (addons/assistant/main/electron/cover-rank.ts) is above zero for these labels. */
+  /** The page-side close/decline rank (main/electron/cover-rank.ts) is above zero for these labels. */
   wayOut: boolean;
   /** For Enter or submit: the labels of the form's default submit button (empty when it has none); absent when the form has no such button. */
   submit?: string[];

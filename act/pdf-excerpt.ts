@@ -1,6 +1,6 @@
 /**
  * What a PDF's text looks like in the digest's excerpt. The browser's PDF viewer draws pages on a canvas, so the
- * page's own text is empty; the text layer is read from the file (addons/assistant/main/electron/pdf-digest.ts) and laid out here, page by page.
+ * page's own text is empty; the text layer is read from the file (main/electron/pdf-digest.ts) and laid out here, page by page.
  */
 
 import { EXCERPT_GOAL_CHARS, EXCERPT_VIEW_CHARS, goalKeywords } from './digest.js';

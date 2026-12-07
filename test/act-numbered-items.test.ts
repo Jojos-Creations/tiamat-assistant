@@ -1,4 +1,4 @@
-/** addons/assistant/main/electron/digest-item-numbers.ts's sbNumberItems, run against jsdom: repeated list items come back with their place, which the host writes as [#n]. */
+/** main/electron/digest-item-numbers.ts's sbNumberItems, run against jsdom: repeated list items come back with their place, which the host writes as [#n]. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';

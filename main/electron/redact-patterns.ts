@@ -4,7 +4,7 @@
 // PII text pattern constants. These exact strings are interpolated directly
 // into buildScanScript's in-page regex literals below (`/${EMAIL_PATTERN}/g`
 // etc.) — there is exactly one definition of "what counts as PII", not a
-// hand-copied duplicate that could drift, and addons/assistant/test/screenshot-redact.test.ts
+// hand-copied duplicate that could drift, and test/screenshot-redact.test.ts
 // exercises these same exported constants directly (building the identical
 // `new RegExp(...)` a browser would), not a parallel reimplementation.
 // ---------------------------------------------------------------------------

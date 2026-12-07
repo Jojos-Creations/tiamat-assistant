@@ -1,4 +1,4 @@
-/** The public success rate: server/allowance's GET /v1/stats/success and the app's reading of it in addons/assistant/main/electron/allowance-success.ts. */
+/** The public success rate: server/allowance's GET /v1/stats/success and the app's reading of it in main/electron/allowance-success.ts. */
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

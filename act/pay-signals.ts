@@ -1,5 +1,5 @@
 /**
- * The two signals the pause reads beside a control's own name (addons/assistant/act/pay-step.ts): the step a control's other labels
+ * The two signals the pause reads beside a control's own name (act/pay-step.ts): the step a control's other labels
  * name, and whether an address is a checkout. Pure, so they are tested without a browser.
  */
 

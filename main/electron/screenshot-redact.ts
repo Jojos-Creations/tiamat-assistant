@@ -24,7 +24,7 @@
  *   - Every "pure" piece of this file's logic (crop-rect math, PII pattern
  *     matching, multi-point pixel verification, ref-label selection) is
  *     factored out from the Electron-only orchestration around it so it can
- *     be unit-tested directly under plain node — see addons/assistant/test/screenshot-redact.test.ts.
+ *     be unit-tested directly under plain node — see test/screenshot-redact.test.ts.
  *     The orchestration itself (buildScanScript/captureAnnotatedScreenshot)
  *     needs a real BrowserWindow and is proven by the prototype's live run,
  *     the same way actuate.ts's settle-wait is proven live rather than by a
@@ -32,7 +32,7 @@
  *   - 'electron' is loaded with a dynamic import inside the functions that
  *     actually need it (mirrors act-service.ts's own liveDeps() convention),
  *     never a static top-level import — so this module's pure functions stay
- *     importable, and testable, under plain node/tsx (addons/assistant/test/screenshot-redact.test.ts
+ *     importable, and testable, under plain node/tsx (test/screenshot-redact.test.ts
  *     never touches the real Electron runtime, same as test/act-service.test.ts).
  *     Type-only references to BrowserWindow/WebContents are erased at compile
  *     time and cost nothing at runtime either way.
@@ -82,7 +82,7 @@ interface ScanResponse {
   unscannable?: string[];
 }
 
-/** A second, independent read of the page supplied by the caller (addons/assistant/main/electron/cdp-redact.ts); null means it failed. */
+/** A second, independent read of the page supplied by the caller (main/electron/cdp-redact.ts); null means it failed. */
 export type ExtraScan = (crop: Rect, spare?: SpareElement) => Promise<{ rects: Rect[]; unscannable: string[] } | null>;
 
 /** Every page-space rect to black out: what the scanner matched, plus the boxes of inputs and images. */
@@ -182,7 +182,7 @@ export async function captureAnnotatedScreenshot(
  * labels the digest's refs inside it, verifies the exact bytes about to be sent, and returns null on any doubt.
  * `spare` names the one picture a look was asked for (its ref and exact box), whose own box is not blacked out. `extra` are a
  * private page's own patterns, blacked out too. Shared by the stuck
- * retry above and addons/assistant/main/electron/look.ts, so both go through one redaction path. Throws only if the page or capture
+ * retry above and main/electron/look.ts, so both go through one redaction path. Throws only if the page or capture
  * does; the callers turn that into their own failure.
  */
 export async function captureRedactedCrop(
@@ -205,7 +205,7 @@ export async function captureRedactedCrop(
     return null;
   }
 
-  // The main process's own read (addons/assistant/main/electron/cdp-redact.ts), when the caller supplies one: a union with the page scan, and
+  // The main process's own read (main/electron/cdp-redact.ts), when the caller supplies one: a union with the page scan, and
   // anything it cannot read, or fails to read at all, means nothing is sent.
   let extraRects: Rect[] = [];
   if (extraScan) {
@@ -270,7 +270,7 @@ export async function captureRedactedCrop(
  * reached right before a run would otherwise resolve 'stuck' (act-service.ts),
  * never on the happy path, so this should be rare in practice.
  *
- * `parent` is the app's own main window (addons/assistant/main/electron/act-service.ts's liveDeps
+ * `parent` is the app's own main window (main/electron/act-service.ts's liveDeps
  * binds this to electron/main.ts's `mainWindow`), NEVER the acted-upon page
  * -- front-page-live-browsing-view (plans/queue.yaml): once the acting loop
  * can target the user's own shared, visible `<webview>` instead of a private

@@ -1,7 +1,7 @@
 /**
- * Page-side reading of where a press sends (addons/assistant/act/plain-destination.ts): an element's own address attribute resolved
+ * Page-side reading of where a press sends (act/plain-destination.ts): an element's own address attribute resolved
  * against the document's base, so a button's formaction is read as well as its form's action. Runs in the same page
- * script as the rest of the press read (addons/assistant/main/electron/actuate-press.ts).
+ * script as the rest of the press read (main/electron/actuate-press.ts).
  */
 /** The unparseable marker: an attribute that is there but broken must not read as "no formaction", which would fall back to the form's. */
 export const UNPARSEABLE_ADDRESS = 'unparseable:';

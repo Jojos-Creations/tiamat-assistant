@@ -1,5 +1,5 @@
 /**
- * Unit coverage for the parts of addons/assistant/main/electron/screenshot-redact.ts that don't
+ * Unit coverage for the parts of main/electron/screenshot-redact.ts that don't
  * need a real BrowserWindow — see that file's header for why the
  * Electron-only orchestration (captureAnnotatedScreenshot itself) is instead
  * proven live by the prototype run recorded in

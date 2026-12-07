@@ -1,5 +1,5 @@
 /**
- * The page reads behind the consent guard's second check (addons/assistant/main/electron/consent-target.ts): the pressed control with every
+ * The page reads behind the consent guard's second check (main/electron/consent-target.ts): the pressed control with every
  * label it has and the layers around it, and the stored consent values a click may have written. Reads only. Kept
  * apart from consent-target.ts because these touch Electron at runtime and the judge must load without it.
  */

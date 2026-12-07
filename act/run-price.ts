@@ -1,6 +1,6 @@
 /**
  * What an Assistant run costs the person on each model, as the model picker and its confirmation word it. Estimates
- * only: what a run really spends is in addons/assistant/act/cost.ts, and the server's ledger is what charges it.
+ * only: what a run really spends is in act/cost.ts, and the server's ledger is what charges it.
  */
 
 import { ACT_MODEL_CHOICES } from './models.js';

@@ -1,7 +1,7 @@
 /**
  * The one rule for a fill that presses Enter: a value ending in a newline is typed and then Enter is pressed, which
- * submits a search box or a one-field form (addons/assistant/main/electron/actuate.ts), and which in a form also presses the form's default
- * submit button. The consent guard (addons/assistant/main/electron/act-service.ts) judges such a fill as the press it is, so both read the
+ * submits a search box or a one-field form (main/electron/actuate.ts), and which in a form also presses the form's default
+ * submit button. The consent guard (main/electron/act-service.ts) judges such a fill as the press it is, so both read the
  * rule from here and cannot drift apart.
  */
 

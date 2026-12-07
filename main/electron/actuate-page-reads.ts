@@ -14,7 +14,7 @@ export async function readSection(target: WebContents, heading: string): Promise
 }
 
 /**
- * The layers around a control, nearest first, for the consent guard (addons/assistant/act/consent.ts): each dialog, modal, fixed
+ * The layers around a control, nearest first, for the consent guard (act/consent.ts): each dialog, modal, fixed
  * or sticky layer, or container whose id, class or label names cookies or consent, with its visible text and the
  * names of the controls in it. A frame's whole document is the last layer: a consent manager drawn in its own frame
  * is the banner. Only reads the page.

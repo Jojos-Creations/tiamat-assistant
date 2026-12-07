@@ -156,7 +156,7 @@ instead. Once a guest profile has signed in, `POST /v1/profile` no longer opens 
 Free and guest runs always use Haiku 5.5 at low effort, whatever `POST /v1/runs` asks for. They have no stronger retry
 (`FREE_FALLBACK_MODEL = "none"`; set it to `claude-sonnet-5-5` to give back one Sonnet retry after a stuck turn, paid
 from the free pool). An account with bought tokens left (`paidNano` on its ledger) gets the `model` and `effort`
-the run names (from the app's own lists in `addons/assistant/act/models.ts`; anything else is a 400). Its turns are billed to those
+the run names (from the app's own lists in `act/models.ts`; anything else is a 400). Its turns are billed to those
 tokens instead of a free adventure, are refused with `paid_tokens_used` when the tokens left cannot cover a turn's worst
 case, and do not draw on the free daily pool or the per-account daily cap. `GET /v1/account` and `POST /v1/runs` say
 `paid`, which is what shows the choice in the app's Settings.
@@ -317,7 +317,7 @@ Some settings, promo codes and the alpha's model choice change at run time, thro
 or shorter, nobody can use the routes), and keep a copy on your own computer:
 
 ```bash
-cd ~/git/tiamat-browser/server/allowance && openssl rand -hex 24 | tee ~/.tiamat-admin-token | npx wrangler secret put ADMIN_TOKEN
+cd ~/git/tiamat-assistant/server/allowance && openssl rand -hex 24 | tee ~/.tiamat-admin-token | npx wrangler secret put ADMIN_TOKEN
 ```
 
 ### Settings

@@ -1,7 +1,7 @@
 /**
  * The models the Assistant may run on with another company's key, each with its price, best choice first. A model
  * with no row here is never picked and never run, so a run's spend limit always has a real price behind it. The
- * allowance server reads addons/assistant/act/cost.ts's PRICES only, so nothing here can become a funded model.
+ * allowance server reads act/cost.ts's PRICES only, so nothing here can become a funded model.
  *
  * Prices are USD per 1M tokens, read on 2026-11-26 from each company's own page:
  * developers.openai.com/api/docs/models, ai.google.dev/gemini-api/docs/pricing, console.groq.com/docs/models,
@@ -30,7 +30,7 @@ export interface CompanyModel {
 
 const m = (id: string, input: number, cachedInput: number, output: number, images: boolean): CompanyModel => ({ id, input, cachedInput, output, images });
 
-/** Per company, best choice first. Anthropic keys run on addons/assistant/act/claude.ts's own models and prices. */
+/** Per company, best choice first. Anthropic keys run on act/claude.ts's own models and prices. */
 export const COMPANY_MODELS: Readonly<Record<PricedCompany, readonly CompanyModel[]>> = {
   openai: [m('gpt-6-luna', 0.1, 0.01, 0.5, true), m('gpt-5-mini', 0.25, 0.025, 2, true), m('gpt-6.1-terra', 1, 0.05, 5, true)],
   gemini: [m('gemini-2.5-flash', 0.3, 0.03, 2.5, true), m('gemini-3.1-flash-lite', 0.25, 0.025, 1.5, true), m('gemini-3.5-flash', 1.5, 0.15, 9, true)],
@@ -74,7 +74,7 @@ export function companyCostNano(id: string, t: { inputTokens: number; outputToke
 
 /**
  * The most one run on `id` may spend: 100,000 output tokens' worth, the same rule that gives Claude's models their
- * limits in addons/assistant/act/cost.ts. Zero for a model with no price, so such a run stops before its first turn.
+ * limits in act/cost.ts. Zero for a model with no price, so such a run stops before its first turn.
  */
 export function companyRunLimitNano(id: string): number {
   const p = BY_ID.get(id);

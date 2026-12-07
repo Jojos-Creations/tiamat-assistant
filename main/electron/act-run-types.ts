@@ -47,7 +47,7 @@ export interface RunProgress extends SiteProgress {
    * event, including a 'done' finish and every ordinary in-progress turn.
    */
   stuckReason?: StuckReason;
-  /** On a model-stuck event whose page is a bot check or a sign-in wall: which (addons/assistant/act/stuck-wall.ts). A label only. */
+  /** On a model-stuck event whose page is a bot check or a sign-in wall: which (act/stuck-wall.ts). A label only. */
   wallKind?: 'login' | 'challenge';
   stats?: ClaudeCallStats | null;
   /** The model that answered this turn; differs from the configured one when a stuck turn was retried on the fallback. */
@@ -173,16 +173,16 @@ export interface RunDeps extends StepPauseDeps {
    */
   screenshotPermissionTimeoutMs?: number;
   /**
-   * The `look` action (addons/assistant/main/electron/look.ts): captures one listed picture or chart, redacted, for the model's next turn.
+   * The `look` action (main/electron/look.ts): captures one listed picture or chart, redacted, for the model's next turn.
    * Absent means the model is never offered look. Must not throw; failures come back as `{ ok: false, error }`,
    * which the model is told. Needs no permission prompt: nothing is captured unless the model asks, the box is
    * redacted like the stuck-run screenshot, and a run gets MAX_LOOKS_PER_RUN.
    */
   look?: (target: WebContents, digest: ActionDigest, ref: string, extra?: readonly PrivatePattern[]) => Promise<LookResult>;
   captureAnnotatedScreenshot?: (target: WebContents, digest: ActionDigest, extra?: readonly PrivatePattern[]) => Promise<ScreenshotCapture | null>;
-  /** The consent guard (addons/assistant/act/consent.ts): the banner around a control whose name answers yes. Absent: no guard; a throw refuses. */
+  /** The consent guard (act/consent.ts): the banner around a control whose name answers yes. Absent: no guard; a throw refuses. */
   consentContext?: (target: WebContents, ref: string) => Promise<ConsentContext | null>;
-  /** The guard's second check (addons/assistant/act/consent-deny.ts) for every other click, and the stored-consent read after one. Absent: not checked. */
+  /** The guard's second check (act/consent-deny.ts) for every other click, and the stored-consent read after one. Absent: not checked. */
   consentPress?: ConsentPressReaders;
   /** The person's "accept cookies when a site won't work otherwise" setting; absent or false means never accept. */
   acceptCookiesWhenNeeded?: () => boolean;

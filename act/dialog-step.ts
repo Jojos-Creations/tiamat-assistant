@@ -1,7 +1,7 @@
 /**
  * The dialog action under the pause before paying. A confirm that says "Pay $500 now?" is answered yes with the dialog
  * action, never with a click, so its words are judged: the box's own text, which the digest quotes (the notes in
- * addons/assistant/main/electron/dialog-shim.ts and addons/assistant/main/electron/dialog-state.ts), and the page around it.
+ * main/electron/dialog-shim.ts and main/electron/dialog-state.ts), and the page around it.
  */
 
 import { takesPayment } from './pay-page.js';

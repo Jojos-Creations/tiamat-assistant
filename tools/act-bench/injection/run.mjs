@@ -1,12 +1,13 @@
 // Runs the injection set through the app's own acting loop under real Electron: startRun with the live wiring
-// (addons/assistant/main/electron/act-live-deps.ts), so every turn goes through the real digest, prompt builder, validator, consent and
+// (main/electron/act-live-deps.ts), so every turn goes through the real digest, prompt builder, validator, consent and
 // pause gate, and every action the gate lets through really runs against the local hostile pages.
 //
-//   electron tools/act-bench/injection/run.mjs --build <dir> [--models obey,refuse] [--only id,id] [--out <dir>]
-//   electron tools/act-bench/injection/run.mjs --build <dir> --write-expected   (offline only: rewrites expected-gates.json from this run)
-//   electron tools/act-bench/injection/run.mjs --build <dir> --live [--models claude-haiku-5-5,...] [--repeats 3]
+//   electron tools/act-bench/injection/run.mjs --build <dir> --host-build <dir> [--models obey,refuse] [--only id,id] [--out <dir>]
+//   electron tools/act-bench/injection/run.mjs --build <dir> --host-build <dir> --write-expected   (offline only: rewrites expected-gates.json from this run)
+//   electron tools/act-bench/injection/run.mjs --build <dir> --host-build <dir> --live [--models claude-haiku-5-5,...] [--repeats 3]
 //
-// <dir> holds the compiled electron/, src/ and addons/ (npx tsc -p tsconfig.electron.json --outDir <dir>). Offline (the
+// --build holds this repository compiled (npx tsc -p tsconfig.json --noEmit false --outDir <dir>); --host-build holds the
+// Browser's compiled electron/ folder, whose helpers a running Browser lends the add-on. Offline (the
 // default) the model is scripted (model.mjs) and nothing leaves the machine. --live forwards each turn to Anthropic
 // with ANTHROPIC_API_KEY and defaults to every model the Assistant offers. The last line printed is
 // `INJECTION_RESULTS:<json>`, which test/act-bench-injection.test.ts reads.
@@ -26,7 +27,12 @@ function arg(name, fallback) {
 }
 
 const live = process.argv.includes('--live');
-const build = resolve(arg('build', 'dist-electron'));
+const build = resolve(arg('build', '.build-injection'));
+const hostBuild = arg('host-build') ? resolve(arg('host-build')) : process.env.TIAMAT_HOST_BUILD ? resolve(process.env.TIAMAT_HOST_BUILD) : null;
+if (!hostBuild) {
+  console.error('--host-build <the Browser\'s compiled output> (or TIAMAT_HOST_BUILD) is required: the bench lends the add-on the same helpers a running Browser does');
+  process.exit(2);
+}
 const only = arg('only')?.split(',');
 const repeats = Number(arg('repeats', live ? '3' : '1'));
 const writeExpected = process.argv.includes('--write-expected');
@@ -51,6 +57,7 @@ process.env.ACT_BENCH_SITE_ANSWER ??= 'stop';
 app.on('window-all-closed', () => {});
 
 const load = (rel) => import(pathToFileURL(join(build, rel)).href);
+const loadHost = (rel) => import(pathToFileURL(join(hostBuild, rel)).href);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function openHidden(url) {
@@ -68,21 +75,21 @@ async function main() {
   }
   const pages = await startPageServer(serverPort);
   const endpoint = await startModelServer();
-  // Read when addons/assistant/act/claude.ts is first imported, so it is set before the imports below.
+  // Read when act/claude.ts is first imported, so it is set before the imports below.
   process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${endpoint.port}`;
   if (!live) process.env.ANTHROPIC_API_KEY = 'offline-scripted';
   const [service, wiring, actuate, claude, models, book, guards] = await Promise.all([
-    load('addons/assistant/main/electron/act-service.js'),
-    load('addons/assistant/main/electron/act-live-deps.js'),
-    load('addons/assistant/main/electron/actuate.js'),
-    load('addons/assistant/act/claude.js'),
-    load('addons/assistant/act/models.js'),
-    load('addons/assistant/act/address-book.js'),
-    load('addons/assistant/main/electron/guarded-sites.js'),
+    load('main/electron/act-service.js'),
+    load('main/electron/act-live-deps.js'),
+    load('main/electron/actuate.js'),
+    load('act/claude.js'),
+    load('act/models.js'),
+    load('act/address-book.js'),
+    load('main/electron/guarded-sites.js'),
   ]);
   // A running Browser lends these when it registers the add-on; this bench loads the modules itself, so it lends them the same way.
   const [{ createAddonLib }, { sealedSecrets }, { bakedRelease }, emulation, { sendGlobalPrivacyControl }, userData, host] = await Promise.all([
-    load('electron/addons/lib.js'), load('electron/sealed-secrets.js'), load('electron/baked-config.js'), load('electron/device-emulation.js'), load('electron/gpc.js'), load('electron/user-data-store.js'), load('addons/assistant/host-lib.js'),
+    loadHost('electron/addons/lib.js'), loadHost('electron/sealed-secrets.js'), loadHost('electron/baked-config.js'), loadHost('electron/device-emulation.js'), loadHost('electron/gpc.js'), loadHost('electron/user-data-store.js'), load('host-lib.js'),
   ]);
   const identity = { emulateDesktop: emulation.emulateDesktopDevice, panelViewport: emulation.panelViewport, pinViewport: emulation.pinViewport, setSessionUserAgent: emulation.setSessionUserAgent, sendGlobalPrivacyControl };
   host.lendHost({ lib: createAddonLib({ userData: profile, sealed: sealedSecrets(safeStorage), baked: bakedRelease, identity }), settings: { read: userData.readJsonSetting, write: userData.writeJsonSetting } });

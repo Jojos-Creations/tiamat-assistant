@@ -36,7 +36,7 @@ export class RunSpend {
   get spentNano(): number { return this.spent; }
 }
 
-/** tools/act-bench sets ACT_RUN_LIMIT_USD to try another limit; the app uses addons/assistant/act/cost.ts's. */
+/** tools/act-bench sets ACT_RUN_LIMIT_USD to try another limit; the app uses act/cost.ts's. */
 function limitNano(model: string): number {
   const override = Number(process.env.ACT_RUN_LIMIT_USD);
   if (Number.isFinite(override) && override > 0) return Math.round(override * 1e9);

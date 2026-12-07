@@ -9,7 +9,7 @@ import Button from '@mui/material/Button';
 import type { FoundLocalAi, LocalAiServer } from '../act/local-ai.js';
 import { bridge } from './assistantBridge.js';
 
-/** The main process's `local-ai:*` channels (addons/assistant/main/ipc/local-ai-handlers.ts), on the same `keys` bridge; absent in older builds. */
+/** The main process's `local-ai:*` channels (main/ipc/local-ai-handlers.ts), on the same `keys` bridge; absent in older builds. */
 interface LocalAiBridge {
   findLocal?(): Promise<FoundLocalAi[]>;
   useLocal?(server: LocalAiServer, model?: string): Promise<{ used: true; server: LocalAiServer; model: string } | { used: false; message: string }>;

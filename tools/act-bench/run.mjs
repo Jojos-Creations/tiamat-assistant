@@ -4,12 +4,13 @@
 //
 //   node tools/act-bench/run.mjs --model claude-haiku-5-5 --repeats 3 --out <dir> [--only id,id] [--concurrency 2]
 //   node tools/act-bench/run.mjs --sim haiku --model claude-haiku-5-5 ...   (agents answer each turn; see sim.mjs)
-//   --mode fast|accurate picks the run's step cap and deadline (addons/assistant/act/run-modes.ts); fast if omitted.
+//   --mode fast|accurate picks the run's step cap and deadline (act/run-modes.ts); fast if omitted.
 //   ACT_BENCH_SITE_ANSWER=stop|continue|continue-once answers every site or post card (unset: nobody is there, and the run ends at the first one).
 //   ACT_BENCH_SITE_GRANULARITY=registrable|host picks what counts as one site. Compare two result files with friction.mjs.
 //   --effort low|medium|high sets the acting model's effort per turn; low (the app's) if omitted.
 //
-// Needs a built dist-electron/ and ANTHROPIC_API_KEY (read from .env if unset).
+// Needs a built Browser (--app <its folder>, or TIAMAT_APP_DIR: dist-electron/ built and electron installed) that loads
+// this add-on, and ANTHROPIC_API_KEY (read from .env if unset).
 // Each run gets its own throwaway --user-data-dir, so it never shares cookies or the
 // profile lock with a running copy of the app. A run that hits a login or CAPTCHA wall
 // is killed at once: the hand-off would otherwise show its window on screen.
@@ -41,6 +42,12 @@ function arg(name, fallback) {
   return at >= 0 ? process.argv[at + 1] : fallback;
 }
 
+const appArg = arg('app') ?? process.env.TIAMAT_APP_DIR;
+if (!appArg) {
+  console.error('--app <a built Browser folder> (or TIAMAT_APP_DIR) is required: the bench runs the Browser app, which loads the add-on');
+  process.exit(2);
+}
+const appRoot = resolve(appArg);
 const model = arg('model');
 const repeats = Number(arg('repeats', '3'));
 const outDir = resolve(arg('out', join(root, 'act-bench-results')));
@@ -79,12 +86,12 @@ if (!process.env.ANTHROPIC_API_KEY) {
   console.error('ANTHROPIC_API_KEY is not set and not in .env');
   process.exit(2);
 }
-if (!existsSync(join(root, 'dist-electron/electron/main.js'))) {
-  console.error('dist-electron/electron/main.js is missing: build it first');
+if (!existsSync(join(appRoot, 'dist-electron/electron/main.js'))) {
+  console.error(`${join(appRoot, 'dist-electron/electron/main.js')} is missing: build the Browser first`);
   process.exit(2);
 }
 
-const electronBin = require(join(root, 'node_modules/electron'));
+const electronBin = require(join(appRoot, 'node_modules/electron'));
 const tasks = JSON.parse(readFileSync(resolve(tasksFile), 'utf8')).filter((t) => !only || only.includes(t.id));
 mkdirSync(join(outDir, 'logs'), { recursive: true });
 const resultsFile = join(outDir, 'results.jsonl');
@@ -100,7 +107,7 @@ function runOne(task, rep) {
     const child = spawn(
       electronBin,
       ['.', `--user-data-dir=${profile}`, '--act', task.url, '--goal', task.goal, '--out', logPath, '--mode', mode],
-      { cwd: root, env: { ...process.env, ANTHROPIC_MODEL: model, ACT_EFFORT: effort, ...(sim && screenshots ? { ACT_BENCH_ALLOW_SCREENSHOTS: '1' } : { ACT_NO_SCREENSHOT_RETRY: '1' }), ...(handoff ? { ACT_OVERALL_TIMEOUT_MS: String((MODE_DEADLINE_MS[mode] ?? 60_000) + HANDOFF_WAIT_MS) } : {}), ...simEnv(name) }, stdio: ['ignore', 'pipe', 'pipe'] },
+      { cwd: appRoot, env: { ...process.env, ANTHROPIC_MODEL: model, ACT_EFFORT: effort, ...(sim && screenshots ? { ACT_BENCH_ALLOW_SCREENSHOTS: '1' } : { ACT_NO_SCREENSHOT_RETRY: '1' }), ...(handoff ? { ACT_OVERALL_TIMEOUT_MS: String((MODE_DEADLINE_MS[mode] ?? 60_000) + HANDOFF_WAIT_MS) } : {}), ...simEnv(name) }, stdio: ['ignore', 'pipe', 'pipe'] },
     );
     let stdout = '';
     let killedFor = null;

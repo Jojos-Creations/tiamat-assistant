@@ -1,7 +1,7 @@
 /**
  * The excerpt step of the digest: the page's visible text as parts (lines, item places, dates, text near the goal's
  * words, what an action brought onto the page), never the finished excerpt: the host writes every note and mark itself
- * (addons/assistant/act/excerpt-parts.ts). Page-side code in a string; the main frame runs it in an isolated world
+ * (act/excerpt-parts.ts). Page-side code in a string; the main frame runs it in an isolated world
  * (excerptScriptFor), a frame's copy inline in the digest script.
  */
 import { EXCERPT_GOAL_CHARS, EXCERPT_NEW_CHARS, EXCERPT_VIEW_CHARS, goalKeywords } from '../../act/digest.js';

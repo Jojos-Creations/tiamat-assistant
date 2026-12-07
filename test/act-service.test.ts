@@ -492,7 +492,7 @@ test('permission granted but capture comes back empty: falls through to stuck wi
 
 // ---------------------------------------------------------------------------
 // withTimeout: the generic race checkScreenshotPermission's own ceiling is
-// built from (addons/assistant/main/electron/act-service.ts). Investigation, 2026-09-12: the real
+// built from (main/electron/act-service.ts). Investigation, 2026-09-12: the real
 // dialog.showMessageBox await had NO bound at all, so an unanswered prompt
 // (or a window that never truly becomes key) hung the entire run, badge
 // included, forever. Tested directly here with a tiny `ms` so this proves

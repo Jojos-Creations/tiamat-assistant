@@ -1,4 +1,4 @@
-/** What a submit or Enter at a control would press, for the pause before paying (addons/assistant/act/pay-step.ts). Only reads the page. */
+/** What a submit or Enter at a control would press, for the pause before paying (act/pay-step.ts). Only reads the page. */
 
 import type { WebContents } from 'electron';
 import type { PressContext } from '../../act/pay-step.js';
@@ -24,7 +24,7 @@ export async function pressContextOf(target: WebContents, ref: string, kind: 'cl
       const t = (b.getAttribute('type') || (b.tagName === 'BUTTON' ? 'submit' : '')).toLowerCase();
       return (b.tagName === 'BUTTON' || b.tagName === 'INPUT') && (t === 'submit' || t === 'image') && !b.disabled;
     };
-    // A submit is judged by the button the same function picks to click it (addons/assistant/main/electron/default-submit.ts); an Enter, by the browser's own default (first submit in tree order, hidden or not).
+    // A submit is judged by the button the same function picks to click it (main/electron/default-submit.ts); an Enter, by the browser's own default (first submit in tree order, hidden or not).
     const button = sbSubmitButton(el, form, ${JSON.stringify(kind)} === 'enter');
     const name = button ? accessibleName(button) : '';
     let box = '';

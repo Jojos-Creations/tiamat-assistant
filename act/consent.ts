@@ -7,7 +7,7 @@
  * or, when the banner offers none, to stop and leave the choice to the person.
  *
  * One opt-in setting changes that ("Accept cookies when a site won't work otherwise, and clear its cookies
- * afterward", addons/assistant/main/electron/consent-setting.ts): with it on, an accept click goes through only when the banner has no
+ * afterward", main/electron/consent-setting.ts): with it on, an accept click goes through only when the banner has no
  * way to decline, and the site is recorded so the run can clear that site's cookies and storage when it ends.
  *
  * Everything here is judged from words alone -- the control's name, the text of the banner around it and the names
@@ -16,7 +16,7 @@
 
 import { pressesEnter } from './enter.js';
 
-/** What the page says around a control: the banner or dialog holding it, as addons/assistant/main/electron/actuate.ts reads it. */
+/** What the page says around a control: the banner or dialog holding it, as main/electron/actuate.ts reads it. */
 export interface ConsentContext {
   /** The visible text of the nearest dialog, fixed layer or consent-named container around the control. */
   text: string;

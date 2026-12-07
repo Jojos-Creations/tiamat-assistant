@@ -8,7 +8,7 @@ export const BLACKED_OUT_SELECTOR = 'input, textarea, img';
 
 /**
  * Injected into the page: finds PII text (EMAIL_PATTERN, DIGITS_PATTERN, LONGTEXT_MIN_WORDS, and a private page's `extra`
- * patterns from addons/assistant/act/private-page.ts), the box of every input/textarea/img, and every `[data-sb-ref]` element's live rect, all
+ * patterns from act/private-page.ts), the box of every input/textarea/img, and every `[data-sb-ref]` element's live rect, all
  * restricted to what the crop rect will actually contain, and all in TOP-page coordinates. It looks through the
  * top document, every open shadow root and every same-origin frame (nested as deep as MAX_DEPTH), because the
  * digest gives pictures in those refs too and the pixels of an email inside one are no different from any other.
@@ -64,7 +64,7 @@ export function buildScanScript(crop: Rect, spare?: SpareElement, extra: readonl
         },
       });
       // Text nodes by their nearest block-level ancestor: PII split by markup across nodes (<b>joe</b>@example.com) is
-      // caught by testing the joined text of each group (see below), as addons/assistant/main/electron/cdp-redact.ts does from the snapshot.
+      // caught by testing the joined text of each group (see below), as main/electron/cdp-redact.ts does from the snapshot.
       const groups = new Map();
       const win = base.ownerDocument.defaultView;
       function blockOf(n) {
