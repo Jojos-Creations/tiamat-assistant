@@ -4,6 +4,10 @@
   "type": "module",
   "description": "Pins the tool that deploys the allowance Worker; the Worker's own code and tests are built from the repository root.",
   "devDependencies": {
-    "wrangler": "4.156.1"
+    "wrangler": "4.172.1"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
   }
 }
