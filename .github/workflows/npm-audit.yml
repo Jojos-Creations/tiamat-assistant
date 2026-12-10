@@ -1,0 +1,37 @@
+name: npm audit
+
+# Any advisory at any severity, in runtime or dev dependencies, fails the check.
+# Fix by upgrading or with an "overrides" entry; never dismiss a finding as dev-only.
+on:
+  pull_request:
+    paths:
+      - "**/package.json"
+      - "**/package-lock.json"
+      - ".github/workflows/npm-audit.yml"
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: npm audit every lockfile
+        run: |
+          set -euo pipefail
+          mapfile -t locks < <(git ls-files '*package-lock.json')
+          if [ "${#locks[@]}" -eq 0 ]; then echo "no lockfile found: this audited nothing" >&2; exit 1; fi
+          for lock in "${locks[@]}"; do
+            dir=$(dirname "$lock")
+            echo "::group::$dir"
+            (cd "$dir" && npm audit --package-lock-only --audit-level=low)
+            echo "::endgroup::"
+          done
+          echo "audited ${#locks[@]} lockfiles"
