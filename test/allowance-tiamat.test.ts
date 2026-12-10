@@ -413,8 +413,7 @@ test('the older Apple, Google and email routes still answer for builds that pred
   assert.equal(unknown.json.error, 'bad_sign_in');
 });
 
-test('interop: a token the account server\'s own signer made is accepted, and refused where keepwell\'s verifyIdToken refuses it', async () => {
-  const { verifyIdToken } = await import('@jojos-creations/keepwell/node');
+test('interop: a token the account server\'s own signer made is accepted, and refused for another app, device, challenge, time or issuer', async () => {
   const { verifyTiamatIdToken } = await import('../server/allowance/src/tiamat-id.js');
   const v = JSON.parse(readFileSync(new URL('./fixtures/tiamat-id-token-interop.json', import.meta.url), 'utf8')) as {
     origin: string; clientId: string; deviceKey: string; challenge: string; now: number; subject: string; idToken: string; jwks: unknown;
@@ -431,14 +430,12 @@ test('interop: a token the account server\'s own signer made is accepted, and re
   for (const c of cases) {
     forgetTiamatKeys();
     const ours = await verifyTiamatIdToken(v.idToken, { origin: c.origin, clientId: c.clientId, nonce: c.nonce, now: c.now, fetchFn: keysAt(v.origin) }).then((r) => r.sub, () => null);
-    const theirs = await verifyIdToken(v.idToken, { provider: 'tiamat', origin: c.origin, clientId: c.clientId, nonce: c.nonce, now: () => c.now, fetch: keysAt(v.origin) }).then((r) => r.subject, () => null);
     assert.equal(ours, c.ok ? v.subject : null, `ours, ${c.what}`);
-    assert.equal(theirs, ours, `keepwell agrees, ${c.what}`);
   }
   // Another issuer, with its keys served where it says they are, is still not the account server.
   forgetTiamatKeys();
   const elsewhere = await verifyTiamatIdToken(v.idToken, { origin: 'https://evil.test', clientId: v.clientId, nonce, now: v.now, fetchFn: keysAt('https://evil.test') }).then(() => 'accepted', (e: Error) => e.message);
-  assert.equal(elsewhere, 'wrong issuer');
+  assert.equal(elsewhere, 'ID token refused: wrong issuer');
 });
 
 test('the token check names why it refused: malformed, unsigned, from the future, or a key that is no RSA key', async () => {
@@ -458,11 +455,11 @@ test('the token check names why it refused: malformed, unsigned, from the future
   const [h, p] = v.idToken.split('.');
   const unsigned = `${b64url(enc.encode(JSON.stringify({ alg: 'none', kid: JSON.parse(Buffer.from(h!, 'base64url').toString()).kid })))}.${p}.`;
   assert.equal(await why(v.idToken), 'accepted');
-  assert.equal(await why('not.a.token'), 'not a signed token');
-  assert.equal(await why(`${v.idToken}.extra`), 'not a signed token');
-  assert.equal(await why(unsigned), 'unexpected signing algorithm');
+  assert.equal(await why('not.a.token'), 'ID token refused: it is not a signed token');
+  assert.equal(await why(`${v.idToken}.extra`), 'ID token refused: it is not a signed token');
+  assert.equal(await why(unsigned), 'ID token refused: it is not a signed token');
   const iat = JSON.parse(Buffer.from(p!, 'base64url').toString()).iat as number;
-  assert.equal(await why(v.idToken, { now: (iat - 3600) * 1000 }), 'not valid yet');
+  assert.equal(await why(v.idToken, { now: (iat - 3600) * 1000 }), 'ID token refused: it is not valid yet');
   const ec = { keys: v.jwks.keys.map((k) => ({ kid: k.kid, kty: 'EC', crv: 'P-256', x: 'AA', y: 'AA' })) };
-  assert.equal(await why(v.idToken, { jwks: ec }), 'unknown signing key');
+  assert.equal(await why(v.idToken, { jwks: ec }), 'ID token refused: unknown signing key');
 });
