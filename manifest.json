@@ -2,7 +2,7 @@
   "id": "assistant",
   "version": "0.1.0",
   "minBrowserVersion": "0.2.0",
-  "hosts": ["allowance.trytiamat.com"],
+  "hosts": ["allowance.trytiamat.com", "accounts.google.com", "api.anthropic.com", "api.openai.com", "generativelanguage.googleapis.com", "api.groq.com", "api.x.ai", "openrouter.ai", "api.deepseek.com", "api.moonshot.ai", "127.0.0.1:11434", "127.0.0.1:1234"],
   "legal": {
     "privacy": { "url": "https://trytiamat.com/assistant/privacy", "date": "2026-11-26" },
     "terms": { "url": "https://trytiamat.com/assistant/terms", "date": "2026-11-26" }
