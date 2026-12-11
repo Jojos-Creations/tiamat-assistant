@@ -11,7 +11,7 @@ with its fixtures and probe scripts in `test/retired/` (see its README for what 
 one probe that differs). Group A, the
 378 page-reading tests that open real Electron windows, runs in CI on a push to `main` and never on a pull request
 (`.github/workflows/retired.yml`, `tools/run-retired.mjs`; the stage it builds and the Browser pin are in
-`test/retired/README.md`). It is a check after the merge, so a change here that only a group A test would catch reaches
+`test/retired/README.md`). It is a check after the merge (the injection-boundary file, `act-bench-injection`, is in this group, so nothing gates it before a merge), so a change here that only a group A test would catch reaches
 `main` first and turns that push red. To check one before merging, run `tools/headless.sh node tools/run-retired.mjs
 --browser <Browser checkout at the pin>` locally. Groups B, C, D and the 47 of F are not run in any repository: a change
 that only one of them would catch has to be checked by restoring that test into a Browser checkout before it ships.
