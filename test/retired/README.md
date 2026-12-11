@@ -1,8 +1,9 @@
 # Retired tests
 
 These are the Assistant's tests that need the Browser (groups A to D and F of `docs/test-coverage.md`). Group A, the 378
-page-reading tests that open real Electron windows, runs in CI on a push to `main` (see "Running group A"); the rest are
-kept so that running them stays a small step, and run nowhere. `npm test` runs none of them: its runner reads only
+page-reading tests that open real Electron windows, runs in CI on a push to `main` and on a pull request that changes
+`act/`, `main/electron/` or `tools/act-bench/` (see "Running group A"); group B is run by hand before each signed release
+(`docs/test-coverage.md` says how); the rest are kept so that running them stays a small step, and run nowhere. `npm test` runs none of them: its runner reads only
 `test/*.test.ts`, and this folder is left out of the typecheck and out of the repository guards in
 `test/self-contained.test.ts`, because its files import the Browser's modules and name its paths on purpose.
 
@@ -20,8 +21,9 @@ done
 
 ## Running group A
 
-`.github/workflows/retired.yml` runs on a push to `main` only, never on a pull request, and calls
-`tools/headless.sh node tools/run-retired.mjs --browser <checkout>`. Run that yourself to check a change before merging;
+`.github/workflows/retired.yml` runs on a push to `main`, and on a pull request from this repository that changes
+`act/`, `main/electron/` or `tools/act-bench/`, and calls `tools/headless.sh node tools/run-retired.mjs --browser
+<checkout>`. Run that yourself to check any other change before merging;
 it needs `npm ci` here (with the Electron binary), a Browser checkout at the commit in `tools/browser-pin.txt` with
 `npm ci --ignore-scripts` run in it, and `xvfb-run` for a display.
 

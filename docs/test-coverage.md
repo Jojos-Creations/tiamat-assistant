@@ -8,20 +8,32 @@ Browser itself, which keeps or restores them (group E and the other 34 of group 
 
 A retired test exists in the Browser's git history at tiamat-browser commit `210764e7`, and as a byte-identical copy
 with its fixtures and probe scripts in `test/retired/` (see its README for what each group needs to run). Group A, the
-378 page-reading tests that open real Electron windows, runs in CI on a push to `main` and never on a pull request
-(`.github/workflows/retired.yml`, `tools/run-retired.mjs`; the stage it builds and the Browser pin are in
-`test/retired/README.md`). It is a check after the merge, so a change here that only a group A test would catch reaches
-`main` first and turns that push red. To check one before merging, run `tools/headless.sh node tools/run-retired.mjs
---browser <Browser checkout at the pin>` locally. Groups B, C, D and the 47 of F are not run in any repository: a change
-that only one of them would catch has to be checked by restoring that test into a Browser checkout before it ships.
+378 page-reading tests that open real Electron windows (the 9 of `act-bench-injection`, which guard the injection
+boundary, among them), runs in CI on a push to `main` and on a pull request that changes `act/`, `main/electron/` or
+`tools/act-bench/` (`.github/workflows/retired.yml`, `tools/run-retired.mjs`; the stage it builds and the Browser pin are
+in `test/retired/README.md`). A pull request that changes none of those, or comes from a fork, does not run it, so a
+change there that only a group A test would catch reaches `main` first and turns that push red. To check one before
+merging, run `tools/headless.sh node tools/run-retired.mjs --browser <Browser checkout at the pin>` locally. Groups B, C,
+D and the 47 of F are not run in any repository: a change that only one of them would catch has to be checked by
+restoring that test into a Browser checkout before it ships.
+
+**Before each signed release, run group B.** Its 33 tests drive the built desktop app through its window, run nowhere
+in CI, and are the only tests that exercise the Assistant end to end in the app a person installs (the pay pause, the
+site cards, guarded sites, the panel). In a Browser checkout at the commit in `tools/browser-pin.txt`, with its
+dependencies and the Electron binary installed, copy `test/retired/test/` over the checkout's `test/` and this
+repository's tree to `addons/assistant/` (the files import the add-on from there), then run the nine
+`test/*-integration.test.ts` files under a display with the flags of the Browser's `npm test` script, naming only them:
+`TSX_TSCONFIG_PATH=client/tsconfig.json tools/headless.sh npx tsx --test --test-timeout=900000
+test/<file>-integration.test.ts`. Each builds the desktop app itself, one file at a time under its build lock. All 33
+must pass, and the count must be 33, before the release is signed.
 
 Counts are what `node:test` registers for the file, loops included. `tools/retired-baseline.json` holds group A's
 (378 tests in 16 files), and the run fails when it reports another count or none.
 
 | group | files | tests | what it needs | now |
 | --- | --- | --- | --- | --- |
-| A. page scripts under Electron | 16 | 378 | the Electron binary, and the Browser's `tsconfig.electron.json` to compile the add-on's modules beside its own | run in CI on a push to `main` |
-| B. the built desktop app | 9 | 33 | the production-built Browser desktop app, started under Electron and driven through its window | retired |
+| A. page scripts under Electron | 16 | 378 | the Electron binary, and the Browser's `tsconfig.electron.json` to compile the add-on's modules beside its own | run in CI on a push to `main`, and on a pull request that changes `act/`, `main/electron/` or `tools/act-bench/` |
+| B. the built desktop app | 9 | 33 | the production-built Browser desktop app, started under Electron and driven through its window | retired from CI; run by hand before each signed release (above) |
 | C. the Browser's window | 3 | 39 | the Browser's own front page, workspace and notices, mounted in jsdom | retired |
 | D. the Browser's account | 1 | 10 | the Browser's Tiamat account, workspace store and fake account server | retired |
 | E. one test of a Browser module | 8 | 10 | a Browser module the test checks itself (below) | restored in the Browser |
