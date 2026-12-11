@@ -16,6 +16,7 @@
 
 import { randomUUID } from 'node:crypto';
 import { endFundedRun } from '../../act/claude.js';
+import { devEnv } from '../../act/dev-env.js';
 import { SECRET_VALUE, withholdSecrets } from '../../act/secrets.js';
 import { DEFAULT_RUN_MODE, isRunMode, runModeLimits, type RunMode } from '../../act/run-modes.js';
 import { digestKey, MAX_LOOKS_PER_RUN, MAX_PINS_PER_RUN } from '../../act/action-limits.js';
@@ -30,7 +31,7 @@ import {
   clampLastError,
   MAX_PENDING_NOTE_CHARS,
   NON_RETRYABLE_STATUSES,
-  PER_TURN_TIMEOUT_MS,
+  perTurnTimeoutMs,
   SCREENSHOT_PERMISSION_TIMEOUT_MS,
   withTimeout,
 } from './act-run-limits.js';
@@ -174,7 +175,8 @@ export async function startRun(
   const mode: RunMode = isRunMode(options.mode) ? options.mode : DEFAULT_RUN_MODE; const rescue = options.rescue === true ? { rescue: true } : {};
   const limits = runModeLimits(mode);
   const maxTurns = limits.maxTurns;
-  const overallTimeoutMs = Number(process.env.ACT_OVERALL_TIMEOUT_MS) || limits.overallTimeoutMs;
+  // tools/act-bench lengthens the deadline for its slower simulated model; a packaged app never reads the variable.
+  const overallTimeoutMs = Number(devEnv('ACT_OVERALL_TIMEOUT_MS')) || limits.overallTimeoutMs;
 
   const runId = randomUUID();
   const d = deps ?? (await liveDeps(liveTarget));
@@ -397,7 +399,7 @@ export async function startRun(
         action = await proposeWithScreenshot(goal, digest, history, capture, {
           runId,
           mode, ...rescue,
-          lastError, timeoutMs: PER_TURN_TIMEOUT_MS,
+          lastError, timeoutMs: perTurnTimeoutMs(),
           ...(base ? baseOptions(base) : {}),
         });
       } catch (err) {
@@ -533,7 +535,7 @@ export async function startRun(
           ...(pendingNote ? { note: pendingNote } : {}), ...baseOptions(base), ...(openPages ? { openPages } : {}), ...(recentRuns ? { recentRuns } : {}),
         };
         try {
-          action = await d.proposeAction(goal, digest, history, { runId, mode, ...rescue, lastError: hideFromPage(lastError), timeoutMs: PER_TURN_TIMEOUT_MS, ...lookOpts });
+          action = await d.proposeAction(goal, digest, history, { runId, mode, ...rescue, lastError: hideFromPage(lastError), timeoutMs: perTurnTimeoutMs(), ...lookOpts });
         } finally {
           spend.add(answeredBy, d.lastCallStats?.());
         }
@@ -544,7 +546,7 @@ export async function startRun(
         const fallback = action.type === 'stuck' && answeredBy && options.rescue !== true ? d.fallbackModel?.(answeredBy) : null;
         if (fallback) {
           try {
-            const second = await d.proposeAction(goal, digest, history, { runId, mode, ...rescue, lastError: hideFromPage(lastError), timeoutMs: PER_TURN_TIMEOUT_MS, model: fallback, ...lookOpts }).finally(() => spend.add(fallback, d.lastCallStats?.()));
+            const second = await d.proposeAction(goal, digest, history, { runId, mode, ...rescue, lastError: hideFromPage(lastError), timeoutMs: perTurnTimeoutMs(), model: fallback, ...lookOpts }).finally(() => spend.add(fallback, d.lastCallStats?.()));
             action = second;
             answeredBy = fallback;
           } catch (err) {

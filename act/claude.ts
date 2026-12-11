@@ -10,6 +10,7 @@
  */
 
 import { proposeOnCompany, type CompanyKey } from './company-turn.js';
+import { devEnv } from './dev-env.js';
 import { fetchFailureMessage } from './fetch-failure.js';
 import type { ActionDigest, AgentAction, DigestElement } from './types.js'; import type { PageText } from './page-text.js'; import type { TurnTags } from './fence.js';
 import { type ActChoice, type ActEffort, DEFAULT_EFFORT } from './models.js';
@@ -24,17 +25,18 @@ import {
   type TurnInput,
 } from './prompt.js';
 
-/** tools/act-bench sets ACT_EFFORT to measure other effort levels; the app always sends prompt.ts's own. */
+/** tools/act-bench sets ACT_EFFORT to measure other effort levels; a packaged app always sends prompt.ts's own. */
 function withBenchEffort(body: Record<string, unknown>): Record<string, unknown> {
-  const effort = process.env.ACT_EFFORT;
+  const effort = devEnv('ACT_EFFORT');
   if (!effort || !body.output_config) return body;
   return { ...body, output_config: { ...(body.output_config as object), effort } };
 }
 
 export { DEFAULT_MODEL, type ScreenshotRefLabel, type TurnInput };
 
-// ANTHROPIC_BASE_URL lets tools/act-bench point the loop at a local stand-in for the API.
-const API_URL = `${process.env.ANTHROPIC_BASE_URL ?? 'https://api.anthropic.com'}/v1/messages`;
+// ANTHROPIC_BASE_URL lets tools/act-bench point the loop at a local stand-in for the API; a packaged app always uses Anthropic's.
+// Read on each call, since the add-on says whether it is packaged after this module loads.
+const apiUrl = (): string => `${devEnv('ANTHROPIC_BASE_URL') ?? 'https://api.anthropic.com'}/v1/messages`;
 // Current models think on every call, so a turn takes longer than it did on Sonnet 5.
 const DEFAULT_TIMEOUT_MS = 60_000;
 
@@ -89,7 +91,7 @@ let byokApiKey: string | null = null;
 
 /**
  * Sets or clears (`null`) the person's own Anthropic key, already decrypted by the caller so this module needs no
- * Electron. While set it wins over ANTHROPIC_API_KEY on every turn.
+ * Electron. While set it wins over ANTHROPIC_API_KEY on every turn; a packaged app never reads that variable.
  */
 export function setByokApiKey(key: string | null): void {
   byokApiKey = key;
@@ -104,7 +106,7 @@ export function setCompanyKey(key: CompanyKey | null): void {
 
 /** Whether turns run on the person's own key rather than TiamatBrowser's allowance. */
 export function usingOwnKey(): boolean {
-  return Boolean(companyKey || byokApiKey || process.env.ANTHROPIC_API_KEY);
+  return Boolean(companyKey || byokApiKey || devEnv('ANTHROPIC_API_KEY'));
 }
 
 let actModel: string | null = null;
@@ -133,7 +135,7 @@ export function setActModel(model: string | null): void {
 export function currentActModel(): string {
   if (companyKey) return companyKey.model;
   if (!canChooseActModel()) return DEFAULT_MODEL;
-  return actModel || process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
+  return actModel || devEnv('ANTHROPIC_MODEL') || DEFAULT_MODEL;
 }
 
 let actEffort: ActEffort | null = null;
@@ -268,7 +270,7 @@ export async function proposeAction(
       throw new ClaudeActionError(err instanceof Error ? err.message : String(err), (err as { status?: number }).status);
     }
   }
-  const apiKey = byokApiKey || process.env.ANTHROPIC_API_KEY;
+  const apiKey = byokApiKey || devEnv('ANTHROPIC_API_KEY');
   if (!apiKey) {
     if (!fundedTurn) throw new ClaudeActionError('ANTHROPIC_API_KEY is not set in the environment');
     if (!opts.runId) throw new ClaudeActionError('An allowance turn needs its run id');
@@ -292,7 +294,7 @@ export async function proposeAction(
   const started = Date.now();
 
   try {
-    const res = await fetch(API_URL, {
+    const res = await fetch(apiUrl(), {
       method: 'POST',
       signal: controller.signal,
       headers: { 'x-api-key': apiKey, ...messagesHeaders(model) },

@@ -76,7 +76,7 @@ async function main() {
   }
   const pages = await startPageServer(serverPort);
   const endpoint = await startModelServer();
-  // Read when act/claude.ts is first imported, so it is set before the imports below.
+  // Read on each turn, and only by an unpackaged app (act/dev-env.ts; liveDeps below says which this is).
   process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${endpoint.port}`;
   if (!live) process.env.ANTHROPIC_API_KEY = 'offline-scripted';
   const [service, wiring, actuate, claude, models, book, guards] = await Promise.all([

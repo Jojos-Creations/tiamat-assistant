@@ -1,5 +1,6 @@
 import { companyCostNano, companyRunLimitNano, pricedModel } from '../../act/company-prices.js';
 import { RUN_SPEND_WARN_SHARE, runSpendLimitNano, statsCostNano, type TurnTokens } from '../../act/cost.js';
+import { devEnv } from '../../act/dev-env.js';
 
 export const SPEND_WARNING = 'This adventure has used most of what one adventure may spend. It will stop before going over unless it finishes first.';
 export const SPEND_STOP = 'Stopped before going over what one adventure may spend. Try a narrower goal, or start from the page that has the answer.';
@@ -36,9 +37,9 @@ export class RunSpend {
   get spentNano(): number { return this.spent; }
 }
 
-/** tools/act-bench sets ACT_RUN_LIMIT_USD to try another limit; the app uses act/cost.ts's. */
+/** tools/act-bench sets ACT_RUN_LIMIT_USD to try another limit; a packaged app always uses act/cost.ts's. */
 function limitNano(model: string): number {
-  const override = Number(process.env.ACT_RUN_LIMIT_USD);
+  const override = Number(devEnv('ACT_RUN_LIMIT_USD'));
   if (Number.isFinite(override) && override > 0) return Math.round(override * 1e9);
   return pricedModel(model) ? companyRunLimitNano(model) : runSpendLimitNano(model);
 }

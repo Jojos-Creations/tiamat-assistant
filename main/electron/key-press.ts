@@ -4,7 +4,7 @@ import { BrowserWindow, type WebContents } from 'electron';
 import { parseKey } from '../../act/widget-actions.js';
 import { evalForRef } from './actuate-refs.js';
 import { focusForKey, stillFocused } from './focus-for-key.js';
-import { SCRIPT_INPUT } from './script-input.js';
+import { scriptInput } from './script-input.js';
 import { sleep } from './sleep.js';
 
 /** Electron's names for the arrow keys; the others share the DOM's. */
@@ -19,7 +19,7 @@ export async function pressKey(target: WebContents, ref: string | undefined, val
   if (ref) await focusForKey(target, ref, key);
   const shift = key.startsWith('Shift+');
   const name = shift ? key.slice(6) : key;
-  if (SCRIPT_INPUT) {
+  if (scriptInput()) {
     const domKey = name === 'Space' ? ' ' : name;
     const script = `(() => { const el = document.activeElement || document.body; for (const t of ['keydown', 'keyup']) el.dispatchEvent(new KeyboardEvent(t, { key: ${JSON.stringify(domKey)}, shiftKey: ${shift}, bubbles: true, cancelable: true })); return true; })();`;
     await (ref ? evalForRef(target, ref, script) : target.mainFrame.executeJavaScript(script, false));

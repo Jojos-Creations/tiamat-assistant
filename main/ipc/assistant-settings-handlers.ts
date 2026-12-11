@@ -3,6 +3,7 @@
  * through here, only whether one is set.
  */
 import type { HostIpc } from '../../host-types.js';
+import { devEnv } from '../../act/dev-env.js';
 
 /** A persisted setting the person can read and change. */
 interface Setting<T> {
@@ -25,10 +26,10 @@ export interface AssistantSettingsDeps {
 
 /** Registers the settings channels on the host-only IPC. */
 export function registerAssistantSettingsHandlers(host: HostIpc, deps: AssistantSettingsDeps): void {
-  // envKey lets the renderer show the AI panels for an environment key.
+  // envKey lets the renderer show the AI panels for an environment key, which only an unpackaged app reads.
   host.handle('byok:status', () => ({
     hasKey: deps.loadByokApiKey() !== null,
-    envKey: Boolean(process.env.ANTHROPIC_API_KEY?.trim()),
+    envKey: Boolean(devEnv('ANTHROPIC_API_KEY')?.trim()),
     funded: deps.allowanceFunded() === true,
   }));
 

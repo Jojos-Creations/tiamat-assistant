@@ -20,12 +20,12 @@ const PROVIDERS: readonly SignInProvider[] = ['apple', 'google', 'email'];
 export const isSignInProvider = (p: unknown): p is SignInProvider => PROVIDERS.includes(p as SignInProvider);
 
 /**
- * Where free adventures come from: SB_ALLOWANCE_URL and friends from the environment, else what a release build
- * baked in. Unset until the server is deployed, and then the Settings section stays hidden. The provider list
+ * Where free adventures come from: SB_ALLOWANCE_URL and friends from the environment in an unpackaged app, else what
+ * a release build baked in. Unset until the server is deployed, and then the Settings section stays hidden. The provider list
  * narrows the sign-in choices, for a server not yet set up for one of them; Google also needs its client id.
  */
 export function allowanceConfig(): { serverUrl: string; googleClientId: string; providers: SignInProvider[] } | null {
-  const settings = resolveAllowanceSettings(process.env, bakedAllowance());
+  const settings = resolveAllowanceSettings(process.env, bakedAllowance(), app.isPackaged);
   if (!settings) return null;
   const { serverUrl, googleClientId, listedProviders } = settings;
   const providers = PROVIDERS.filter((p) => (listedProviders ? listedProviders.includes(p) : true) && (p !== 'google' || googleClientId !== ''));

@@ -3,11 +3,11 @@
  * Runs the retired page-reading tests (group A of docs/test-coverage.md) against a Browser checkout pinned in
  * tools/browser-pin.txt, and checks the count against tools/retired-baseline.json:
  *   tools/headless.sh node tools/run-retired.mjs --browser <Browser checkout at the pinned commit> [--update-baseline] [test files]
- * The tests are byte-identical to the Browser's old ones, so they are not edited; the stage this builds is the layout they
- * were written for: the Browser (its `electron/` and `src/` are what the probes lend the add-on, built by its
- * `tsconfig.electron.json`), this repository at `addons/assistant/`, the tests and fixtures at `test/`, and
- * `tools/act-bench/`. The Browser checkout needs its dependencies installed (`npm ci --ignore-scripts`). The stage lives
- * outside the repository.
+ * The tests are byte-identical to the Browser's old ones (but one probe, see test/retired/README.md), so they are not
+ * edited; the stage this builds is the layout they were written for: the Browser (its `electron/` and `src/` are what
+ * the probes lend the add-on, built by its `tsconfig.electron.json`), this repository at `addons/assistant/`, the tests
+ * and fixtures at `test/`, and `tools/act-bench/`. The Browser checkout needs its dependencies installed
+ * (`npm ci --ignore-scripts`). The stage lives outside the repository.
  */
 import { spawn, execFileSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
