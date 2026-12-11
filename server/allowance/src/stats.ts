@@ -1,18 +1,26 @@
 /**
  * How adventures end, so they can be improved: daily totals of anonymous outcomes, and the failure reports people
  * choose to send. An outcome is counted and forgotten, never stored per person; a report is kept for 30 days.
- * Both come signed by a device key, which only rate-limits them and is not stored with them.
+ * Both come signed by a device key the server already knows (one with a guest profile or a sign-in), which only
+ * rate-limits them and is not stored with them; the internet address they come from is rate-limited too.
  */
 
 import { constantTimeEqual, hmacHex, MAX_SKEW_MS, verifySigned } from './auth.js';
 import type { DeviceOp, DeviceReply } from './devices.js';
 import type { DurableObjectNamespace, DurableObjectState, Env } from './env.js';
 import { Serial } from './serial.js';
+import { ipRegistry } from './signin.js';
 import { domainOf, type FailureReport, type Outcome, parseOutcome, parseReport } from '../../../act/outcome.js';
 
 /** Outcomes and reports one device may send per UTC day; an adventure sends one outcome, so this is far above use. */
 export const OUTCOMES_PER_DEVICE_PER_DAY = 200;
 export const REPORTS_PER_DEVICE_PER_DAY = 10;
+/**
+ * Outcomes and reports one internet address (an IPv4 address or an IPv6 /64) may send per UTC day, whatever the
+ * device keys: a household's few devices stay far below it, and a script cannot add up keys to flood the totals.
+ */
+export const OUTCOMES_PER_IP_PER_DAY = 500;
+export const REPORTS_PER_IP_PER_DAY = 30;
 /** Distinct site names counted per day; the rest are counted together, so the table stays small. */
 export const MAX_DOMAINS_PER_DAY = 3_000;
 /** Distinct outcome rows per day, which a client making up app versions could otherwise grow without end. */
@@ -187,14 +195,24 @@ function parseBody(body: Uint8Array<ArrayBuffer>): Record<string, unknown> | nul
   }
 }
 
-/** The signing device key, after its signature, its nonce and its daily quota for `kind`, or the refusal. */
+/**
+ * The signing device key, after its signature, the registry's word that it knows the key, its nonce, and the daily
+ * quotas for `kind` of its internet address and of the key itself; or the refusal. A key the server never gave a
+ * guest profile or a sign-in is refused before anything is written for it, so a made-up key per request counts nothing.
+ */
 async function admit(request: Request, body: Uint8Array<ArrayBuffer>, env: Env, deviceKey: unknown, kind: 'outcome' | 'report'): Promise<Response | null> {
   if (typeof deviceKey !== 'string' || !DEVICE_KEY.test(deviceKey)) return json(400, { error: `bad_${kind}` });
   const now = Date.now();
   const nonce = await verifySigned(request, body, deviceKey, now);
   if (!nonce) return json(401, { error: 'unsigned' });
+  const known = await call<DeviceReply>(env.DEVICES, deviceKey, { op: 'known' } satisfies DeviceOp);
+  if (!known.ok || !known.known) return json(403, { error: 'unknown_device' });
   const spent = await call<DeviceReply>(env.DEVICES, deviceKey, { op: 'spendNonce', nonce, forgetAt: now + 2 * MAX_SKEW_MS, now } satisfies DeviceOp);
   if (!spent.ok) return json(401, { error: 'replayed' });
+  // The address's own count, in the registry named by its keyed hash, beside the guest profiles it started.
+  const ipCap = kind === 'outcome' ? OUTCOMES_PER_IP_PER_DAY : REPORTS_PER_IP_PER_DAY;
+  const address = await call<DeviceReply>(env.DEVICES, await ipRegistry(env, request), { op: 'quota', kind, cap: ipCap, now } satisfies DeviceOp);
+  if (!address.ok) return json(429, { error: 'too_many_from_ip' });
   const cap = kind === 'outcome' ? OUTCOMES_PER_DEVICE_PER_DAY : REPORTS_PER_DEVICE_PER_DAY;
   const quota = await call<DeviceReply>(env.DEVICES, deviceKey, { op: 'quota', kind, cap, now } satisfies DeviceOp);
   return quota.ok ? null : json(429, { error: quota.reason });

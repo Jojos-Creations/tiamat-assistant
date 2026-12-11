@@ -103,7 +103,7 @@ export function canonicalEmail(raw: string): string {
 }
 
 /** The registry that counts one internet address's day, named by a keyed hash so the address itself is never stored. */
-async function ipRegistry(env: Env, request: Request): Promise<string> {
+export async function ipRegistry(env: Env, request: Request): Promise<string> {
   const ip = addressBucket(request.headers.get('cf-connecting-ip') ?? 'unknown');
   return `ip:${(await sha256Hex(enc.encode(`${env.SESSION_SECRET}\n${ip}`))).slice(0, 40)}`;
 }
