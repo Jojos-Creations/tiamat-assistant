@@ -5,7 +5,7 @@ import { coveredMessage, COVER_INFO_FN } from './cover-info.js';
 import { FIND_BY_REF_FN } from './find-by-ref.js';
 import { evalIn, evalMain } from './frame-eval.js';
 import { frameForRef, FRAME_TIMEOUT_MS, hostOf, sameUrl } from './actuate-frames.js';
-import { SCRIPT_CLICK_BODY, SCRIPT_FILL_BODY, SCRIPT_INPUT } from './script-input.js';
+import { SCRIPT_CLICK_BODY, SCRIPT_FILL_BODY, scriptInput } from './script-input.js';
 import { sleep } from './sleep.js';
 
 /** ref values are always our own "e<n>" tokens minted by DIGEST_SCRIPT above — this is a safely-escaped literal, not untrusted page input. */
@@ -156,7 +156,7 @@ export async function clickRef(target: WebContents, ref: string): Promise<void> 
   }
   lastCovered.delete(target);
   const frame = frameForRef(target, ref);
-  if (frame || SCRIPT_INPUT) {
+  if (frame || scriptInput()) {
     // A pointer event cannot be delivered into another origin's frame from a window that is never drawn (the
     // frame's hit-test data is only built for a window that paints; measured: none of the events arrive), so
     // the frame clicks the element itself. The position and cover checks above still ran.
@@ -165,7 +165,7 @@ export async function clickRef(target: WebContents, ref: string): Promise<void> 
       `(() => {${FIND_BY_REF_FN}
         const found = sbFindByRef(document, ${refArg(ref)}, 0, 0);
         if (!found) return false;
-        const el = found.el;${SCRIPT_INPUT ? SCRIPT_CLICK_BODY : 'el.click();'}
+        const el = found.el;${scriptInput() ? SCRIPT_CLICK_BODY : 'el.click();'}
         return true;
       })();`,
     );
@@ -185,7 +185,7 @@ export async function fillRef(target: WebContents, ref: string, value: string): 
   const frame = frameForRef(target, ref);
   // WebContents.insertText crashes the renderer when the focused field is in another origin's frame (Electron
   // 45, reproduced), so there the frame types the text itself.
-  const typeHere = frame || SCRIPT_INPUT
+  const typeHere = frame || scriptInput()
     ? `
     const value = ${JSON.stringify(value)};${SCRIPT_FILL_BODY}`
     : `
@@ -199,7 +199,7 @@ export async function fillRef(target: WebContents, ref: string, value: string): 
   })();`;
   const focused = (await evalForRef(target, ref, script)) as boolean;
   if (!focused) throw new Error(`fill: ref ${ref} not found in the live page`);
-  if (!frame && !SCRIPT_INPUT) await target.insertText(value);
+  if (!frame && !scriptInput()) await target.insertText(value);
 }
 
 /**

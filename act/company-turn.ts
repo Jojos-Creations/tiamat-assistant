@@ -30,24 +30,39 @@ export interface CompanyKey {
 
 type FetchLike = typeof fetch;
 
+/**
+ * Each hosted company's API prefix, given to its SDK provider outright: a provider left without one may take it from
+ * the environment (OpenAI's reads OPENAI_BASE_URL), which would send the person's key and page text elsewhere.
+ * These are the providers' own documented defaults.
+ */
+const HOSTED_BASE_URL = {
+  openai: 'https://api.openai.com/v1',
+  gemini: 'https://generativelanguage.googleapis.com/v1beta',
+  groq: 'https://api.groq.com/openai/v1',
+  xai: 'https://api.x.ai/v1',
+  deepseek: 'https://api.deepseek.com',
+  moonshot: 'https://api.moonshot.ai/v1',
+  openrouter: 'https://openrouter.ai/api/v1',
+} as const;
+
 /** The SDK model for `company`; `fetchImpl` lets a test see the request without the network. */
 export function companyModel(company: Exclude<AiCompany, 'anthropic'>, apiKey: string, model: string, fetchImpl?: FetchLike): LanguageModel {
   const opts = { apiKey, ...(fetchImpl ? { fetch: fetchImpl } : {}) };
   switch (company) {
     case 'openai':
-      return createOpenAI(opts)(model);
+      return createOpenAI({ ...opts, baseURL: HOSTED_BASE_URL.openai })(model);
     case 'gemini':
-      return createGoogle(opts)(model);
+      return createGoogle({ ...opts, baseURL: HOSTED_BASE_URL.gemini })(model);
     case 'groq':
-      return createGroq(opts)(model);
+      return createGroq({ ...opts, baseURL: HOSTED_BASE_URL.groq })(model);
     case 'xai':
-      return createXai(opts)(model);
+      return createXai({ ...opts, baseURL: HOSTED_BASE_URL.xai })(model);
     case 'deepseek':
-      return createDeepSeek(opts)(model);
+      return createDeepSeek({ ...opts, baseURL: HOSTED_BASE_URL.deepseek })(model);
     case 'moonshot':
-      return createMoonshotAI(opts)(model);
+      return createMoonshotAI({ ...opts, baseURL: HOSTED_BASE_URL.moonshot })(model);
     case 'openrouter':
-      return createOpenRouter(opts).chat(model);
+      return createOpenRouter({ ...opts, baseURL: HOSTED_BASE_URL.openrouter }).chat(model);
     case 'ollama':
     case 'lmstudio':
       return createOpenAICompatible({ name: company, baseURL: localServerInfo(company).baseUrl, ...opts })(model);
