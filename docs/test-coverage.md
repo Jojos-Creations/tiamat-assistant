@@ -179,9 +179,10 @@ Three of those keep only the Assistant's half; the Browser's half is not run her
   not run. What is: a run reads `lib.recording.enabled()` on every turn, so turning the choice on or off applies to the next
   step with no restart.
 - `assistant-removal`: the Browser's `clearAddonData`, which runs every hook and collects what failed (`ClearError`), is not
-  run, and nor is its message naming the store that could not be cleared. What is: the four hooks the Assistant registers,
-  their order, that each clears its own store, and that the key hook points the acting loop at what the keyring holds even
-  when a key could not be removed.
+  run, and nor is its message naming the store that could not be cleared. What is: the five hooks the Assistant registers,
+  their order, that each clears its own store and deletes its files outright (a keyring that cannot be decrypted and the
+  allowance device key included), and that the key hook points the acting loop at what the keyring holds even when a key
+  file could not be deleted.
 
 Not carried (the Assistant's half is retired; the original is `git show 210764e7:test/<file>.test.ts` in the Browser's history):
 
