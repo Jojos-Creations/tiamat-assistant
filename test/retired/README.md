@@ -6,11 +6,14 @@ kept so that running them stays a small step, and run nowhere. `npm test` runs n
 `test/*.test.ts`, and this folder is left out of the typecheck and out of the repository guards in
 `test/self-contained.test.ts`, because its files import the Browser's modules and name its paths on purpose.
 
-Every file is byte-identical to tiamat-browser commit `210764e7`, the last Browser commit that held them. Their paths
+Every file but one is byte-identical to tiamat-browser commit `210764e7`, the last Browser commit that held them. The
+one is `test/fixtures/act-script-input/probe.mjs`, which has one more statement: it tells the add-on that the probe is
+not a packaged app (`act/dev-env.ts`), as the add-on's register does, because a packaged app ignores
+`ACT_SCRIPT_INPUT` and the probe loads the modules without register. Their paths
 below this folder are their paths in that commit's repository root (`test/retired/test/x.test.ts` was `test/x.test.ts`),
 so overlaying this folder on a Browser checkout restores them where their relative imports expect them.
 
-Check that nothing was altered, from a Browser checkout that has that commit:
+Check that nothing else was altered, from a Browser checkout that has that commit (it prints that one file as differing):
 
 ```sh
 cd test/retired && find . -type f ! -name README.md | sed 's|^\./||' | while read -r f; do
@@ -25,7 +28,7 @@ done
 it needs `npm ci` here (with the Electron binary), a Browser checkout at the commit in `tools/browser-pin.txt` with
 `npm ci --ignore-scripts` run in it, and `xvfb-run` for a display.
 
-The tests are not edited. They import `../addons/assistant/...`, and the probes load
+The tests are not edited (but for that one probe). They import `../addons/assistant/...`, and the probes load
 `dist-electron/addons/assistant/...`, so the runner builds a stage in a temporary folder with that layout: the pinned
 Browser's tracked files, this repository's under `addons/assistant/`, `tools/act-bench/`, this folder's `test/` and
 `tools/`, and one `node_modules` linking this repository's packages first and the Browser's after. The Browser's

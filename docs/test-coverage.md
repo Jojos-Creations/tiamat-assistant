@@ -7,7 +7,8 @@ Browser's own folder held that were not carried here, 507 are retired (groups A 
 Browser itself, which keeps or restores them (group E and the other 34 of group F).
 
 A retired test exists in the Browser's git history at tiamat-browser commit `210764e7`, and as a byte-identical copy
-with its fixtures and probe scripts in `test/retired/` (see its README for what each group needs to run). Group A, the
+with its fixtures and probe scripts in `test/retired/` (see its README for what each group needs to run, and for the
+one probe that differs). Group A, the
 378 page-reading tests that open real Electron windows, runs in CI on a push to `main` and never on a pull request
 (`.github/workflows/retired.yml`, `tools/run-retired.mjs`; the stage it builds and the Browser pin are in
 `test/retired/README.md`). It is a check after the merge, so a change here that only a group A test would catch reaches
