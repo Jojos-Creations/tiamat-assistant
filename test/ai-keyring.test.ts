@@ -85,6 +85,25 @@ test('without real secure storage nothing is saved, and a newer file is left unt
   assert.equal(readFileSync(path, 'utf8'), newer);
 });
 
+test('a keyring that cannot be read is never overwritten, and reads again once it can', () => {
+  const { path, legacy } = paths();
+  const secure = fakeSecure();
+  openAiKeyring(path, legacy, secure).save('openai', 'sk-saved');
+  const before = readFileSync(path, 'utf8');
+  let locked = true;
+  const lockable: SecureStorage = { ...secure, decrypt: (data) => (locked ? (() => { throw new Error('keychain locked'); })() : secure.decrypt(data)) };
+  const ring = openAiKeyring(path, legacy, lockable);
+  assert.deepEqual(ring.list(), []);
+  assert.throws(() => ring.save('groq', 'g'), /could not be read/);
+  assert.throws(() => ring.remove('openai'), /could not be read/);
+  assert.throws(() => ring.activate('openai'), /not saved|could not be read/);
+  assert.equal(readFileSync(path, 'utf8'), before, 'the file is untouched');
+  locked = false;
+  assert.equal(ring.active()?.key, 'sk-saved');
+  ring.save('groq', 'g');
+  assert.equal(ring.list().length, 2);
+});
+
 function handlers(fetchImpl: typeof fetch) {
   const { path, legacy } = paths();
   const ring = openAiKeyring(path, legacy, fakeSecure());
