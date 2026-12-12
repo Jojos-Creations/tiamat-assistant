@@ -76,6 +76,28 @@ test('an Apple sign-in the person cancels says so and does not sign in', async (
   );
 });
 
+test('an Apple sign-in address that is not https is never opened', async () => {
+  const dev = device();
+  for (const authUrl of ['http://apple.test/auth', 'file:///etc/passwd', 'ms-msdt:/?id=x']) {
+    let opened = 0;
+    await assert.rejects(
+      signInWithApple({
+        serverUrl: 'https://allowance.test',
+        deviceKey: dev.privateKey,
+        devicePublicKey: dev.pub,
+        timeoutMs: 200,
+        fetchImpl: (async () => Response.json({ authUrl, state: 's' })) as typeof fetch,
+        openExternal: async () => {
+          opened += 1;
+        },
+      }),
+      /not a secure web page/,
+      authUrl,
+    );
+    assert.equal(opened, 0, authUrl);
+  }
+});
+
 test('an email sign-in from the app: the code from the email signs this device in, and a wrong one says why', async () => {
   const env = makeEnv();
   const dev = device();
