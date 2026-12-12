@@ -85,6 +85,7 @@ test('an Apple sign-in address that is not https is never opened', async () => {
         serverUrl: 'https://allowance.test',
         deviceKey: dev.privateKey,
         devicePublicKey: dev.pub,
+        timeoutMs: 200,
         fetchImpl: (async () => Response.json({ authUrl, state: 's' })) as typeof fetch,
         openExternal: async () => {
           opened += 1;
