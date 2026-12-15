@@ -1,13 +1,21 @@
-# The retired page-reading tests (docs/test-coverage.md, group A): they open real Electron windows, so they run on a push
-# to main only and never on a pull request, to stay inside the Actions budget. They need the Browser at the commit
-# tools/browser-pin.txt names, whose electron/ and src/ the probes build and lend the add-on. The Browser is private, so
-# the job reads it with a token held in the BROWSER_READ_TOKEN secret (read-only contents access to
-# Jojos-Creations/tiamat-browser).
+# The retired page-reading tests (docs/test-coverage.md, group A): they open real Electron windows. They run on a push to
+# main, and on a pull request only when it changes the code they guard (the acting loop, its Electron side and the
+# injection bench), so the injection boundary gates the pull request that could break it while the Actions budget stays
+# small. They need the Browser at the commit tools/browser-pin.txt names, whose electron/ and src/ the probes build and
+# lend the add-on. The Browser is private, so the job reads it with a token held in the BROWSER_READ_TOKEN secret
+# (read-only contents access to Jojos-Creations/tiamat-browser). A pull request from a fork gets no secrets, so the job
+# is skipped there rather than failing.
 name: retired
 
 on:
   push:
     branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'act/**'
+      - 'main/electron/**'
+      - 'tools/act-bench/**'
 
 permissions:
   contents: read
@@ -18,6 +26,7 @@ concurrency:
 
 jobs:
   retired:
+    if: github.event_name != 'pull_request' || (!github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
