@@ -7,7 +7,8 @@ Browser's own folder held that were not carried here, 507 are retired (groups A 
 Browser itself, which keeps or restores them (group E and the other 34 of group F).
 
 A retired test exists in the Browser's git history at tiamat-browser commit `210764e7`, and as a byte-identical copy
-with its fixtures and probe scripts in `test/retired/` (see its README for what each group needs to run). Group A, the
+with its fixtures and probe scripts in `test/retired/` (see its README for what each group needs to run, and for the
+one probe that differs). Group A, the
 378 page-reading tests that open real Electron windows (the 9 of `act-bench-injection`, which guard the injection
 boundary, among them), runs in CI on a push to `main` and on a pull request that changes `act/`, `main/electron/` or
 `tools/act-bench/` (`.github/workflows/retired.yml`, `tools/run-retired.mjs`; the stage it builds and the Browser pin are
@@ -191,9 +192,10 @@ Three of those keep only the Assistant's half; the Browser's half is not run her
   not run. What is: a run reads `lib.recording.enabled()` on every turn, so turning the choice on or off applies to the next
   step with no restart.
 - `assistant-removal`: the Browser's `clearAddonData`, which runs every hook and collects what failed (`ClearError`), is not
-  run, and nor is its message naming the store that could not be cleared. What is: the four hooks the Assistant registers,
-  their order, that each clears its own store, and that the key hook points the acting loop at what the keyring holds even
-  when a key could not be removed.
+  run, and nor is its message naming the store that could not be cleared. What is: the five hooks the Assistant registers,
+  their order, that each clears its own store and deletes its files outright (a keyring that cannot be decrypted and the
+  allowance device key included), and that the key hook points the acting loop at what the keyring holds even when a key
+  file could not be deleted.
 
 Not carried (the Assistant's half is retired; the original is `git show 210764e7:test/<file>.test.ts` in the Browser's history):
 

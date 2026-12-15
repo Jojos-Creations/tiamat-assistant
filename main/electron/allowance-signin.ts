@@ -101,6 +101,8 @@ export async function signInWithApple(o: BrowserSignInOptions): Promise<Session>
     if (start.status !== 200 || typeof start.json.authUrl !== 'string' || typeof start.json.state !== 'string') {
       throw new Error(`The Tiamat Browser server could not start an Apple sign-in (${start.status}).`);
     }
+    // The server may be one a developer pointed the app at, so its address is not opened unless it is a web page.
+    if (!start.json.authUrl.startsWith('https://')) throw new Error('The Tiamat Browser server sent an Apple sign-in address that is not a secure web page.');
     state = start.json.state;
     await o.openExternal(start.json.authUrl);
     const r = await redirect.result;

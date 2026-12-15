@@ -75,7 +75,7 @@ test('the Assistant registers one driven-page check, one startup task, one accou
   assert.equal(checks.length, 1, 'it registers one driven-page check');
   assert.deepEqual(checks.map((c) => c(1)), [false], 'with no run, no page is driven');
   assert.deepEqual(devFlags, ['--act']);
-  assert.deepEqual(removal, ['assistant:saved runs and recordings', 'assistant:AI keys', 'assistant:sign-in', 'assistant:guarded sites'], 'every store it keeps is offered for removal');
+  assert.deepEqual(removal, ['assistant:saved runs and recordings', 'assistant:AI keys', 'assistant:sign-in and device key', 'assistant:guarded sites', 'assistant:settings'], 'every store it keeps is offered for removal');
   assert.deepEqual(startup, ['function'], 'one startup task');
   assert.deepEqual(links, [['answer', 'ask', 'finish', 'nonce', 'signedOut']], 'one account link');
   assert.deepEqual(partitions, ['assistant-run']);

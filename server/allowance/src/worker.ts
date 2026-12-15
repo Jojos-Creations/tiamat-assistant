@@ -45,6 +45,32 @@ export { AdminStore } from './promos.js';
 const MAX_BODY_BYTES = 5_000_000;
 const ANTHROPIC_TIMEOUT_MS = 55_000;
 
+/** The request's body, or null as soon as it passes `max`: the rest is never read, because a sender may leave out the length. */
+async function readCapped(request: Request, max: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  if (Number(request.headers.get('content-length') ?? 0) > max) return null;
+  if (!request.body) return new Uint8Array(0);
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return out;
+}
+
 function json(status: number, body: unknown): Response {
   return Response.json(body, { status });
 }
@@ -634,15 +660,15 @@ export default {
     ];
     // Outcomes, reports and their reading spend nothing on Anthropic, so the kill switch does not stop them.
     if ((path === '/v1/admin/promos' || path === '/v1/admin/settings') && (request.method === 'GET' || request.method === 'POST')) {
-      const raw = new Uint8Array(await request.arrayBuffer());
-      if (raw.byteLength > 10_000) return json(413, { error: 'too_large' });
+      const raw = await readCapped(request, 10_000);
+      if (!raw) return json(413, { error: 'too_large' });
       return path === '/v1/admin/promos' ? adminPromos(request, raw, env) : adminSettings(request, raw, env);
     }
     // Payments must land even while the kill switch is off, and the checkout page spends nothing.
     if (route === 'GET /checkout') return checkoutPage(env);
     if (route === 'POST /v1/paddle') {
-      const raw = new Uint8Array(await request.arrayBuffer());
-      if (raw.byteLength > MAX_BODY_BYTES) return json(413, { error: 'too_large' });
+      const raw = await readCapped(request, MAX_BODY_BYTES);
+      if (!raw) return json(413, { error: 'too_large' });
       return paddleWebhook(request, raw, env);
     }
     env = await liveEnv(env);
@@ -654,10 +680,8 @@ export default {
     // The kill switch stops spending on Anthropic; learning costs nothing there, so it keeps working.
     if (env.FUNDED_TURNS !== 'on' && !learning) return json(403, { error: 'paused' });
 
-    const length = Number(request.headers.get('content-length') ?? 0);
-    if (length > MAX_BODY_BYTES) return json(413, { error: 'too_large' });
-    const body = new Uint8Array(await request.arrayBuffer());
-    if (body.byteLength > MAX_BODY_BYTES) return json(413, { error: 'too_large' });
+    const body = await readCapped(request, MAX_BODY_BYTES);
+    if (!body) return json(413, { error: 'too_large' });
 
     if (route === 'POST /v1/outcomes') return postOutcome(request, body, env);
     if (route === 'POST /v1/reports') return postReport(request, body, env);

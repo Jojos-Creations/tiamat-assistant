@@ -54,11 +54,11 @@ renaming one of the five is a change to the Browser's tool too.
 
 ## Signing
 
-The add-on key is separate from the Browser release key and stays offline. `npm run build` prints the `minisign` command that signs the package; the Browser verifies it against the key built into it. Nothing in this repository holds a key.
+The add-on key is separate from the Browser release key, and nothing in this repository or its CI holds it. `npm run build` prints the `minisign` command that signs the package; it reads the key from `~/.minisign/` on the machine that ran the build, so the key is offline only if the build ran on another machine. Nothing ties the signed file to a commit CI passed; the packer is deterministic, so compare the package's sha256 with a clean build of the commit before signing. The Browser verifies the signature against the key built into it.
 
 ## How the Browser consumes it
 
-The Browser installs the released, signed package through its add-on store. A Browser change that loads a built folder without signing, for quick local builds, is not in the Browser yet; `npm run build -- <folder>` produces what it would read.
+The Browser installs the released, signed package through its add-on store. An unpackaged Browser also loads a built folder without signing, for quick local builds: name the folder in `TIAMAT_ADDON_DEV_DIRS` (the Browser's `docs/addons.md`). `npm run build -- <folder>` produces what it reads there.
 
 ## Host types
 

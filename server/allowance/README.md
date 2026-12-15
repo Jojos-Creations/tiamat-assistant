@@ -401,8 +401,11 @@ on "share the site's name" in Settings. Past 3,000 domains in a day, new ones ar
 
 On a stuck adventure, the person can choose "Send a failure report". The dialog shows the goal, the pages and each
 step before sending, and screenshots go only when ticked. `POST /v1/reports` keeps it in `ReportStore` for 30 days,
-without the device key. Each device may send 200 outcomes and 10 reports a day. These routes spend nothing on
-Anthropic, so the `FUNDED_TURNS` switch does not stop them.
+without the device key. Both routes take only a device key the server already knows, one given a guest profile or
+signed in on (`403 unknown_device` otherwise), so a made-up key per request counts nothing. Each device may send 200
+outcomes and 10 reports a day, and each internet address (an IPv4 address or an IPv6 /64) 500 outcomes and 30
+reports a day whatever the keys (`429 too_many_from_ip`). These routes spend nothing on Anthropic, so the
+`FUNDED_TURNS` switch does not stop them.
 
 To read them, set a long random `STATS_TOKEN` (`npx wrangler secret put STATS_TOKEN`), then:
 

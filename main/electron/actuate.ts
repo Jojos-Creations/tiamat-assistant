@@ -34,7 +34,7 @@ import { readSection } from './actuate-page-reads.js';
 import { clickRef, evalForRef, fillRef, scroll, selectRef } from './actuate-refs.js';
 import { submitRef } from './actuate-submit.js';
 import { actAndSettle, NAV_LOAD_WAIT_MS, DOM_MIN_AFTER_ACTION_MS, pageSignature, untilFinished, waitForDomQuiet, watchNavigation } from './actuate-settle.js';
-import { SCRIPT_ENTER, SCRIPT_INPUT } from './script-input.js';
+import { SCRIPT_ENTER, scriptInput } from './script-input.js';
 import { sleep } from './sleep.js';
 
 export { openActuationWindow, openDesktopDriver } from './actuation-windows.js';
@@ -85,7 +85,7 @@ function mustValue(action: AgentAction): string {
 
 /** Presses Enter in the focused field with real key events, as a person's keyboard would (some sites listen for the key, not for a form submit). */
 async function pressEnter(target: WebContents, ref: string): Promise<void> {
-  if (SCRIPT_INPUT) {
+  if (scriptInput()) {
     await evalForRef(target, ref, SCRIPT_ENTER);
     return;
   }

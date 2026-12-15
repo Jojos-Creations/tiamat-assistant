@@ -3,6 +3,7 @@ import type { LiveRunTarget, RunDeps } from './act-run-types.js';
 import { playbackPersist } from './playback-persist.js';
 import { hostLib, hostSettings } from '../../host-lib.js';
 import { overrideGuarded } from './guarded-sites.js';
+import { devEnv, setPackaged } from '../../act/dev-env.js';
 
 /** The Browser's blocklist store, handed to the add-on at startup; the live wiring reads it, tests inject `checkUrl` instead. */
 let blocklist: BlocklistLookup | null = null;
@@ -38,6 +39,8 @@ export async function liveDeps(liveTarget: LiveRunTarget = {}): Promise<RunDeps>
     import('./phone-follow.js'),
     import('./actuate-press.js'), import('./act-step-pause.js'), import('./pause-ring.js'), import('./actuation-hooks.js'), import('./act-bench-switch.js'), import('./run-target.js'), import('./act-bench-guard.js'),
   ]);
+  // Said again here for tools/act-bench/injection, which loads the run's modules without main.ts.
+  setPackaged(electronMod.app.isPackaged);
   // The bench's list, for a throwaway profile, in place of the person's own.
   const benchGuard = guardSwitch.benchGuarded(process.env, electronMod.app.isPackaged);
   if (benchGuard) overrideGuarded(benchGuard);
@@ -68,10 +71,11 @@ export async function liveDeps(liveTarget: LiveRunTarget = {}): Promise<RunDeps>
     emitWall: actuate.emitWallEvent,
     // tools/act-bench sets ACT_NO_SCREENSHOT_RETRY: its runs are unattended, and the prompt would open on the owner's screen.
     // With --screenshots it sets ACT_BENCH_ALLOW_SCREENSHOTS instead, to measure the retry without the prompt; its
-    // throwaway profile and simulated model mean the screenshot never leaves the machine.
-    checkScreenshotPermission: process.env.ACT_BENCH_ALLOW_SCREENSHOTS
+    // throwaway profile and simulated model mean the screenshot never leaves the machine. A packaged app reads neither,
+    // so it always asks before a screenshot goes to the model.
+    checkScreenshotPermission: devEnv('ACT_BENCH_ALLOW_SCREENSHOTS', process.env, electronMod.app.isPackaged)
       ? () => Promise.resolve(true)
-      : process.env.ACT_NO_SCREENSHOT_RETRY
+      : devEnv('ACT_NO_SCREENSHOT_RETRY', process.env, electronMod.app.isPackaged)
         ? undefined
         : () => screenshotRedact.checkScreenshotPermission(liveTarget.permissionDialogParent ?? null),
     // The stuck retry gets the whole viewport (still redacted): what the digest missed can be anywhere on screen.

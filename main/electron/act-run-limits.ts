@@ -1,4 +1,5 @@
 import { DEFAULT_RUN_MODE, runModeLimits } from '../../act/run-modes.js';
+import { devEnv } from '../../act/dev-env.js';
 
 /**
  * Code-level stop conditions, never a judgment call left to the model —
@@ -12,9 +13,9 @@ import { DEFAULT_RUN_MODE, runModeLimits } from '../../act/run-modes.js';
  * and is being allowed to keep spending time and API calls anyway.
  */
 export const MAX_TURNS = runModeLimits(DEFAULT_RUN_MODE).maxTurns;
-// The ACT_* overrides are for tools/act-bench, whose simulated model answers slower than the API.
-export const PER_TURN_TIMEOUT_MS = Number(process.env.ACT_TURN_TIMEOUT_MS) || 15_000;
-export const OVERALL_TIMEOUT_MS = Number(process.env.ACT_OVERALL_TIMEOUT_MS) || runModeLimits(DEFAULT_RUN_MODE).overallTimeoutMs;
+// ACT_TURN_TIMEOUT_MS (and ACT_OVERALL_TIMEOUT_MS, read in act-service.ts) are for tools/act-bench, whose simulated model answers slower than the API; a packaged app never
+// reads them. Read on each call, since the add-on says whether it is packaged after this module loads.
+export const perTurnTimeoutMs = (): number => Number(devEnv('ACT_TURN_TIMEOUT_MS')) || 15_000;
 
 /**
  * HTTP statuses the Anthropic API returns for a problem retrying can never
@@ -29,7 +30,7 @@ export const NON_RETRYABLE_STATUSES: ReadonlySet<number> = new Set([400, 401, 40
 
 /**
  * Bounds `checkScreenshotPermission`'s native dialog: every other model-facing
- * call is bounded by PER_TURN_TIMEOUT_MS, but an unanswered dialog would hang the
+ * call is bounded by perTurnTimeoutMs(), but an unanswered dialog would hang the
  * whole run and its `currentRun` slot forever. Longer than a turn on purpose (a
  * person reading a prompt is not a network call), yet still a hard ceiling.
  */

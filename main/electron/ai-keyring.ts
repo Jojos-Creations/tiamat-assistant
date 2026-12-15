@@ -35,7 +35,7 @@ export interface ActiveKey {
   model: string;
 }
 
-/** The saved keys. Every write throws when the system has no secure storage or the file came from a newer build. */
+/** The saved keys. Every write throws when the system has no secure storage, the file came from a newer build, or the file exists and could not be read. */
 export interface AiKeyring {
   /** Every saved key as the renderer may see it, never the key itself. */
   list(): SavedKeyView[];
@@ -84,14 +84,18 @@ function firstSaved(file: KeyringFile): AiCompany | null {
  */
 export function openAiKeyring(path: string, legacyPath: string, secure: SecureStorage, log: (msg: string) => void = () => {}): AiKeyring {
   let newerFormat = false;
+  // Set by the last read: a file that exists but could not be opened must not be replaced by an empty ring plus one key.
+  let unreadable = false;
 
   const write = (file: KeyringFile) => {
     if (!secure.available()) throw new Error('This computer has no secure storage, so keys cannot be saved here.');
     if (newerFormat) throw new Error('These keys were saved by a newer Tiamat Browser. Update it to change them.');
+    if (unreadable) throw new Error('The saved keys could not be read, for example because the keychain is locked. They were left as they are; unlock it and try again.');
     hostLib().files.writeFileAtomic(path, secure.encrypt(JSON.stringify({ ...file, version: KEYRING_VERSION })).toString('base64'));
   };
 
   const read = (): KeyringFile => {
+    unreadable = false;
     if (!secure.available()) return empty();
     if (existsSync(path)) {
       try {
@@ -101,9 +105,10 @@ export function openAiKeyring(path: string, legacyPath: string, secure: SecureSt
           return parsed;
         }
       } catch {
-        // Falls through: an unreadable keyring reads as empty and the person adds the key again.
+        // Falls through to the unreadable case below.
       }
-      log('[ai-keys] keyring was unreadable; starting empty');
+      unreadable = true;
+      log('[ai-keys] keyring was unreadable; reading it as empty and refusing writes');
       return empty();
     }
     if (existsSync(legacyPath)) {

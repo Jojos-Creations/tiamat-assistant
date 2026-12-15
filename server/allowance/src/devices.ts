@@ -25,7 +25,7 @@ interface State {
   emailsToday?: number;
   /** The one guest profile this device key was given; asking again returns it rather than a new grant. */
   guestProfile?: string;
-  /** Outcomes and failure reports sent today, by kind, against server/allowance/src/stats.ts's daily caps. */
+  /** Outcomes and failure reports sent today, by kind, against server/allowance/src/stats.ts's daily caps (per key, or per address in a registry named by one). */
   quotaDay?: string;
   quotas?: Record<string, number>;
   /** For a registry named by an address: guest profiles started, and sign-in codes emailed, from it today. */
@@ -45,9 +45,11 @@ export type DeviceOp =
   | { op: 'ipGuest'; now: number }
   | { op: 'ipEmail'; now: number }
   | { op: 'human'; set?: boolean }
+  /** Whether this key was given a guest profile or signed in to an account; reads only, so an unknown key leaves nothing behind. */
+  | { op: 'known' }
   | { op: 'quota'; kind: 'outcome' | 'report'; cap: number; now: number };
 export type DeviceReply =
-  | { ok: true; welcomed: boolean; profileId?: string; human?: boolean }
+  | { ok: true; welcomed: boolean; profileId?: string; human?: boolean; known?: boolean }
   | { ok: false; reason: 'replayed' | 'too_many_emails' | 'too_many_emails_from_ip' | 'too_many_guests' | 'too_many_today' };
 
 export class DeviceRegistry {
@@ -62,6 +64,7 @@ export class DeviceRegistry {
 
   private async apply(op: DeviceOp): Promise<DeviceReply> {
     const s = (await this.state.storage.get<State>('state')) ?? { accounts: [], nonces: {} };
+    if (op.op === 'known') return { ok: true, welcomed: false, known: s.accounts.length > 0 || s.guestProfile !== undefined };
     if (op.op === 'guest') {
       if (!s.guestProfile && op.profileId) {
         s.guestProfile = op.profileId;

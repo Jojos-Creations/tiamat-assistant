@@ -3,11 +3,15 @@
  *
  * A phone web view (WKWebView, Android WebView) has no API for OS-trusted input, so every event it can raise is
  * `isTrusted: false`. This switch makes a desktop run act under that same limit, so the bench can measure what the
- * limit costs. It is never set in a shipped app.
+ * limit costs. A packaged app never reads it.
  */
+import { devEnv } from '../../act/dev-env.js';
 
-/** Read once: a run acts one way from start to end, so the two modes can be compared run for run. */
-export const SCRIPT_INPUT = process.env.ACT_SCRIPT_INPUT === '1';
+/**
+ * Whether input is script-only. Read at each step, since the add-on says whether it is packaged after this module
+ * loads; the environment does not change during a run, so a run still acts one way from start to end.
+ */
+export const scriptInput = (): boolean => devEnv('ACT_SCRIPT_INPUT') === '1';
 
 /** Body for a script that already holds `el`: the pointer and mouse events a tap raises, then the click itself. */
 export const SCRIPT_CLICK_BODY = `

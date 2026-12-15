@@ -19,7 +19,7 @@ export type RunResult = 'done' | 'stuck' | 'stopped';
  * "done" -- 'model' (the model itself proposed the "stuck" action -- it was
  * still able to respond and chose to give up), 'cap' (the hard step cap,
  * MAX_TURNS, was exhausted while it was still trying), 'timeout' (the
- * overall deadline, OVERALL_TIMEOUT_MS, elapsed while it was still trying),
+ * overall deadline, its run mode's overallTimeoutMs, elapsed while it was still trying),
  * and 'error' (a permanent, non-retryable API error -- see
  * NON_RETRYABLE_STATUSES -- ended the run after a single attempt, bypassing
  * finishStuck's screenshot-assisted retry entirely: a screenshot cannot fix
@@ -112,7 +112,7 @@ export interface RunDeps extends StepPauseDeps {
   /** The model to retry a stuck turn on once, or null when the active model has none. */
   fallbackModel?: (model: string) => string | null;
   /**
-   * Overrides OVERALL_TIMEOUT_MS for this one run. Omitted in production --
+   * Overrides the run mode's overall deadline for this one run. Omitted in production --
    * liveDeps never sets it, so the real wiring always gets its mode's true
    * deadline -- and exists only so test/act-service.test.ts can force the
    * overall-timeout branch deterministically (a negative or near-zero value

@@ -1,5 +1,7 @@
 /** The Assistant as an add-on: every IPC channel and listener it owns, registered in one place so the Browser can run without it. */
+import { app } from 'electron';
 import type { Addon, LentContext } from './host-types.js';
+import { setPackaged } from './act/dev-env.js';
 import { hostLib, lendHost } from './host-lib.js';
 import { setPlaybackStore } from './main/electron/act-live-deps.js';
 import { registerAiKeyHandlers } from './main/ipc/ai-key-handlers.js';
@@ -38,6 +40,8 @@ import {
 export const assistantAddon: Addon<LentContext> = {
   id: 'assistant',
   register(ctx) {
+    // First of all: a packaged app ignores the development variables (act/dev-env.ts) from its first read on.
+    setPackaged(app.isPackaged);
     // Before anything that reads a lent helper.
     lendHost(ctx);
     setPlaybackStore(ctx.playbackStore);

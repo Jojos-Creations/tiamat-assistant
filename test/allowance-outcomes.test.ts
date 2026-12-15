@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../server/allowance/src/worker.js';
 import { b64url, sha256Hex, signingString } from '../server/allowance/src/auth.js';
-import { MAX_DOMAINS_PER_DAY, MAX_ROWS_PER_DAY, OUTCOMES_PER_DEVICE_PER_DAY, REPORT_TTL_MS, REPORTS_PER_DEVICE_PER_DAY } from '../server/allowance/src/stats.js';
+import { MAX_DOMAINS_PER_DAY, MAX_ROWS_PER_DAY, OUTCOMES_PER_DEVICE_PER_DAY, OUTCOMES_PER_IP_PER_DAY, REPORT_TTL_MS, REPORTS_PER_DEVICE_PER_DAY, REPORTS_PER_IP_PER_DAY } from '../server/allowance/src/stats.js';
+import { ipRegistry } from '../server/allowance/src/signin.js';
 import type { Env } from '../server/allowance/src/env.js';
 import { domainOf, issueOf, type Outcome, outcomeToSend, parseOutcome, parseReport, summarizeRun } from '../act/outcome.js';
 import { makeEnv } from './allowance-fakes.js';
@@ -21,16 +22,29 @@ async function newDevice(): Promise<Dev> {
   return { pub: b64url(await crypto.subtle.exportKey('raw', pair.publicKey)), priv: pair.privateKey };
 }
 
-async function signed(env: Env, dev: Dev, path: string, body: unknown) {
+async function signed(env: Env, dev: Dev, path: string, body: unknown, ip = '203.0.113.7') {
   const bytes = new TextEncoder().encode(JSON.stringify(body));
   const time = String(Date.now());
   const nonce = crypto.randomUUID();
   const sig = await crypto.subtle.sign({ name: 'Ed25519' }, dev.priv, new TextEncoder().encode(signingString('POST', path, time, nonce, await sha256Hex(bytes))));
   const res = await worker.fetch(
-    new Request(`https://allowance.test${path}`, { method: 'POST', headers: { 'x-sb-time': time, 'x-sb-nonce': nonce, 'x-sb-signature': b64url(sig) }, body: bytes }),
+    new Request(`https://allowance.test${path}`, { method: 'POST', headers: { 'x-sb-time': time, 'x-sb-nonce': nonce, 'x-sb-signature': b64url(sig), 'cf-connecting-ip': ip }, body: bytes }),
     env,
   );
   return { status: res.status, json: (await res.json()) as Record<string, unknown> };
+}
+
+/** Writes to the device registry the way the guest-profile route does, so the key counts as one the server gave a profile. */
+async function giveGuestProfile(env: Env, dev: Dev): Promise<void> {
+  const ns = env.DEVICES;
+  await ns.get(ns.idFromName(dev.pub)).fetch(new Request('https://do/', { method: 'POST', body: JSON.stringify({ op: 'guest', profileId: `guest-${dev.pub.slice(0, 8)}` }) }));
+}
+
+/** A device key the server already knows, as every app has once its first-launch guest profile exists. */
+async function knownDevice(env: Env): Promise<Dev> {
+  const dev = await newDevice();
+  await giveGuestProfile(env, dev);
+  return dev;
 }
 
 async function read(env: Env, path: string, token = STATS_TOKEN) {
@@ -44,7 +58,7 @@ const day = () => new Date().toISOString().slice(0, 10);
 
 test('an outcome is added to the day\'s totals, even with funded turns off, and stores nothing about the device', async () => {
   const env = env0();
-  const dev = await newDevice();
+  const dev = await knownDevice(env);
   assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 200);
   assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 200);
   assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, result: 'done', stuck: 'none', domain: 'example.com' } })).status, 200);
@@ -71,7 +85,7 @@ test('an outcome with any field the server does not count is refused', async () 
 
 test('one device sends only so many outcomes and reports a day', async () => {
   const env = env0();
-  const dev = await newDevice();
+  const dev = await knownDevice(env);
   const devices = env.DEVICES as unknown as { storage(n: string): { map: Map<string, { quotaDay?: string; quotas?: Record<string, number> }> } };
   await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME });
   const state = devices.storage(dev.pub).map.get('state')!;
@@ -81,12 +95,57 @@ test('one device sends only so many outcomes and reports a day', async () => {
   assert.equal((await signed(env, dev, '/v1/reports', { deviceKey: dev.pub, report: REPORT })).status, 429);
 });
 
+test('a device key the server never gave a guest profile or a sign-in is refused, and nothing is kept for it', async () => {
+  const env = env0();
+  const devices = env.DEVICES as unknown as { storage(n: string): { map: Map<string, unknown> } };
+  const stranger = await newDevice();
+  const refused = await signed(env, stranger, '/v1/outcomes', { deviceKey: stranger.pub, outcome: OUTCOME });
+  assert.deepEqual([refused.status, refused.json.error], [403, 'unknown_device']);
+  assert.equal((await signed(env, stranger, '/v1/reports', { deviceKey: stranger.pub, report: REPORT })).status, 403);
+  assert.equal(devices.storage(stranger.pub).map.size, 0, 'no nonce or quota was written for a made-up key');
+  assert.deepEqual((await read(env, `/v1/stats/outcomes?day=${day()}`)).json.counts, {}, 'nothing was counted');
+  assert.deepEqual((await read(env, '/v1/stats/reports')).json.reports, [], 'nothing was kept');
+
+  await giveGuestProfile(env, stranger);
+  assert.equal((await signed(env, stranger, '/v1/outcomes', { deviceKey: stranger.pub, outcome: OUTCOME })).status, 200, 'positive control: the same key once it has a guest profile');
+  const signedIn = await newDevice();
+  const ns = env.DEVICES;
+  const now = Date.now();
+  await ns.get(ns.idFromName(signedIn.pub)).fetch(new Request('https://do/', { method: 'POST', body: JSON.stringify({ op: 'signIn', accountId: 'acct-1', nonce: 'n-1', forgetAt: now + 60_000, now }) }));
+  assert.equal((await signed(env, signedIn, '/v1/outcomes', { deviceKey: signedIn.pub, outcome: OUTCOME })).status, 200, 'a key an account signed in on is known too');
+});
+
+test('the guest profile the app makes at first launch is what lets its device key send outcomes', async () => {
+  const env = makeEnv({ STATS_TOKEN, GUEST_ADVENTURES: '3', GUEST_DAILY_CAP_USD: '1' });
+  const dev = await newDevice();
+  assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 403);
+  assert.equal((await signed(env, dev, '/v1/profile', { deviceKey: dev.pub })).status, 200);
+  assert.equal((await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: OUTCOME })).status, 200);
+});
+
+test('one internet address sends only so many outcomes and reports a day, whatever the device keys', async () => {
+  const env = env0();
+  const ip = '198.51.100.20';
+  const devices = env.DEVICES as unknown as { storage(n: string): { map: Map<string, unknown> } };
+  const registry = await ipRegistry(env, new Request('https://allowance.test/', { headers: { 'cf-connecting-ip': ip } }));
+  devices.storage(registry).map.set('state', { accounts: [], nonces: {}, quotaDay: day(), quotas: { outcome: OUTCOMES_PER_IP_PER_DAY - 1, report: REPORTS_PER_IP_PER_DAY } });
+  const first = await knownDevice(env);
+  assert.equal((await signed(env, first, '/v1/outcomes', { deviceKey: first.pub, outcome: OUTCOME }, ip)).status, 200, 'positive control: the last outcome the address has left');
+  const second = await knownDevice(env);
+  const over = await signed(env, second, '/v1/outcomes', { deviceKey: second.pub, outcome: OUTCOME }, ip);
+  assert.deepEqual([over.status, over.json.error], [429, 'too_many_from_ip'], 'a new key from the same address adds nothing');
+  assert.equal((await signed(env, second, '/v1/reports', { deviceKey: second.pub, report: REPORT }, ip)).status, 429);
+  assert.equal((await signed(env, second, '/v1/outcomes', { deviceKey: second.pub, outcome: OUTCOME }, '198.51.100.21')).status, 200, 'another address has its own count');
+  const counts = (await read(env, `/v1/stats/outcomes?day=${day()}`)).json.counts as Record<string, number>;
+  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), 2, 'only the two admitted outcomes were counted');
+});
+
 test('outcome rows stop being told apart past the day\'s limit', async () => {
   const env = env0();
   const stats = env.STATS as unknown as { storage(n: string): { map: Map<string, { counts: Record<string, number>; domains: object }> } };
   const counts = Object.fromEntries(Array.from({ length: MAX_ROWS_PER_DAY }, (_, i) => [`row${i}`, 1]));
   stats.storage(`outcomes:${day()}`).map.set('state', { counts, domains: {} });
-  const dev = await newDevice();
+  const dev = await knownDevice(env);
   await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, app: '9.9.9-made-up' } });
   await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, app: '9.9.8-made-up' } });
   const r = (await read(env, '/v1/stats/outcomes')).json.counts as Record<string, number>;
@@ -99,7 +158,7 @@ test('site names stop being told apart past the day\'s limit', async () => {
   const stats = env.STATS as unknown as { storage(n: string): { map: Map<string, { counts: object; domains: Record<string, number> }> } };
   const domains = Object.fromEntries(Array.from({ length: MAX_DOMAINS_PER_DAY }, (_, i) => [`site${i}.com|done`, 1]));
   stats.storage(`outcomes:${day()}`).map.set('state', { counts: {}, domains });
-  const dev = await newDevice();
+  const dev = await knownDevice(env);
   await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, domain: 'new.example' } });
   await signed(env, dev, '/v1/outcomes', { deviceKey: dev.pub, outcome: { ...OUTCOME, domain: 'site1.com', result: 'done', stuck: 'none' } });
   const r = (await read(env, '/v1/stats/outcomes')).json.domains as Record<string, number>;
@@ -122,7 +181,7 @@ const REPORT = {
 
 test('a failure report is kept without the device key, read back with the stats token, and dropped after 30 days', async () => {
   const env = env0();
-  const dev = await newDevice();
+  const dev = await knownDevice(env);
   const sent = await signed(env, dev, '/v1/reports', { deviceKey: dev.pub, report: REPORT });
   assert.equal(sent.status, 200);
   const id = String(sent.json.id);

@@ -11,6 +11,10 @@ const base = process.argv[2];
 const build = process.argv[3];
 await (await import(pathToFileURL(path.join(process.cwd(), 'test/support/lent-library.mjs')).href)).lendBuilt(build);
 const load = (name) => import(pathToFileURL(path.join(build, 'addons', 'assistant', 'main', 'electron', name)).href);
+// The add-on's register says whether the app is packaged, and a packaged app ignores ACT_SCRIPT_INPUT (act/dev-env.ts).
+// This probe loads the modules without register, so it says it here, from the same flag: false for this script under the
+// Electron binary.
+(await import(pathToFileURL(path.join(build, 'addons', 'assistant', 'act', 'dev-env.js')).href)).setPackaged(app.isPackaged);
 
 for (const name of ['show', 'showInactive', 'focus', 'moveTop']) BrowserWindow.prototype[name] = () => {};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

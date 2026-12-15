@@ -84,7 +84,7 @@ test('the built main.mjs loads outside the Browser and registers its channels an
       rmSync(userData, { recursive: true, force: true });
     }
 
-    assert.deepEqual(hooks, ['saved runs and recordings', 'AI keys', 'sign-in', 'guarded sites'], 'removal hooks come first, in order');
+    assert.deepEqual(hooks, ['saved runs and recordings', 'AI keys', 'sign-in and device key', 'guarded sites', 'settings'], 'removal hooks come first, in order');
     assert.ok(channels.length > 20, `the add-on opened its channels (${channels.length})`);
     for (const channel of ['act:start', 'act:cancel', 'act:pause-answer', 'allowance:status', 'allowance:buy', 'keys:list', 'local-ai:find', 'byok:status', 'model:get', 'consent:set']) assert.ok(channels.includes(channel), `${channel} is opened`);
     assert.ok(channels.some((c) => c.startsWith('allowance:')), 'the allowance channels are opened');
